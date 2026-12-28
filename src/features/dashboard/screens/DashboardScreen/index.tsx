@@ -4,6 +4,7 @@ import { MetricCard } from '@/features/dashboard/components/MetricCard';
 import { RevenueEvolutionChart } from '@/features/dashboard/components/RevenueEvolutionChart';
 import { BrandSalesChart } from '@/features/dashboard/components/BrandSalesChart';
 import { ProfitabilityReportTable } from '@/features/dashboard/components/ProfitabilityReportTable';
+import { ProfitabilityInsightsBanner } from '@/features/dashboard/components/ProfitabilityInsightsBanner';
 import { useDashboardAnalytics } from '@/features/dashboard/hooks/useDashboardAnalytics';
 import { DashboardMetric } from '@/features/dashboard/types/dashboard.types';
 import { useTranslation } from '@/locale';
@@ -65,6 +66,11 @@ export const DashboardScreen: React.FC = () => {
         <div className="lg:col-span-1">
           <BrandSalesChart data={brandSales} />
         </div>
+      </section>
+
+      {/* Insights Financieros & Consejos Estratégicos */}
+      <section>
+        <ProfitabilityInsightsBanner />
       </section>
 
       {/* Reporte Global de Rentabilidad y Márgenes */}

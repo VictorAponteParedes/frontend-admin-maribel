@@ -52,6 +52,7 @@ export interface BulkImportProductItem {
   sellingPrice?: number;
   quantity?: number;
   receptionDate?: string;
+  batchNumber?: string;
 }
 
 export interface BulkImportSummary {

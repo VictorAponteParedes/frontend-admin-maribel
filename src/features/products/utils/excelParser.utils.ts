@@ -68,6 +68,26 @@ export const parseExcelProductFile = async (
           const rawSellingPrice = findCellValue(row, ['precio venta', 'precioventa', 'precio_venta', 'venta', 'precio', 'pvp', 'price']);
           const rawQuantity = findCellValue(row, ['ingreso', 'cantidad ingreso', 'stock', 'cantidad', 'cant', 'unidades', 'saldo stock', 'qty']);
           const receptionDate = findCellValue(row, ['fecha recep.', 'fecha recep', 'fecharecep', 'fecha recepcion', 'fecha recepción', 'fecha', 'date']);
+          const rawBatchNumber = findCellValue(row, [
+            'lote',
+            'nlote',
+            'n° lote',
+            'n°lote',
+            'nro lote',
+            'nrolote',
+            'no lote',
+            'nolote',
+            'numero de lote',
+            'número de lote',
+            'numerodelote',
+            'numerolote',
+            'batch',
+            'batch number',
+            'batchnumber',
+            'batch_number',
+            'lote/batch',
+            'num lote',
+          ]);
 
           // Validar campos indispensables: barcode y nombre
           if (!barcode || !name) {
@@ -82,6 +102,7 @@ export const parseExcelProductFile = async (
           const sellingPrice = rawSellingPrice ? parseNumeric(rawSellingPrice) : undefined;
           const quantity = rawQuantity ? Math.max(0, parseInt(String(rawQuantity), 10) || 0) : 0;
           const formattedDate = normalizeToIsoDate(receptionDate);
+          const batchNumber = rawBatchNumber ? String(rawBatchNumber).trim() : undefined;
 
           validItems.push({
             barcode: String(barcode).trim(),
@@ -93,6 +114,7 @@ export const parseExcelProductFile = async (
             sellingPrice,
             quantity,
             receptionDate: formattedDate,
+            batchNumber,
           });
         });
 
@@ -118,6 +140,14 @@ export const parseExcelProductFile = async (
   });
 };
 
+function cleanSearchKey(str: string): string {
+  return str
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
 function findCellValue(
   row: Record<string, any>,
   matchKeys: string[],
@@ -125,10 +155,14 @@ function findCellValue(
   const rowKeys = Object.keys(row);
 
   for (const match of matchKeys) {
+    const search = cleanSearchKey(match);
     const foundKey = rowKeys.find((key) => {
-      const normalized = key.toLowerCase().trim().replace(/[\s_-]+/g, '');
-      const search = match.toLowerCase().trim().replace(/[\s_-]+/g, '');
-      return normalized === search || normalized.includes(search);
+      const normalized = cleanSearchKey(key);
+      return (
+        normalized === search ||
+        normalized.includes(search) ||
+        (search.length >= 4 && search.includes(normalized))
+      );
     });
 
     if (foundKey && row[foundKey] !== undefined && row[foundKey] !== '') {
@@ -209,6 +243,7 @@ export const downloadExcelProductTemplate = () => {
       'DESCRIPCION DE PRODUCTO': "IT'S SO GOOD TO BE BAD",
       'MEDIDA': '85 ml / 2.9 fl oz',
       'FECHA RECEP.': '31/10/2026',
+      'N° LOTE': 'LOT-2026-A1',
       'PRECIO COMPRA': 120000,
       'PRECIO VENTA': 185000,
       'INGRESO': 12,
@@ -219,6 +254,7 @@ export const downloadExcelProductTemplate = () => {
       'DESCRIPCION DE PRODUCTO': 'VELVET FATALE - EAU DE PARFUM NATURAL SPRAY',
       'MEDIDA': '85 ml / 2.9 fl oz',
       'FECHA RECEP.': '31/10/2026',
+      'N° LOTE': 'LOT-2026-A2',
       'PRECIO COMPRA': 130000,
       'PRECIO VENTA': 195000,
       'INGRESO': 12,
@@ -229,6 +265,7 @@ export const downloadExcelProductTemplate = () => {
       'DESCRIPCION DE PRODUCTO': "Very - IT'S SO GOOD TO BE BAD - EAU DE PARFUM",
       'MEDIDA': '85 ml / 2.9 fl oz',
       'FECHA RECEP.': '01/11/2026',
+      'N° LOTE': 'LOT-2026-A3',
       'PRECIO COMPRA': 125000,
       'PRECIO VENTA': 190000,
       'INGRESO': 12,
@@ -239,6 +276,7 @@ export const downloadExcelProductTemplate = () => {
       'DESCRIPCION DE PRODUCTO': 'IT\'S SO GOOD TO BE BAD - EAU DE PARFUM NATU',
       'MEDIDA': '85 ml / 2.9 fl oz',
       'FECHA RECEP.': '01/11/2026',
+      'N° LOTE': 'LOT-2026-A4',
       'PRECIO COMPRA': 120000,
       'PRECIO VENTA': 185000,
       'INGRESO': 12,
@@ -249,6 +287,7 @@ export const downloadExcelProductTemplate = () => {
       'DESCRIPCION DE PRODUCTO': 'PERFUME eau de toilette',
       'MEDIDA': '50 ml / 1.7 FL. OZ.',
       'FECHA RECEP.': '28/10/2026',
+      'N° LOTE': 'LOT-2026-B1',
       'PRECIO COMPRA': 75000,
       'PRECIO VENTA': 120000,
       'INGRESO': 25,
@@ -259,6 +298,7 @@ export const downloadExcelProductTemplate = () => {
       'DESCRIPCION DE PRODUCTO': 'ACQUA DI GIO - EAU DE TOILETTE',
       'MEDIDA': '100 ml / 3.4 fl oz',
       'FECHA RECEP.': '03/11/2026',
+      'N° LOTE': 'LOT-2026-B2',
       'PRECIO COMPRA': '', // Opcional (puede quedar vacío)
       'PRECIO VENTA': '',  // Opcional (puede quedar vacío)
       'INGRESO': 10,

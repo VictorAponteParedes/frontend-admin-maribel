@@ -123,7 +123,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-2xl border border-stone-200 w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden">
         {/* Cabecera */}
         <div className="px-6 py-5 border-b border-stone-100 flex items-center justify-between bg-stone-50/50">
           <div className="flex items-center space-x-3">
@@ -291,39 +291,49 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                   <span>Mostrando {Math.min(items.length, 50)} de {items.length}</span>
                 </div>
 
-                <div className="border border-stone-200 rounded-xl overflow-hidden max-h-64 overflow-y-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-stone-50 text-stone-500 uppercase tracking-wider text-[10px] border-b border-stone-200 sticky top-0 bg-stone-50">
+                <div className="border border-stone-200 rounded-xl max-h-72 overflow-x-auto overflow-y-auto">
+                  <table className="w-full min-w-[950px] text-left text-xs">
+                    <thead className="bg-stone-50 text-stone-500 uppercase tracking-wider text-[10px] border-b border-stone-200 sticky top-0 bg-stone-50 z-10">
                       <tr>
-                        <th className="px-3 py-2">Código / SKU</th>
-                        <th className="px-3 py-2">Marca</th>
-                        <th className="px-3 py-2">Descripción de Producto</th>
-                        <th className="px-3 py-2">Medida</th>
-                        <th className="px-3 py-2 text-right">Ingreso</th>
-                        <th className="px-3 py-2 text-right">Precio Compra</th>
-                        <th className="px-3 py-2 text-right">Precio Venta</th>
+                        <th className="px-3.5 py-2.5 whitespace-nowrap">Código / SKU</th>
+                        <th className="px-3.5 py-2.5 whitespace-nowrap">N° Lote</th>
+                        <th className="px-3.5 py-2.5 whitespace-nowrap">Marca</th>
+                        <th className="px-3.5 py-2.5">Descripción de Producto</th>
+                        <th className="px-3.5 py-2.5 whitespace-nowrap">Medida</th>
+                        <th className="px-3.5 py-2.5 text-right whitespace-nowrap">Ingreso</th>
+                        <th className="px-3.5 py-2.5 text-right whitespace-nowrap">Precio Compra</th>
+                        <th className="px-3.5 py-2.5 text-right whitespace-nowrap">Precio Venta</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-stone-100">
                       {items.slice(0, 50).map((it, idx) => (
                         <tr key={idx} className="hover:bg-stone-50/50">
-                          <td className="px-3 py-2 font-mono font-semibold text-stone-900">
+                          <td className="px-3.5 py-2.5 font-mono font-semibold text-stone-900 whitespace-nowrap">
                             {it.barcode}
                           </td>
-                          <td className="px-3 py-2 font-medium text-stone-800">
+                          <td className="px-3.5 py-2.5 font-mono whitespace-nowrap">
+                            {it.batchNumber ? (
+                              <span className="inline-block px-2.5 py-0.5 rounded-md bg-amber-50/80 text-amber-900 border border-amber-200/80 font-bold text-[11px]">
+                                {it.batchNumber}
+                              </span>
+                            ) : (
+                              <span className="text-stone-300 italic text-[11px]">Sin lote</span>
+                            )}
+                          </td>
+                          <td className="px-3.5 py-2.5 font-medium text-stone-800 whitespace-nowrap">
                             {it.brandName}
                           </td>
-                          <td className="px-3 py-2 text-stone-700 max-w-xs truncate">
+                          <td className="px-3.5 py-2.5 text-stone-700 max-w-sm truncate" title={it.name}>
                             {it.name}
                           </td>
-                          <td className="px-3 py-2 text-stone-500">{it.size || '-'}</td>
-                          <td className="px-3 py-2 text-right font-bold text-stone-900">
+                          <td className="px-3.5 py-2.5 text-stone-500 whitespace-nowrap">{it.size || '-'}</td>
+                          <td className="px-3.5 py-2.5 text-right font-bold text-stone-900 whitespace-nowrap">
                             {it.quantity || 0}
                           </td>
-                          <td className="px-3 py-2 text-right text-stone-500">
+                          <td className="px-3.5 py-2.5 text-right text-stone-500 whitespace-nowrap font-mono">
                             {it.costPrice ? formatCurrency(it.costPrice) : '-'}
                           </td>
-                          <td className="px-3 py-2 text-right font-semibold text-stone-900">
+                          <td className="px-3.5 py-2.5 text-right font-semibold text-stone-900 whitespace-nowrap font-mono">
                             {it.sellingPrice ? formatCurrency(it.sellingPrice) : '-'}
                           </td>
                         </tr>
