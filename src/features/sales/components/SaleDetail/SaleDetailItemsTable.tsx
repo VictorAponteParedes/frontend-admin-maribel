@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, Barcode } from 'lucide-react';
+import { ShoppingBag, Barcode, Truck } from 'lucide-react';
 import { SaleItem } from '@/features/sales/types/sale.types';
 import { formatCurrency } from '@/utils/formatters';
 import { useTranslation } from '@/locale';
@@ -8,12 +8,14 @@ interface SaleDetailItemsTableProps {
   items: SaleItem[];
   totalQuantity: number;
   total: number;
+  deliveryFee?: number;
 }
 
 export const SaleDetailItemsTable: React.FC<SaleDetailItemsTableProps> = ({
   items,
   totalQuantity,
   total,
+  deliveryFee = 0,
 }) => {
   const { t } = useTranslation(['sales', 'translation']);
 
@@ -92,6 +94,38 @@ export const SaleDetailItemsTable: React.FC<SaleDetailItemsTableProps> = ({
                 {formatCurrency(total)}
               </td>
             </tr>
+
+            {deliveryFee > 0 && (
+              <>
+                <tr className="border-t border-stone-200/70 bg-amber-50/40">
+                  <td colSpan={5} className="px-5 py-3 text-xs text-stone-600">
+                    <span className="inline-flex items-center gap-1.5 font-medium">
+                      <Truck className="w-3.5 h-3.5 text-amber-700" />
+                      <span>
+                        Monto de Delivery (repartidor · respaldo informativo, no suma a tu facturación)
+                      </span>
+                    </span>
+                  </td>
+                  <td className="px-5 py-3 text-right text-xs font-semibold text-amber-800">
+                    Delivery:
+                  </td>
+                  <td className="px-5 py-3 text-right font-bold text-xs text-amber-900">
+                    {formatCurrency(deliveryFee)}
+                  </td>
+                </tr>
+                <tr className="border-t border-stone-200/70 bg-stone-100/60">
+                  <td colSpan={5} className="px-5 py-3 text-xs font-semibold text-stone-700">
+                    Total recibido del cliente (Productos + Delivery)
+                  </td>
+                  <td className="px-5 py-3 text-right text-xs font-semibold text-stone-700">
+                    Total Cobrado:
+                  </td>
+                  <td className="px-5 py-3 text-right font-bold text-sm font-serif text-stone-900">
+                    {formatCurrency(total + deliveryFee)}
+                  </td>
+                </tr>
+              </>
+            )}
           </tfoot>
         </table>
       </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { LoadingSpinner } from '@/components/ui';
 import { useSaleDetail } from '@/features/sales/hooks/useSaleDetail';
 import {
   SaleDetailNotFound,
@@ -9,7 +10,15 @@ import {
 } from '@/features/sales/components/SaleDetail';
 
 export const SaleDetailScreen: React.FC = () => {
-  const { id, sale, actions } = useSaleDetail();
+  const { id, sale, isLoading, actions } = useSaleDetail();
+
+  if (isLoading && !sale) {
+    return (
+      <div className="py-20">
+        <LoadingSpinner message="Cargando detalle de venta..." />
+      </div>
+    );
+  }
 
   if (!sale) {
     return <SaleDetailNotFound id={id} onBack={actions.handleBackToSales} />;
@@ -23,6 +32,7 @@ export const SaleDetailScreen: React.FC = () => {
         saleNumber={sale.saleNumber}
         saleId={sale.id}
         total={sale.total}
+        deliveryFee={sale.deliveryFee}
       />
 
       <SaleDetailInfoCards
@@ -38,6 +48,7 @@ export const SaleDetailScreen: React.FC = () => {
         items={sale.items}
         totalQuantity={sale.totalQuantity}
         total={sale.total}
+        deliveryFee={sale.deliveryFee}
       />
     </div>
   );

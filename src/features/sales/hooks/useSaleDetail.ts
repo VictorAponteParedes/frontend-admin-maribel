@@ -1,5 +1,8 @@
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSalesStore } from '@/store/useSalesStore';
+import { salesService } from '@/features/sales/services/sales.service';
+import { Sale } from '@/features/sales/types/sale.types';
 import { RoutesView } from '@/navigation/routes';
 
 export const useSaleDetail = () => {
@@ -7,7 +10,45 @@ export const useSaleDetail = () => {
   const navigate = useNavigate();
   const { getSaleById } = useSalesStore();
 
-  const sale = id ? getSaleById(id) : undefined;
+  const cachedSale = id ? getSaleById(id) : undefined;
+  const [fetchedSale, setFetchedSale] = useState<Sale | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(!cachedSale && Boolean(id));
+
+  useEffect(() => {
+    if (!id) {
+      setIsLoading(false);
+      return;
+    }
+
+    let isMounted = true;
+    if (!cachedSale) {
+      setIsLoading(true);
+    }
+
+    salesService
+      .fetchSaleById(id)
+      .then((data) => {
+        if (isMounted) {
+          setFetchedSale(data);
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setFetchedSale(null);
+        }
+      })
+      .finally(() => {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [id]);
+
+  const sale = fetchedSale ?? cachedSale;
 
   const handlePrint = () => {
     window.print();
@@ -20,6 +61,7 @@ export const useSaleDetail = () => {
   return {
     id,
     sale,
+    isLoading,
     actions: {
       handlePrint,
       handleBackToSales,

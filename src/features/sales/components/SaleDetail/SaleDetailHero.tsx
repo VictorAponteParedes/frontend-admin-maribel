@@ -7,12 +7,14 @@ interface SaleDetailHeroProps {
   saleNumber: string;
   saleId: string;
   total: number;
+  deliveryFee?: number;
 }
 
 export const SaleDetailHero: React.FC<SaleDetailHeroProps> = ({
   saleNumber,
   saleId,
   total,
+  deliveryFee = 0,
 }) => {
   const { t } = useTranslation(['sales']);
 
@@ -45,6 +47,15 @@ export const SaleDetailHero: React.FC<SaleDetailHeroProps> = ({
         <p className="text-2xl font-bold font-serif text-maribel-800">
           {formatCurrency(total)}
         </p>
+        {deliveryFee > 0 && (
+          <span className="text-[11px] font-medium text-stone-500 block mt-0.5">
+            + Delivery repartidor: {formatCurrency(deliveryFee)} (Cobrado:{' '}
+            <strong className="text-stone-700">
+              {formatCurrency(total + deliveryFee)}
+            </strong>
+            )
+          </span>
+        )}
       </div>
     </div>
   );
