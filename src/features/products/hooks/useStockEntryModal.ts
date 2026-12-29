@@ -4,7 +4,7 @@ import { useInventoryStore } from '@/store/useInventoryStore';
 import { useStockEntryStore } from '@/store/useStockEntryStore';
 import { toast } from '@/store/useToastStore';
 import { useTranslation } from '@/locale';
-import { generateDefaultBatchNumber, getTodayFormattedDate } from '../utils/stockEntry.utils';
+import { getTodayFormattedDate } from '../utils/stockEntry.utils';
 
 export interface StockEntryModalFormValues {
   barcode: string;
@@ -28,7 +28,7 @@ export const useStockEntryModal = () => {
         quantity: 12,
         unitCost: 0,
         date: getTodayFormattedDate(),
-        batchNumber: generateDefaultBatchNumber(),
+        batchNumber: '',
       },
       mode: 'onTouched',
     });
@@ -50,7 +50,7 @@ export const useStockEntryModal = () => {
         quantity: 12,
         unitCost: initialCost,
         date: getTodayFormattedDate(),
-        batchNumber: generateDefaultBatchNumber(),
+        batchNumber: '',
       });
     }
   }, [isEntryModalOpen, products, reset]);

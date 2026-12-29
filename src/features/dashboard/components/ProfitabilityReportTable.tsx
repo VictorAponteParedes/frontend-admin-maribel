@@ -235,7 +235,7 @@ export const ProfitabilityReportTable: React.FC<ProfitabilityReportTableProps> =
                         }}
                         className="inline-flex items-center px-3 py-1.5 rounded-xl border border-stone-200 text-stone-600 hover:text-stone-900 hover:border-stone-400 hover:bg-stone-50 transition-colors text-xs font-medium"
                       >
-                        <span>Ver Lotes</span>
+                        <span>Ver Compras</span>
                         <ExternalLink className="w-3 h-3 ml-1.5 text-stone-400" />
                       </button>
                     </td>

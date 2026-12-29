@@ -12,7 +12,6 @@ import {
   StockEntryCalculatedMetrics,
 } from '../types/stockEntry.types';
 import {
-  generateDefaultBatchNumber,
   getTodayFormattedDate,
   calculateStockEntryMetrics,
 } from '../utils/stockEntry.utils';
@@ -37,7 +36,7 @@ export const useStockEntryForm = () => {
       costPrice: 0,
       sellingPrice: 0,
       receptionDate: getTodayFormattedDate(),
-      batchNumber: generateDefaultBatchNumber(),
+      batchNumber: '',
       imageId: '',
       imageUrl: '',
       images: [],

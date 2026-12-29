@@ -63,7 +63,7 @@ export const ProductDetailFinancialCards: React.FC<ProductDetailFinancialCardsPr
       <div className="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-xs bg-gradient-to-br from-white to-amber-50/20">
         <div className="flex items-center justify-between text-amber-600 mb-2">
           <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
-            Mejor Margen por Lote
+            Mejor Margen por Proveedor
           </span>
           <Award className="w-4 h-4 text-amber-500" />
         </div>
@@ -78,7 +78,7 @@ export const ProductDetailFinancialCards: React.FC<ProductDetailFinancialCardsPr
               </span>
             </div>
             <p className="text-[11px] text-amber-700/80 mt-1 truncate">
-              {metrics.bestMarginLot.batchNumber ? `Lote ${metrics.bestMarginLot.batchNumber} • ` : ''}
+              {metrics.bestMarginLot.batchNumber ? `Proveedor: ${metrics.bestMarginLot.batchNumber} • ` : ''}
               Compra a {formatCurrency(metrics.bestMarginLot.unitCost)}
             </p>
           </>

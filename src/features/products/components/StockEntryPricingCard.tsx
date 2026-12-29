@@ -225,8 +225,7 @@ export const StockEntryPricingCard: React.FC<StockEntryPricingCardProps> = ({
             name="batchNumber"
             control={control}
             label={t('entry.batchNumber')}
-            placeholder="LOT-2026-FRAG-B42"
-            className="font-mono uppercase"
+            placeholder="Ej: Distribuidora Aromas PY"
           />
         </div>
       </div>

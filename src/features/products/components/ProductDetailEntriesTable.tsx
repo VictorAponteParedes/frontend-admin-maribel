@@ -38,10 +38,10 @@ export const ProductDetailEntriesTable: React.FC<ProductDetailEntriesTableProps>
           <Clock className="w-5 h-5 text-stone-700" />
           <div>
             <h3 className="font-serif font-bold text-stone-900 text-base">
-              Historial de Compras, Lotes y Márgenes ({entries.length})
+              Historial de Compras, Proveedores y Márgenes ({entries.length})
             </h3>
             <p className="text-xs text-stone-500">
-              Registro histórico de recepciones por fecha y análisis de rentabilidad por lote frente al precio de venta fijo ({formatCurrency(sellingPrice)})
+              Registro histórico de recepciones por fecha y análisis de rentabilidad por proveedor frente al precio de venta fijo ({formatCurrency(sellingPrice)})
             </p>
           </div>
         </div>
@@ -53,11 +53,11 @@ export const ProductDetailEntriesTable: React.FC<ProductDetailEntriesTableProps>
             <thead className="bg-stone-50 text-stone-500 uppercase tracking-wider text-[11px] border-b border-stone-200">
               <tr>
                 <th className="px-5 py-3.5">Fecha Recepción</th>
-                <th className="px-5 py-3.5">N° Lote</th>
+                <th className="px-5 py-3.5">Proveedor</th>
                 <th className="px-5 py-3.5 text-center">Cantidad</th>
                 <th className="px-5 py-3.5 text-right">Precio de Compra</th>
                 <th className="px-5 py-3.5 text-right">Inversión Total</th>
-                <th className="px-5 py-3.5 text-right">Margen del Lote</th>
+                <th className="px-5 py-3.5 text-right">Margen</th>
                 <th className="px-5 py-3.5 text-center">Rendimiento</th>
               </tr>
             </thead>
@@ -97,7 +97,7 @@ export const ProductDetailEntriesTable: React.FC<ProductDetailEntriesTableProps>
                           {entry.batchNumber}
                         </span>
                       ) : (
-                        <span className="text-stone-400 text-[11px] italic">Sin lote</span>
+                        <span className="text-stone-400 text-[11px] italic">Sin proveedor</span>
                       )}
                     </td>
 

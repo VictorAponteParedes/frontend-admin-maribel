@@ -296,7 +296,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                     <thead className="bg-stone-50 text-stone-500 uppercase tracking-wider text-[10px] border-b border-stone-200 sticky top-0 bg-stone-50 z-10">
                       <tr>
                         <th className="px-3.5 py-2.5 whitespace-nowrap">Código / SKU</th>
-                        <th className="px-3.5 py-2.5 whitespace-nowrap">N° Lote</th>
+                        <th className="px-3.5 py-2.5 whitespace-nowrap">Proveedor</th>
                         <th className="px-3.5 py-2.5 whitespace-nowrap">Marca</th>
                         <th className="px-3.5 py-2.5">Descripción de Producto</th>
                         <th className="px-3.5 py-2.5 whitespace-nowrap">Medida</th>
@@ -317,7 +317,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                                 {it.batchNumber}
                               </span>
                             ) : (
-                              <span className="text-stone-300 italic text-[11px]">Sin lote</span>
+                              <span className="text-stone-300 italic text-[11px]">Sin proveedor</span>
                             )}
                           </td>
                           <td className="px-3.5 py-2.5 font-medium text-stone-800 whitespace-nowrap">
