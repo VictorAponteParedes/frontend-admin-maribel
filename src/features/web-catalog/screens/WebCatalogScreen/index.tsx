@@ -1,17 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Gift, ExternalLink, Globe, Loader2 } from 'lucide-react';
+import { Sparkles, Gift, Layers, ExternalLink, Globe, Loader2 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { useWebCatalogStore } from '../../store/useWebCatalogStore';
 import { IndividualProductsTab } from '../../components/IndividualProductsTab';
 import { CombosCreatorTab } from '../../components/CombosCreatorTab';
+import { SectionsManagerTab } from '../../components/SectionsManagerTab';
 
-type CatalogTab = 'individual' | 'combos';
+type CatalogTab = 'individual' | 'combos' | 'sections';
 
 export const WebCatalogScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState<CatalogTab>('individual');
 
   const products = useWebCatalogStore((state) => state.products);
   const combos = useWebCatalogStore((state) => state.combos);
+  const sections = useWebCatalogStore((state) => state.sections);
   const isLoading = useWebCatalogStore((state) => state.isLoading);
   const fetchCatalogData = useWebCatalogStore((state) => state.fetchCatalogData);
 
@@ -21,6 +23,7 @@ export const WebCatalogScreen: React.FC = () => {
 
   const publishedProductsCount = products.filter((p) => p.isWebVisible).length;
   const activeCombosCount = combos.filter((c) => c.isActive).length;
+  const activeSectionsCount = sections.filter((s) => s.isActive).length;
 
   return (
     <div className="space-y-6">
@@ -94,14 +97,38 @@ export const WebCatalogScreen: React.FC = () => {
             {activeCombosCount} activos
           </span>
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('sections')}
+          className={`relative pb-3.5 px-4 font-medium text-sm flex items-center gap-2.5 transition-colors ${
+            activeTab === 'sections'
+              ? 'text-maribel-900 border-b-2 border-maribel-700 font-semibold'
+              : 'text-stone-500 hover:text-stone-800'
+          }`}
+        >
+          <Layers className="w-4 h-4 text-maribel-700" />
+          <span>Secciones Web</span>
+          <span
+            className={`text-xs px-2 py-0.5 rounded-full ${
+              activeTab === 'sections'
+                ? 'bg-rose-100 text-maribel-800 font-semibold'
+                : 'bg-stone-100 text-stone-600'
+            }`}
+          >
+            {activeSectionsCount} activas
+          </span>
+        </button>
       </div>
 
       {/* Tab Panels */}
       <div>
         {activeTab === 'individual' ? (
           <IndividualProductsTab />
-        ) : (
+        ) : activeTab === 'combos' ? (
           <CombosCreatorTab />
+        ) : (
+          <SectionsManagerTab />
         )}
       </div>
     </div>

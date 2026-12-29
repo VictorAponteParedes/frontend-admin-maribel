@@ -5,8 +5,11 @@ import {
   ComboItemSelection,
   WebCategory,
   WebBadge,
+  WebSection,
+  WebSectionPayload,
 } from '../types/webCatalog.types';
 import { combosService } from '../services/combos.service';
+import { sectionsService } from '../services/sections.service';
 import { productsService } from '@/features/products/services/products.service';
 import { Product } from '@/features/products/types/product.types';
 import { resolveImageUrl } from '@/services/files.service';
@@ -15,14 +18,23 @@ import { toast } from '@/store/useToastStore';
 interface WebCatalogState {
   products: WebProduct[];
   combos: WebCombo[];
+  sections: WebSection[];
   isLoading: boolean;
   error: string | null;
   fetchCatalogData: () => Promise<void>;
   fetchProducts: () => Promise<void>;
   fetchCombos: () => Promise<void>;
+  fetchSections: () => Promise<void>;
   toggleProductVisibility: (id: string) => Promise<boolean>;
   updateProduct: (id: string, updates: Partial<WebProduct>) => Promise<boolean>;
   toggleComboActive: (id: string) => Promise<boolean>;
+  createSection: (data: WebSectionPayload) => Promise<WebSection | null>;
+  updateSection: (
+    id: string,
+    data: Partial<WebSectionPayload>
+  ) => Promise<WebSection | null>;
+  toggleSectionActive: (id: string) => Promise<boolean>;
+  deleteSection: (id: string) => Promise<boolean>;
   createCombo: (data: {
     title: string;
     kicker: string;
@@ -86,13 +98,18 @@ function mapProductToWebProduct(prod: Product): WebProduct {
 export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
   products: [],
   combos: [],
+  sections: [],
   isLoading: false,
   error: null,
 
   fetchCatalogData: async () => {
     set({ isLoading: true, error: null });
     try {
-      await Promise.all([get().fetchProducts(), get().fetchCombos()]);
+      await Promise.all([
+        get().fetchProducts(),
+        get().fetchCombos(),
+        get().fetchSections(),
+      ]);
     } catch (err: unknown) {
       const message =
         err instanceof Error ? err.message : 'Error al sincronizar catálogo web.';
@@ -123,6 +140,123 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         err instanceof Error ? err.message : 'Error al cargar combos promocionales.';
       console.error(message);
       toast.error('Error al cargar combos', message);
+    }
+  },
+
+  fetchSections: async () => {
+    try {
+      const items = await sectionsService.fetchSections();
+      set({ sections: items || [] });
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : 'Error al cargar secciones web.';
+      console.error(message);
+    }
+  },
+
+  createSection: async (data) => {
+    set({ isLoading: true });
+    try {
+      const created = await sectionsService.createSection(data);
+      set((state) => ({
+        sections: [...state.sections, created].sort(
+          (a, b) => a.displayOrder - b.displayOrder
+        ),
+      }));
+      toast.success(
+        'Sección Creada',
+        `"${created.title}" se publicó correctamente.`
+      );
+      return created;
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : 'No se pudo crear la sección.';
+      toast.error('Error al crear sección', message);
+      return null;
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+
+  updateSection: async (id, data) => {
+    set({ isLoading: true });
+    try {
+      const updated = await sectionsService.updateSection(id, data);
+      set((state) => ({
+        sections: state.sections
+          .map((s) => (s.id === id ? updated : s))
+          .sort((a, b) => a.displayOrder - b.displayOrder),
+      }));
+      toast.success(
+        'Sección Actualizada',
+        `"${updated.title}" se guardó correctamente.`
+      );
+      return updated;
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : 'No se pudo actualizar la sección.';
+      toast.error('Error al actualizar', message);
+      return null;
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+
+  toggleSectionActive: async (id) => {
+    const target = get().sections.find((s) => s.id === id);
+    if (!target) return false;
+
+    const nextActive = !target.isActive;
+    set((state) => ({
+      sections: state.sections.map((s) =>
+        s.id === id ? { ...s, isActive: nextActive } : s
+      ),
+    }));
+
+    try {
+      const updated = await sectionsService.toggleSectionActive(id);
+      set((state) => ({
+        sections: state.sections.map((s) => (s.id === id ? updated : s)),
+      }));
+      if (nextActive) {
+        toast.success('Sección Activada', `"${target.title}" ahora es visible.`);
+      } else {
+        toast.info('Sección Pausada', `"${target.title}" se ocultó temporalmente.`);
+      }
+      return true;
+    } catch (err: unknown) {
+      set((state) => ({
+        sections: state.sections.map((s) =>
+          s.id === id ? { ...s, isActive: !nextActive } : s
+        ),
+      }));
+      const message =
+        err instanceof Error ? err.message : 'No se pudo cambiar el estado.';
+      toast.error('Error', message);
+      return false;
+    }
+  },
+
+  deleteSection: async (id) => {
+    const target = get().sections.find((s) => s.id === id);
+    set({ isLoading: true });
+    try {
+      await sectionsService.deleteSection(id);
+      set((state) => ({
+        sections: state.sections.filter((s) => s.id !== id),
+      }));
+      toast.success(
+        'Sección Eliminada',
+        target ? `"${target.title}" fue eliminada.` : 'Sección eliminada.'
+      );
+      return true;
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : 'No se pudo eliminar la sección.';
+      toast.error('Error al eliminar', message);
+      return false;
+    } finally {
+      set({ isLoading: false });
     }
   },
 

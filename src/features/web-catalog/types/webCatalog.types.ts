@@ -46,3 +46,50 @@ export interface WebCombo {
   isActive: boolean;
   createdAt: string;
 }
+
+export type WebSectionFilterMode = 'MANUAL' | 'CATEGORY' | 'DISCOUNT';
+
+export type WebSectionIcon =
+  | 'none'
+  | 'sparkles'
+  | 'flame'
+  | 'tag'
+  | 'percent'
+  | 'gift'
+  | 'baby'
+  | 'star'
+  | 'heart';
+
+export interface WebSection {
+  id: string;
+  title: string;
+  slug: string;
+  kicker: string | null;
+  subtitle: string | null;
+  icon: WebSectionIcon;
+  filterMode: WebSectionFilterMode;
+  categoryName: string | null;
+  showInHome: boolean;
+  showInHeader: boolean;
+  isActive: boolean;
+  displayOrder: number;
+  productIds: string[];
+  productsCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WebSectionPayload {
+  title: string;
+  slug?: string;
+  kicker?: string;
+  subtitle?: string;
+  icon?: WebSectionIcon;
+  filterMode: WebSectionFilterMode;
+  categoryName?: string;
+  showInHome: boolean;
+  showInHeader: boolean;
+  isActive: boolean;
+  displayOrder: number;
+  productIds?: string[];
+}
