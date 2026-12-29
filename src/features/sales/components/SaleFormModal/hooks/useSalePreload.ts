@@ -4,6 +4,7 @@ import { CartItem } from '@/features/sales/types/sale.types';
 import { useCustomerStore } from '@/store/useCustomerStore';
 import { useInventoryStore } from '@/store/useInventoryStore';
 import { useSalesStore } from '@/store/useSalesStore';
+import { resolveImageUrl } from '@/services/files.service';
 
 interface UseSalePreloadProps {
   onPreloadCart: (items: CartItem[]) => void;
@@ -51,6 +52,12 @@ export const useSalePreload = ({
                 p.brand.trim().toLowerCase() === item.brand.trim().toLowerCase())
           );
 
+        const rawImage =
+          invProduct?.imageUrl ||
+          (Array.isArray(invProduct?.images) && invProduct.images.length > 0
+            ? invProduct.images[0]
+            : null);
+
         return {
           barcode: invProduct ? invProduct.barcode : item.barcode,
           brand: invProduct ? invProduct.brand : item.brand,
@@ -60,6 +67,7 @@ export const useSalePreload = ({
           stock: invProduct ? invProduct.stock : 0,
           quantity: item.quantity,
           subtotal: item.unitPrice * item.quantity,
+          imageUrl: rawImage ? resolveImageUrl(rawImage) : null,
         };
       });
       onPreloadCart(preloadedCart);

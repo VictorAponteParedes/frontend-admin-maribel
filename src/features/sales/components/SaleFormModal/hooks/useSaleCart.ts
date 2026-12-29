@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Product } from '@/features/products/types/product.types';
 import { CartItem } from '@/features/sales/types/sale.types';
 import { useInventoryStore } from '@/store/useInventoryStore';
+import { resolveImageUrl } from '@/services/files.service';
 import { useTranslation } from '@/locale';
 
 interface UseSaleCartProps {
@@ -52,6 +53,12 @@ export const useSaleCart = ({ onError, onClearError }: UseSaleCartProps) => {
           return prev;
         }
 
+        const rawImage =
+          product.imageUrl ||
+          (Array.isArray(product.images) && product.images.length > 0
+            ? product.images[0]
+            : null);
+
         const newItem: CartItem = {
           barcode: product.barcode,
           brand: product.brand,
@@ -61,6 +68,7 @@ export const useSaleCart = ({ onError, onClearError }: UseSaleCartProps) => {
           stock: product.stock,
           quantity: quantityToAdd,
           subtotal: product.price * quantityToAdd,
+          imageUrl: rawImage ? resolveImageUrl(rawImage) : null,
         };
         return [...prev, newItem];
       }

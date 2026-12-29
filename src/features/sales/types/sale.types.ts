@@ -7,6 +7,7 @@ export interface CartItem {
   stock: number;
   quantity: number;
   subtotal: number;
+  imageUrl?: string | null;
 }
 
 export interface SaleItem {
@@ -31,6 +32,7 @@ export interface Sale {
   customerAddress?: string;
   items: SaleItem[];
   totalQuantity: number;
+  deliveryFee?: number;
   total: number;
   status: 'CONFIRMED' | 'PENDING' | 'CANCELLED';
 }

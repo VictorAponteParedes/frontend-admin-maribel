@@ -14,6 +14,9 @@ export interface PreloadedOrderSale {
   customerName: string;
   customerPhone?: string;
   customerAddress?: string;
+  deliveryType?: 'DELIVERY' | 'PICKUP';
+  deliveryFee?: number;
+  deliveryCity?: string;
   items: {
     barcode: string;
     brand: string;

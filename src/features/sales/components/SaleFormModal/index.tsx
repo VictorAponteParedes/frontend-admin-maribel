@@ -63,49 +63,57 @@ export const SaleFormModal: React.FC = () => {
               />
             )}
 
-            {/* Buscador / Escáner de Productos */}
-            <SaleFormProductScanner
-              searchInput={state.searchInput}
-              onSearchChange={(val) => {
-                actions.setSearchInput(val);
-                actions.setIsSearchingLive(true);
-              }}
-              onClearSearch={() => {
-                actions.setSearchInput('');
-                actions.setIsSearchingLive(false);
-              }}
-              searchInputRef={refs.searchInputRef}
-              onSubmit={actions.handleScanSubmit}
-              isSearchingLive={state.isSearchingLive}
-              liveSearchResults={state.liveSearchResults}
-              quickProducts={state.products}
-              cartItems={state.cartItems}
-              onAddToCart={actions.handleAddToCart}
-            />
+            {/* Buscador / Escáner de Productos (solo para ventas manuales POS) */}
+            {!state.pendingOrderSale && (
+              <SaleFormProductScanner
+                searchInput={state.searchInput}
+                onSearchChange={(val) => {
+                  actions.setSearchInput(val);
+                  actions.setIsSearchingLive(true);
+                }}
+                onClearSearch={() => {
+                  actions.setSearchInput('');
+                  actions.setIsSearchingLive(false);
+                }}
+                searchInputRef={refs.searchInputRef}
+                onSubmit={actions.handleScanSubmit}
+                isSearchingLive={state.isSearchingLive}
+                liveSearchResults={state.liveSearchResults}
+                quickProducts={state.products}
+                cartItems={state.cartItems}
+                onAddToCart={actions.handleAddToCart}
+              />
+            )}
 
             {/* Lista del Carrito */}
             <SaleFormCartList
               cartItems={state.cartItems}
               totalQuantity={state.totalQuantity}
+              isLinkedOrder={Boolean(state.pendingOrderSale)}
               onUpdateQuantity={actions.handleUpdateQuantity}
               onRemoveItem={actions.handleRemoveItem}
               onClearCart={actions.handleClearCart}
             />
 
-            {/* Selección de Cliente */}
-            <div className="pt-2 border-t border-stone-100">
-              <CustomerSelect
-                selectedCustomer={state.selectedCustomer}
-                onSelectCustomer={actions.setSelectedCustomer}
-                customers={state.customers}
-              />
-            </div>
+            {/* Selección de Cliente (solo para ventas manuales POS) */}
+            {!state.pendingOrderSale && (
+              <div className="pt-2 border-t border-stone-100">
+                <CustomerSelect
+                  selectedCustomer={state.selectedCustomer}
+                  onSelectCustomer={actions.setSelectedCustomer}
+                  customers={state.customers}
+                />
+              </div>
+            )}
           </div>
 
           {/* Footer Sticky */}
           <SaleFormModalFooter
             cartItemsCount={state.cartItems.length}
             totalQuantity={state.totalQuantity}
+            subtotalAmount={state.subtotalAmount}
+            deliveryFee={state.deliveryFee}
+            deliveryCity={state.deliveryCity}
             totalAmount={state.totalAmount}
             hasStockError={state.cartItems.some((item) => item.quantity > item.stock)}
             onClose={actions.closeCreateModal}

@@ -52,6 +52,13 @@ export const useSaleFormModal = () => {
     onFocusSearch: scanner.focusSearchInput,
   });
 
+  const deliveryFee =
+    preload.pendingOrderSale?.deliveryType === 'DELIVERY'
+      ? Number(preload.pendingOrderSale.deliveryFee ?? 0)
+      : 0;
+  const deliveryCity = preload.pendingOrderSale?.deliveryCity;
+  const grandTotal = cart.totalAmount + deliveryFee;
+
   // 4. Registro y Cierre de Venta
   const handleSaveSale = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,6 +117,7 @@ export const useSaleFormModal = () => {
         customerName: selectedCustomer ? selectedCustomer.name : t('customerSelect.casualCustomer'),
         customerPhone: selectedCustomer?.phone,
         customerAddress: selectedCustomer?.address,
+        deliveryFee,
         status: 'CONFIRMED',
         items: cart.cartItems.map((item) => ({
           barcode: item.barcode,
@@ -190,7 +198,10 @@ export const useSaleFormModal = () => {
       products: scanner.products,
       customers: preload.customers,
       totalQuantity: cart.totalQuantity,
-      totalAmount: cart.totalAmount,
+      subtotalAmount: cart.totalAmount,
+      deliveryFee,
+      deliveryCity,
+      totalAmount: grandTotal,
     },
     refs: {
       searchInputRef: scanner.searchInputRef,

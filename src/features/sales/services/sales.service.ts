@@ -45,6 +45,7 @@ export interface CreateSalePayload {
   customerPhone?: string;
   customerAddress?: string;
   items: CreateSaleItemPayload[];
+  deliveryFee?: number;
   status?: 'CONFIRMED' | 'PENDING' | 'CANCELLED';
   paymentMethod?: string;
 }

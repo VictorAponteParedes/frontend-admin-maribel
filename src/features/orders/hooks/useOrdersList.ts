@@ -65,6 +65,9 @@ export const useOrdersList = () => {
       customerName: order.customerName,
       customerPhone: order.customerPhone,
       customerAddress: order.location?.address || order.location?.reference,
+      deliveryType: order.deliveryType,
+      deliveryFee: Number(order.deliveryFee ?? 0),
+      deliveryCity: order.location?.city,
       items: order.items.map((item) => ({
         barcode: item.barcode,
         brand: item.brand,

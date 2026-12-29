@@ -9,6 +9,7 @@ import { useTranslation } from '@/locale';
 interface SaleFormCartListProps {
   cartItems: CartItem[];
   totalQuantity: number;
+  isLinkedOrder?: boolean;
   onUpdateQuantity: (barcode: string, nextQty: number) => void;
   onRemoveItem: (barcode: string) => void;
   onClearCart: () => void;
@@ -17,6 +18,7 @@ interface SaleFormCartListProps {
 export const SaleFormCartList: React.FC<SaleFormCartListProps> = ({
   cartItems,
   totalQuantity,
+  isLinkedOrder = false,
   onUpdateQuantity,
   onRemoveItem,
   onClearCart,
@@ -38,7 +40,7 @@ export const SaleFormCartList: React.FC<SaleFormCartListProps> = ({
           )}
         </div>
 
-        {cartItems.length > 0 && (
+        {cartItems.length > 0 && !isLinkedOrder && (
           <Button
             type="button"
             variant="ghost"
@@ -69,10 +71,18 @@ export const SaleFormCartList: React.FC<SaleFormCartListProps> = ({
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   {/* Información del Perfume */}
-                  <div className="flex items-start space-x-3 flex-1 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-white border border-rose-100 flex items-center justify-center text-maribel-700 shrink-0 shadow-2xs mt-0.5">
-                      <Package className="w-4 h-4" />
-                    </div>
+                  <div className="flex items-center space-x-3 flex-1 min-w-0">
+                    {item.imageUrl ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        className="w-12 h-12 rounded-xl object-cover border border-rose-100 shrink-0 shadow-2xs bg-white"
+                      />
+                    ) : (
+                      <div className="w-12 h-12 rounded-xl bg-white border border-rose-100 flex items-center justify-center text-maribel-700 shrink-0 shadow-2xs">
+                        <Package className="w-5 h-5" />
+                      </div>
+                    )}
                     <div className="min-w-0 flex-1">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-maribel-800 block truncate">
                         {item.brand}
@@ -137,16 +147,18 @@ export const SaleFormCartList: React.FC<SaleFormCartListProps> = ({
                     </div>
 
                     {/* Botón Eliminar */}
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="xs"
-                      onClick={() => onRemoveItem(item.barcode)}
-                      className="p-1.5 text-stone-400 hover:text-rose-600 hover:bg-rose-100/70 rounded-lg"
-                      aria-label="Quitar producto"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
+                    {!isLinkedOrder && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="xs"
+                        onClick={() => onRemoveItem(item.barcode)}
+                        className="p-1.5 text-stone-400 hover:text-rose-600 hover:bg-rose-100/70 rounded-lg"
+                        aria-label="Quitar producto"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    )}
                   </div>
                 </div>
 
