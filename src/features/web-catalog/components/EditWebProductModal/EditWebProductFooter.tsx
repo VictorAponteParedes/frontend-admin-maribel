@@ -12,11 +12,11 @@ export const EditWebProductFooter: React.FC<EditWebProductFooterProps> = ({
   isLoading = false,
 }) => {
   return (
-    <div className="pt-4 border-t border-stone-100 flex justify-end gap-2">
+    <div className="px-6 py-4 bg-stone-50/70 border-t border-stone-200/80 flex justify-end gap-2.5 shrink-0">
       <Button
         type="button"
         variant="outline"
-        size="sm"
+        size="md"
         onClick={onCancel}
         disabled={isLoading}
       >
@@ -25,7 +25,7 @@ export const EditWebProductFooter: React.FC<EditWebProductFooterProps> = ({
       <Button
         type="submit"
         variant="primary"
-        size="sm"
+        size="md"
         disabled={isLoading}
         isLoading={isLoading}
         leftIcon={<Check className="w-4 h-4" />}

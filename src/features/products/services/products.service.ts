@@ -120,6 +120,7 @@ export const productsService = {
       imageId?: string;
       imageUrl?: string;
       images?: string[];
+      descriptionTitle?: string;
       description?: string;
       name?: string;
       price?: number;

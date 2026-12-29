@@ -22,6 +22,7 @@ export interface Product {
   imageUrl?: string | null;
   imageId?: string | null;
   images?: string[];
+  descriptionTitle?: string | null;
   description?: string | null;
 }
 

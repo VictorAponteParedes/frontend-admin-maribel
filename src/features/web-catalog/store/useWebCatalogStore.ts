@@ -78,6 +78,8 @@ function mapProductToWebProduct(prod: Product): WebProduct {
     isWebVisible: Boolean(prod.isWebVisible),
     webCategory: categoryName,
     webBadge: (prod.webBadge as WebBadge) || 'Ninguno',
+    descriptionTitle: prod.descriptionTitle || '',
+    description: prod.description || '',
   };
 }
 
@@ -175,6 +177,8 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         imageId: updates.imageId || undefined,
         imageUrl: updates.imageUrl || (updates.images?.[0] ?? undefined),
         images: updates.images,
+        descriptionTitle: updates.descriptionTitle,
+        description: updates.description,
       });
 
       set((state) => ({

@@ -18,6 +18,8 @@ export interface WebProduct {
   isWebVisible: boolean;
   webCategory: WebCategory;
   webBadge?: WebBadge;
+  descriptionTitle?: string;
+  description?: string;
 }
 
 export interface ComboItemSelection {

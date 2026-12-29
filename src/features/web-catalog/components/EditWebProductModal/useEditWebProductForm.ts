@@ -15,6 +15,8 @@ export const useEditWebProductForm = (
   const [webCategory, setWebCategory] = useState<WebCategory>('Femenino');
   const [webBadge, setWebBadge] = useState<WebBadge>('Ninguno');
   const [webPrice, setWebPrice] = useState<string>('');
+  const [descriptionTitle, setDescriptionTitle] = useState<string>('');
+  const [description, setDescription] = useState<string>('');
 
   useEffect(() => {
     if (product) {
@@ -32,6 +34,8 @@ export const useEditWebProductForm = (
       setWebCategory(product.webCategory || 'Femenino');
       setWebBadge(product.webBadge || 'Ninguno');
       setWebPrice(product.webPrice ? formatGuarani(product.webPrice) : '');
+      setDescriptionTitle(product.descriptionTitle || '');
+      setDescription(product.description || '');
     }
   }, [product]);
 
@@ -64,6 +68,8 @@ export const useEditWebProductForm = (
         webCategory,
         webBadge,
         webPrice: webPrice ? parseGuarani(webPrice) : undefined,
+        descriptionTitle: descriptionTitle.trim(),
+        description: description.trim(),
       });
       onClose();
     } finally {
@@ -81,6 +87,8 @@ export const useEditWebProductForm = (
       webCategory,
       webBadge,
       webPrice,
+      descriptionTitle,
+      description,
     },
     actions: {
       setImages: handleImagesChange,
@@ -88,6 +96,8 @@ export const useEditWebProductForm = (
       setIsWebVisible,
       setWebCategory,
       setWebBadge,
+      setDescriptionTitle,
+      setDescription,
       handlePriceChange,
       handleSubmit,
     },

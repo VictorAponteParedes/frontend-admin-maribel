@@ -58,12 +58,57 @@ export const InventorySettingsScreen: React.FC = () => {
     lowStockThreshold !== (settings.lowStockThreshold ?? 5) ||
     blockOutOfStockOrders !== (settings.blockOutOfStockOrders ?? true);
 
+  const handleToggleShowStock = async (nextValue: boolean) => {
+    const previousValue = showStockInWeb;
+    setShowStockInWeb(nextValue);
+    setIsSaving(true);
+    try {
+      await saveSettings({ showStockInWeb: nextValue });
+      toast.success(
+        nextValue ? 'Stock visible en la web' : 'Stock oculto en la web',
+        nextValue
+          ? 'Los clientes ahora verán la cantidad disponible en cada producto.'
+          : 'La cantidad exacta de stock se ocultó en la tienda web.'
+      );
+    } catch {
+      setShowStockInWeb(previousValue);
+      toast.error(
+        'Error al guardar',
+        'No se pudo actualizar la visibilidad de stock en la web.'
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleToggleBlockOutOfStock = async (nextValue: boolean) => {
+    const previousValue = blockOutOfStockOrders;
+    setBlockOutOfStockOrders(nextValue);
+    setIsSaving(true);
+    try {
+      await saveSettings({ blockOutOfStockOrders: nextValue });
+      toast.success(
+        'Configuración guardada',
+        nextValue
+          ? 'Se activó el bloqueo de pedidos sin stock suficiente.'
+          : 'Se desactivó el bloqueo de pedidos sin stock suficiente.'
+      );
+    } catch {
+      setBlockOutOfStockOrders(previousValue);
+      toast.error(
+        'Error al guardar',
+        'No se pudo actualizar la regla de bloqueo por stock.'
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSaving(true);
     try {
       await saveSettings({
-        ...settings,
         showStockInWeb,
         lowStockThreshold: Math.max(1, Number(lowStockThreshold) || 5),
         blockOutOfStockOrders,
@@ -155,7 +200,8 @@ export const InventorySettingsScreen: React.FC = () => {
 
               <ToggleSwitch
                 checked={showStockInWeb}
-                onChange={setShowStockInWeb}
+                onChange={handleToggleShowStock}
+                disabled={isSaving}
                 size="md"
                 activeColor="bg-maribel-700"
                 ariaLabel="Mostrar stock en la tienda web"
@@ -191,7 +237,8 @@ export const InventorySettingsScreen: React.FC = () => {
 
               <ToggleSwitch
                 checked={blockOutOfStockOrders}
-                onChange={setBlockOutOfStockOrders}
+                onChange={handleToggleBlockOutOfStock}
+                disabled={isSaving}
                 size="md"
                 activeColor="bg-emerald-600"
                 ariaLabel="Bloquear pedidos sin stock"
