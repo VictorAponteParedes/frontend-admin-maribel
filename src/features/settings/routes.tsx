@@ -20,6 +20,12 @@ const InventorySettingsScreen = lazyLoad(() =>
   }))
 );
 
+const ShippingSettingsScreen = lazyLoad(() =>
+  import('./screens/ShippingSettingsScreen').then((module) => ({
+    default: module.ShippingSettingsScreen,
+  }))
+);
+
 export const SETTINGS_ROUTES: RouteConfig[] = [
   {
     path: RoutesView.SETTINGS,
@@ -45,6 +51,18 @@ export const SETTINGS_ROUTES: RouteConfig[] = [
       <PrivateLayout>
         <Suspense fallback={<LoadingSpinner fullScreen message="Cargando ajustes de inventario..." />}>
           <InventorySettingsScreen />
+        </Suspense>
+      </PrivateLayout>
+    ),
+    isProtected: true,
+    requiredRole: 'ADMIN',
+  },
+  {
+    path: RoutesView.SETTINGS_SHIPPING,
+    element: (
+      <PrivateLayout>
+        <Suspense fallback={<LoadingSpinner fullScreen message="Cargando tarifas de envío..." />}>
+          <ShippingSettingsScreen />
         </Suspense>
       </PrivateLayout>
     ),

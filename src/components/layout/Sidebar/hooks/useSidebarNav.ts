@@ -175,6 +175,13 @@ export const useSidebarNav = () => {
             isActive: location.pathname === RoutesView.SETTINGS_INVENTORY,
           },
           {
+            path: RoutesView.SETTINGS_SHIPPING,
+            label: 'Envíos & Tarifas',
+            icon: Truck,
+            requiredRole: 'ADMIN',
+            isActive: location.pathname === RoutesView.SETTINGS_SHIPPING,
+          },
+          {
             path: RoutesView.SETTINGS_WHATSAPP,
             label: 'Integración WhatsApp',
             icon: MessageSquare,

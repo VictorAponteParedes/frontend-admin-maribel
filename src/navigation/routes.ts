@@ -16,6 +16,7 @@ export const RoutesView = {
   SETTINGS: '/settings',
   SETTINGS_STORE: '/settings/store',
   SETTINGS_INVENTORY: '/settings/inventory',
+  SETTINGS_SHIPPING: '/settings/shipping',
   SETTINGS_WHATSAPP: '/settings/whatsapp',
 
   // Dynamic route helpers
