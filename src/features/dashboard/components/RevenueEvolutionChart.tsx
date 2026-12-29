@@ -31,8 +31,13 @@ export const RevenueEvolutionChart: React.FC<RevenueEvolutionChartProps> = ({ da
   const chartHeight = height - paddingTop - paddingBottom;
   const bottomY = height - paddingBottom;
 
-  const maxVal = 500000;
-  const yTicks = [500000, 375000, 250000, 125000, 0];
+  const rawMax = Math.max(
+    100000,
+    ...points.map((p) => Math.max(p.current, p.previous))
+  );
+  const step = Math.ceil(rawMax / 4 / 50000) * 50000;
+  const maxVal = step * 4;
+  const yTicks = [maxVal, step * 3, step * 2, step, 0];
 
   const getX = (index: number) => {
     return paddingLeft + (index / (points.length - 1)) * chartWidth;
@@ -65,7 +70,7 @@ export const RevenueEvolutionChart: React.FC<RevenueEvolutionChartProps> = ({ da
   const currentAreaPath = `${currentLinePath} L ${currentPts[currentPts.length - 1].x} ${bottomY} L ${currentPts[0].x} ${bottomY} Z`;
 
   const formatCurrency = (val: number) => {
-    return `$ ${val.toLocaleString('es-CO')}`;
+    return `Gs. ${val.toLocaleString('es-PY')}`;
   };
 
   const activePoint: RevenuePoint = points[hoveredIndex] || points[defaultHoverIndex];
@@ -181,7 +186,12 @@ export const RevenueEvolutionChart: React.FC<RevenueEvolutionChartProps> = ({ da
           {/* Horizontal Grid lines and Y-Axis Labels */}
           {yTicks.map((val) => {
             const y = getY(val);
-            const label = val === 0 ? '$ 0' : `$ ${val / 1000}k`;
+            const label =
+              val === 0
+                ? 'Gs. 0'
+                : val >= 1000000
+                  ? `Gs. ${(val / 1000000).toFixed(1)}M`
+                  : `Gs. ${Math.round(val / 1000)}k`;
             return (
               <g key={val}>
                 <text

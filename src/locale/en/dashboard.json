@@ -14,8 +14,8 @@
   "revenueEvolution": {
     "title": "Revenue & Sales Evolution",
     "subtitle": "Comparison of current period vs. previous period",
-    "currentPeriod": "Current November",
-    "previousPeriod": "Previous Month",
+    "currentPeriod": "Last 7 days",
+    "previousPeriod": "Previous week",
     "peakTag": "Peak",
     "bestDayLabel": "Best day of the cycle:",
     "drivenBy": "driven by {{brand}} fragrances.",
@@ -31,7 +31,18 @@
       "tuesday": "Tuesday"
     },
     "months": {
-      "nov": "Nov"
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
     }
   },
   "brandSales": {

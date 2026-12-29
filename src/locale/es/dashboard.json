@@ -14,8 +14,8 @@
   "revenueEvolution": {
     "title": "Evolución de Ingresos & Ventas",
     "subtitle": "Comparativa del período actual vs. período anterior",
-    "currentPeriod": "Noviembre actual",
-    "previousPeriod": "Mes anterior",
+    "currentPeriod": "Últimos 7 días",
+    "previousPeriod": "Semana anterior",
     "peakTag": "Pico",
     "bestDayLabel": "Mejor día del ciclo:",
     "drivenBy": "impulsado por fragancias {{brand}}.",
@@ -31,7 +31,18 @@
       "tuesday": "Martes"
     },
     "months": {
-      "nov": "Nov"
+      "jan": "Ene",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Abr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Ago",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dic"
     }
   },
   "brandSales": {

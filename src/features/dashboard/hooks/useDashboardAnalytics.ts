@@ -1,204 +1,289 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useSalesStore } from '@/store/useSalesStore';
-import { useOrdersStore } from '@/store/useOrdersStore';
+import { useInventoryStore } from '@/store/useInventoryStore';
+import { useSettingsStore } from '@/features/settings/store/useSettingsStore';
+import { formatCurrency } from '@/utils/formatters';
 import {
   BrandSaleShare,
+  DashboardMetric,
   RevenueEvolutionData,
   RevenuePoint,
 } from '@/features/dashboard/types/dashboard.types';
 
+const BRAND_COLORS = ['#880E2B', '#A20D32', '#C97B8A', '#DEC0B9', '#D4D4D8'];
+
+const MONTH_SHORT_ES = [
+  'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+  'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic',
+];
+
+const MONTH_KEYS = [
+  'jan', 'feb', 'mar', 'apr', 'may', 'jun',
+  'jul', 'aug', 'sep', 'oct', 'nov', 'dec',
+];
+
+const DAY_NAMES_ES = [
+  'Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado',
+];
+
+const DAY_KEYS = [
+  'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday',
+];
+
+function parseSaleDate(dateStr?: string): Date | null {
+  if (!dateStr) return null;
+  const trimmed = dateStr.trim();
+  if (trimmed.includes('/')) {
+    const parts = trimmed.split('/').map((n) => parseInt(n, 10));
+    if (parts.length === 3 && !parts.some(Number.isNaN)) {
+      const [day, month, year] = parts;
+      return new Date(year, month - 1, day);
+    }
+  }
+  const parsed = new Date(trimmed);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+function getDateKey(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 export const useDashboardAnalytics = () => {
   const sales = useSalesStore((state) => state.sales);
-  const orders = useOrdersStore((state) => state.orders);
+  const fetchSales = useSalesStore((state) => state.fetchSales);
+  const fetchMetrics = useSalesStore((state) => state.fetchMetrics);
 
-  // Compute brand sales distribution
-  const brandSales = useMemo<BrandSaleShare[]>(() => {
-    // Baseline distribution reflecting the monthly store metrics
-    const baselineAmounts: Record<string, number> = {
-      'Cool Girl Fragrance': 1650000,
-      'Story of Flower': 897000,
-      'Look Girl Fragrances': 552000,
-      'Otras Marcas / Acc.': 345000,
-    };
+  const products = useInventoryStore((state) => state.products);
+  const fetchProducts = useInventoryStore((state) => state.fetchProducts);
 
-    // Add sales from sales store
-    sales.forEach((sale) => {
-      sale.items.forEach((item) => {
-        const brandUpper = item.brand.toUpperCase();
-        if (brandUpper.includes('COOL GIRL')) {
-          baselineAmounts['Cool Girl Fragrance'] += item.subtotal;
-        } else if (brandUpper.includes('STORY OF FLOWER')) {
-          baselineAmounts['Story of Flower'] += item.subtotal;
-        } else if (brandUpper.includes('LOOK GIRL')) {
-          baselineAmounts['Look Girl Fragrances'] += item.subtotal;
-        } else {
-          baselineAmounts['Otras Marcas / Acc.'] += item.subtotal;
-        }
-      });
-    });
+  const lowStockThreshold = useSettingsStore(
+    (state) => state.settings.lowStockThreshold ?? 5
+  );
+  const fetchSettings = useSettingsStore((state) => state.fetchSettings);
 
-    // Add orders from orders store
-    orders.forEach((order) => {
-      order.items.forEach((item) => {
-        const brandUpper = item.brand.toUpperCase();
-        if (brandUpper.includes('COOL GIRL')) {
-          baselineAmounts['Cool Girl Fragrance'] += item.subtotal;
-        } else if (brandUpper.includes('STORY OF FLOWER')) {
-          baselineAmounts['Story of Flower'] += item.subtotal;
-        } else if (brandUpper.includes('LOOK GIRL')) {
-          baselineAmounts['Look Girl Fragrances'] += item.subtotal;
-        } else {
-          baselineAmounts['Otras Marcas / Acc.'] += item.subtotal;
-        }
-      });
-    });
+  useEffect(() => {
+    fetchSales({ limit: 500 });
+    fetchMetrics();
+    fetchProducts();
+    fetchSettings();
+  }, [fetchSales, fetchMetrics, fetchProducts, fetchSettings]);
 
-    const totalRevenue = Object.values(baselineAmounts).reduce(
-      (acc, val) => acc + val,
-      0
-    );
+  const confirmedSales = useMemo(
+    () => sales.filter((s) => s.status === 'CONFIRMED'),
+    [sales]
+  );
 
-    const brandConfigs: Record<
-      string,
-      { id: string; color: string }
-    > = {
-      'Cool Girl Fragrance': { id: 'cool-girl', color: '#880E2B' },
-      'Story of Flower': { id: 'story-of-flower', color: '#A20D32' },
-      'Look Girl Fragrances': { id: 'look-girl', color: '#DEC0B9' },
-      'Otras Marcas / Acc.': { id: 'other-brands', color: '#D4D4D8' },
-    };
+  // 1. Métricas reales de las 4 tarjetas superiores
+  const metrics = useMemo<DashboardMetric[]>(() => {
+    const now = new Date();
+    const todayKey = getDateKey(now);
+    const currentMonth = now.getMonth();
+    const currentYear = now.getFullYear();
 
-    const result: BrandSaleShare[] = Object.entries(baselineAmounts).map(
-      ([brand, amount]) => {
-        const percentage = totalRevenue > 0 ? Math.round((amount / totalRevenue) * 100) : 0;
-        return {
-          id: brandConfigs[brand]?.id || brand,
-          brand,
-          amount,
-          percentage,
-          color: brandConfigs[brand]?.color || '#A8A29E',
-        };
+    const prevMonthDate = new Date(currentYear, currentMonth - 1, 1);
+    const prevMonth = prevMonthDate.getMonth();
+    const prevMonthYear = prevMonthDate.getFullYear();
+
+    let monthlyAmount = 0;
+    let monthlyCount = 0;
+    let prevMonthAmount = 0;
+    let todayCount = 0;
+    let todayAmount = 0;
+
+    confirmedSales.forEach((sale) => {
+      const parsed = parseSaleDate(sale.date);
+      if (!parsed) return;
+
+      const amount = Number(sale.total || 0);
+      if (
+        parsed.getMonth() === currentMonth &&
+        parsed.getFullYear() === currentYear
+      ) {
+        monthlyAmount += amount;
+        monthlyCount += 1;
+      } else if (
+        parsed.getMonth() === prevMonth &&
+        parsed.getFullYear() === prevMonthYear
+      ) {
+        prevMonthAmount += amount;
       }
-    );
 
-    // Sort descending by amount
-    return result.sort((a, b) => b.amount - a.amount);
-  }, [sales, orders]);
+      if (getDateKey(parsed) === todayKey) {
+        todayCount += 1;
+        todayAmount += amount;
+      }
+    });
 
-  // Compute Revenue evolution comparison
-  const revenueEvolution = useMemo<RevenueEvolutionData>(() => {
-    // Current points along the month timeline
-    const basePoints: RevenuePoint[] = [
+    let monthlyChange = `${monthlyCount} ${monthlyCount === 1 ? 'venta' : 'ventas'}`;
+    let isMonthlyPositive = monthlyAmount > 0;
+    if (prevMonthAmount > 0) {
+      const diffPct = Math.round(
+        ((monthlyAmount - prevMonthAmount) / prevMonthAmount) * 100
+      );
+      monthlyChange = `${diffPct >= 0 ? '+' : ''}${diffPct}%`;
+      isMonthlyPositive = diffPct >= 0;
+    }
+
+    const totalProducts = products.length;
+    const publishedCount = products.filter((p) => p.isWebVisible).length;
+    const lowStockCount = products.filter(
+      (p) => p.stock <= lowStockThreshold
+    ).length;
+
+    return [
       {
-        id: 'p-01',
-        dayLabel: '01 Nov',
-        fullDate: 'Viernes, 01 Nov',
-        dayNumber: '01',
-        monthKey: 'nov',
-        dayKey: 'friday',
-        changePercent: '-12%',
-        current: 125000,
-        previous: 160000,
-        changeVsAvg: '-12% vs promedio semanal',
+        id: 'monthly-sales',
+        titleKey: 'monthlySales',
+        value: formatCurrency(monthlyAmount),
+        change: monthlyChange,
+        isPositive: isMonthlyPositive,
       },
       {
-        id: 'p-06',
-        dayLabel: '06 Nov',
-        fullDate: 'Miércoles, 06 Nov',
-        dayNumber: '06',
-        monthKey: 'nov',
-        dayKey: 'wednesday',
-        changePercent: '+4%',
-        current: 215000,
-        previous: 185000,
-        changeVsAvg: '+4% vs promedio semanal',
+        id: 'active-orders',
+        titleKey: 'activeOrders',
+        value: String(todayCount),
+        change: formatCurrency(todayAmount),
+        isPositive: todayCount > 0,
       },
       {
-        id: 'p-11',
-        dayLabel: '11 Nov',
-        fullDate: 'Lunes, 11 Nov',
-        dayNumber: '11',
-        monthKey: 'nov',
-        dayKey: 'monday',
-        changePercent: '+8%',
-        current: 285000,
-        previous: 245000,
-        changeVsAvg: '+8% vs promedio semanal',
+        id: 'total-products',
+        titleKey: 'totalProducts',
+        value: String(totalProducts),
+        change: `${publishedCount} en web`,
+        isPositive: true,
       },
       {
-        id: 'p-16',
-        dayLabel: '16 Nov',
-        fullDate: 'Sábado, 16 Nov',
-        dayNumber: '16',
-        monthKey: 'nov',
-        dayKey: 'saturday',
-        changePercent: '+15%',
-        current: 410000,
-        previous: 320000,
-        changeVsAvg: '+15% vs promedio semanal',
-      },
-      {
-        id: 'p-21',
-        dayLabel: '21 Nov (Pico)',
-        fullDate: 'Sábado, 21 Nov',
-        dayNumber: '21',
-        monthKey: 'nov',
-        dayKey: 'saturday',
-        changePercent: '+22%',
-        current: 485000,
-        previous: 380000,
-        isPeak: true,
-        changeVsAvg: '+22% vs promedio semanal',
-      },
-      {
-        id: 'p-26',
-        dayLabel: '26 Nov',
-        fullDate: 'Jueves, 26 Nov',
-        dayNumber: '26',
-        monthKey: 'nov',
-        dayKey: 'thursday',
-        changePercent: '+11%',
-        current: 440000,
-        previous: 410000,
-        changeVsAvg: '+11% vs promedio semanal',
-      },
-      {
-        id: 'p-30',
-        dayLabel: '30 Nov',
-        fullDate: 'Lunes, 30 Nov',
-        dayNumber: '30',
-        monthKey: 'nov',
-        dayKey: 'monday',
-        changePercent: '+18%',
-        current: 495000,
-        previous: 430000,
-        changeVsAvg: '+18% vs promedio semanal',
+        id: 'low-stock',
+        titleKey: 'lowStock',
+        value: String(lowStockCount),
+        change: `≤ ${lowStockThreshold} uds`,
+        isPositive: lowStockCount === 0,
       },
     ];
+  }, [confirmedSales, products, lowStockThreshold]);
 
-    // Find peak point
-    let peak = basePoints[0];
-    basePoints.forEach((pt) => {
-      if (pt.current > peak.current) {
-        peak = pt;
+  // 2. Distribución real de ventas por marca
+  const brandSales = useMemo<BrandSaleShare[]>(() => {
+    const brandMap = new Map<string, number>();
+
+    confirmedSales.forEach((sale) => {
+      sale.items.forEach((item) => {
+        const brandName = (item.brand || 'Otras Marcas').trim();
+        brandMap.set(
+          brandName,
+          (brandMap.get(brandName) || 0) + Number(item.subtotal || 0)
+        );
+      });
+    });
+
+    const sorted = Array.from(brandMap.entries()).sort((a, b) => b[1] - a[1]);
+    const totalRevenue = sorted.reduce((acc, [, val]) => acc + val, 0);
+
+    if (sorted.length === 0) {
+      return [];
+    }
+
+    const topEntries = sorted.slice(0, 4);
+    const othersTotal = sorted
+      .slice(4)
+      .reduce((acc, [, val]) => acc + val, 0);
+
+    if (othersTotal > 0) {
+      topEntries.push(['Otras Marcas', othersTotal]);
+    }
+
+    return topEntries.map(([brand, amount], idx) => ({
+      id: brand.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      brand,
+      amount,
+      percentage: totalRevenue > 0 ? Math.round((amount / totalRevenue) * 100) : 0,
+      color: BRAND_COLORS[idx % BRAND_COLORS.length],
+    }));
+  }, [confirmedSales]);
+
+  // 3. Evolución real de ingresos (últimos 7 días vs 7 días anteriores)
+  const revenueEvolution = useMemo<RevenueEvolutionData>(() => {
+    const totalsByDay = new Map<string, number>();
+
+    confirmedSales.forEach((sale) => {
+      const parsed = parseSaleDate(sale.date);
+      if (!parsed) return;
+      const key = getDateKey(parsed);
+      totalsByDay.set(key, (totalsByDay.get(key) || 0) + Number(sale.total || 0));
+    });
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const points: RevenuePoint[] = [];
+    for (let offset = 6; offset >= 0; offset -= 1) {
+      const d = new Date(today);
+      d.setDate(today.getDate() - offset);
+
+      const prevD = new Date(d);
+      prevD.setDate(d.getDate() - 7);
+
+      const current = totalsByDay.get(getDateKey(d)) || 0;
+      const previous = totalsByDay.get(getDateKey(prevD)) || 0;
+
+      const dayNum = String(d.getDate()).padStart(2, '0');
+      const monthShort = MONTH_SHORT_ES[d.getMonth()];
+      const dayName = DAY_NAMES_ES[d.getDay()];
+
+      let changePercent = '0%';
+      if (previous > 0) {
+        const pct = Math.round(((current - previous) / previous) * 100);
+        changePercent = `${pct >= 0 ? '+' : ''}${pct}%`;
+      } else if (current > 0) {
+        changePercent = '+100%';
+      }
+
+      points.push({
+        id: getDateKey(d),
+        dayLabel: `${dayNum} ${monthShort}`,
+        fullDate: `${dayName}, ${dayNum} ${monthShort}`,
+        dayNumber: dayNum,
+        monthKey: MONTH_KEYS[d.getMonth()],
+        dayKey: DAY_KEYS[d.getDay()],
+        changePercent,
+        current,
+        previous,
+        changeVsAvg: `${changePercent} vs semana anterior`,
+      });
+    }
+
+    let peakIndex = 0;
+    points.forEach((pt, idx) => {
+      if (pt.current > points[peakIndex].current) {
+        peakIndex = idx;
       }
     });
 
-    const topBrand = brandSales[0]?.brand || 'Cool Girl';
+    if (points[peakIndex] && points[peakIndex].current > 0) {
+      points[peakIndex] = { ...points[peakIndex], isPeak: true };
+    }
+
+    const peak = points[peakIndex];
+    const peakDate = new Date(today);
+    peakDate.setDate(today.getDate() - (6 - peakIndex));
 
     return {
-      currencyBadge: 'COP ($)',
-      points: basePoints,
+      currencyBadge: 'PYG (Gs.)',
+      points,
       peakDay: {
-        dayName: 'Sábado',
-        dayKey: 'saturday',
-        amount: peak.current,
-        topBrand: topBrand.replace(' Fragrance', ''),
+        dayName: DAY_NAMES_ES[peakDate.getDay()],
+        dayKey: DAY_KEYS[peakDate.getDay()],
+        amount: peak?.current || 0,
+        topBrand: brandSales[0]?.brand || 'Sin ventas',
       },
     };
-  }, [brandSales]);
+  }, [confirmedSales, brandSales]);
 
   return {
+    metrics,
     brandSales,
     revenueEvolution,
   };
