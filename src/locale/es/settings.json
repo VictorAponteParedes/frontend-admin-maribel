@@ -45,6 +45,10 @@
       "hours_social": {
         "label": "Horarios de Atención & Redes Sociales",
         "shortLabel": "Horarios & Redes"
+      },
+      "payments": {
+        "label": "Cuentas Bancarias & Métodos de Pago",
+        "shortLabel": "Pagos & Bancos"
       }
     },
     "stepper": {

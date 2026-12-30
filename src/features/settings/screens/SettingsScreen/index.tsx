@@ -15,6 +15,7 @@ import { StoreAnnouncementSection } from '../../components/StoreAnnouncementSect
 import { StoreContactSection } from '../../components/StoreContactSection';
 import { StoreLocationSection } from '../../components/StoreLocationSection';
 import { StoreHoursAndSocialSection } from '../../components/StoreHoursAndSocialSection';
+import { StorePaymentsSection } from '../../components/StorePaymentsSection';
 import { SettingsFormActions } from '../../components/SettingsFormActions';
 import { LogoUploader } from '../../components/LogoUploader';
 import { StoreFooterPreviewCard } from '../../components/StoreFooterPreviewCard';
@@ -94,6 +95,10 @@ export const StoreSettingsScreen: React.FC = () => {
 
             <div className={activeTab === 'hours_social' ? 'block' : 'hidden'}>
               <StoreHoursAndSocialSection control={form.control} />
+            </div>
+
+            <div className={activeTab === 'payments' ? 'block' : 'hidden'}>
+              <StorePaymentsSection control={form.control} />
             </div>
 
             {/* Stepper entre pestañas */}

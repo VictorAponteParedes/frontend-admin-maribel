@@ -45,6 +45,10 @@
       "hours_social": {
         "label": "Opening Hours & Social Media",
         "shortLabel": "Hours & Social"
+      },
+      "payments": {
+        "label": "Bank Accounts & Payment Methods",
+        "shortLabel": "Payments & Banks"
       }
     },
     "stepper": {

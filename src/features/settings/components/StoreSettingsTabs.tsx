@@ -5,6 +5,7 @@ import {
   MessageCircle,
   MapPin,
   Clock,
+  Landmark,
   AlertCircle,
 } from 'lucide-react';
 import { FieldErrors } from 'react-hook-form';
@@ -25,7 +26,7 @@ export const STORE_SETTINGS_TABS: StoreSettingsTabItem[] = [
     label: 'Identidad Comercial & Presentación Web',
     shortLabel: 'Identidad Comercial',
     icon: Store,
-    fields: ['tradeName', 'storeBio', 'legalName', 'taxId'],
+    fields: ['tradeName', 'tagline', 'storeBio', 'giftWrapText', 'legalName', 'taxId'],
   },
   {
     id: 'announcement',
@@ -39,14 +40,14 @@ export const STORE_SETTINGS_TABS: StoreSettingsTabItem[] = [
     label: 'Canales de Contacto Directo & Pedidos',
     shortLabel: 'Contacto & Pedidos',
     icon: MessageCircle,
-    fields: ['whatsappNumber', 'businessPhone'],
+    fields: ['phoneCountryCode', 'whatsappNumber', 'businessPhone'],
   },
   {
     id: 'location',
     label: 'Local Físico & Ubicación para Retiros',
     shortLabel: 'Local & Retiros',
     icon: MapPin,
-    fields: ['address', 'city', 'country', 'mapsUrl'],
+    fields: ['address', 'city', 'country', 'storeLatitude', 'storeLongitude', 'mapsUrl'],
   },
   {
     id: 'hours_social',
@@ -54,6 +55,13 @@ export const STORE_SETTINGS_TABS: StoreSettingsTabItem[] = [
     shortLabel: 'Horarios & Redes',
     icon: Clock,
     fields: ['openingHours', 'instagramUrl', 'facebookUrl', 'tiktokUrl'],
+  },
+  {
+    id: 'payments',
+    label: 'Cuentas Bancarias & Métodos de Pago',
+    shortLabel: 'Pagos & Bancos',
+    icon: Landmark,
+    fields: ['bankDetails', 'paymentMethods'],
   },
 ];
 
