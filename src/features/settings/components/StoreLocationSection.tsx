@@ -67,6 +67,48 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({
           />
         </div>
 
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <ControlledInput
+            name="storeLatitude"
+            control={control}
+            type="number"
+            step="any"
+            label="Latitud GPS (Opcional)"
+            placeholder="Ej: -22.54823"
+            rules={{
+              validate: (value) => {
+                if (value === null || value === undefined || value === '') return true;
+                const num = Number(value);
+                if (Number.isNaN(num) || num < -90 || num > 90) {
+                  return 'Ingresa una latitud válida (-90 a 90)';
+                }
+                return true;
+              },
+            }}
+            helperText="Coordenada exacta para el pin del mapa en la web."
+          />
+
+          <ControlledInput
+            name="storeLongitude"
+            control={control}
+            type="number"
+            step="any"
+            label="Longitud GPS (Opcional)"
+            placeholder="Ej: -55.73359"
+            rules={{
+              validate: (value) => {
+                if (value === null || value === undefined || value === '') return true;
+                const num = Number(value);
+                if (Number.isNaN(num) || num < -180 || num > 180) {
+                  return 'Ingresa una longitud válida (-180 a 180)';
+                }
+                return true;
+              },
+            }}
+            helperText="Coordenada exacta para el pin del mapa en la web."
+          />
+        </div>
+
         <div className="space-y-1">
           <ControlledInput
             name="mapsUrl"
