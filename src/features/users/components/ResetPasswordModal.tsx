@@ -2,6 +2,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import { KeyRound, X, Lock } from 'lucide-react';
 import { ControlledInput, Button } from '@/components/ui';
+import { useTranslation } from '@/locale';
 import type { User } from '../types/user.types';
 
 export interface ResetPasswordModalProps {
@@ -24,6 +25,7 @@ export const ResetPasswordModal: React.FC<ResetPasswordModalProps> = ({
   onConfirm,
   isSubmitting = false,
 }) => {
+  const { t } = useTranslation('users');
   const { control, handleSubmit, reset, watch } = useForm<ResetPasswordFormData>({
     defaultValues: {
       newPassword: '',
@@ -54,10 +56,10 @@ export const ResetPasswordModal: React.FC<ResetPasswordModalProps> = ({
             </div>
             <div>
               <h3 className="font-serif font-bold text-stone-900 text-base">
-                Restablecer Contraseña
+                {t('resetModal.title')}
               </h3>
               <p className="text-xs text-stone-500">
-                Usuario: <span className="font-semibold text-stone-700">{user.fullName}</span>
+                {t('resetModal.userPrefix')} <span className="font-semibold text-stone-700">{user.fullName}</span>
               </p>
             </div>
           </div>
@@ -67,7 +69,7 @@ export const ResetPasswordModal: React.FC<ResetPasswordModalProps> = ({
             size="xs"
             onClick={onClose}
             className="p-1.5 text-stone-400 hover:text-stone-600 rounded-lg hover:bg-stone-100 transition-colors"
-            aria-label="Cerrar modal"
+            aria-label={t('resetModal.closeAriaLabel')}
           >
             <X className="w-4 h-4" />
           </Button>
@@ -78,14 +80,14 @@ export const ResetPasswordModal: React.FC<ResetPasswordModalProps> = ({
             control={control}
             name="newPassword"
             type="password"
-            label="Nueva Contraseña"
-            placeholder="Mínimo 6 caracteres"
+            label={t('resetModal.newPasswordLabel')}
+            placeholder={t('resetModal.newPasswordPlaceholder')}
             leftIcon={<Lock className="w-4 h-4 text-stone-400" />}
             rules={{
-              required: 'La contraseña es obligatoria',
+              required: t('resetModal.passwordRequired'),
               minLength: {
                 value: 6,
-                message: 'Debe contener al menos 6 caracteres',
+                message: t('resetModal.passwordMinLength'),
               },
             }}
           />
@@ -94,13 +96,13 @@ export const ResetPasswordModal: React.FC<ResetPasswordModalProps> = ({
             control={control}
             name="confirmPassword"
             type="password"
-            label="Confirmar Contraseña"
-            placeholder="Repite la contraseña"
+            label={t('resetModal.confirmPasswordLabel')}
+            placeholder={t('resetModal.confirmPasswordPlaceholder')}
             leftIcon={<Lock className="w-4 h-4 text-stone-400" />}
             rules={{
-              required: 'Confirma la contraseña',
+              required: t('resetModal.confirmRequired'),
               validate: (val) =>
-                val === newPasswordValue || 'Las contraseñas no coinciden',
+                val === newPasswordValue || t('resetModal.passwordMismatch'),
             }}
           />
 
@@ -112,7 +114,7 @@ export const ResetPasswordModal: React.FC<ResetPasswordModalProps> = ({
               onClick={onClose}
               disabled={isSubmitting}
             >
-              Cancelar
+              {t('resetModal.cancelButton')}
             </Button>
             <Button
               type="submit"
@@ -120,7 +122,7 @@ export const ResetPasswordModal: React.FC<ResetPasswordModalProps> = ({
               size="sm"
               isLoading={isSubmitting}
             >
-              Actualizar Contraseña
+              {t('resetModal.submitButton')}
             </Button>
           </div>
         </form>

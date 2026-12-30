@@ -3,6 +3,7 @@ import { Image, Upload, RotateCcw, CheckCircle2, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { filesService, resolveImageUrl } from '@/services/files.service';
 import { toast } from '@/store/useToastStore';
+import { useTranslation } from '@/locale';
 
 export interface LogoUploaderProps {
   currentLogoUrl: string;
@@ -15,6 +16,7 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({
   onLogoChange,
   onResetDefault,
 }) => {
+  const { t } = useTranslation('settings');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
 
@@ -23,7 +25,7 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({
     if (!file) return;
 
     if (file.size > 2 * 1024 * 1024) {
-      toast.error('Archivo muy grande', 'La imagen no debe superar los 2MB');
+      toast.error(t('toasts.fileTooLargeTitle'), t('toasts.fileTooLargeMessage'));
       return;
     }
 
@@ -32,8 +34,8 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({
       const uploaded = await filesService.uploadFile(file, 'Logotipo de la Tienda Web');
       onLogoChange(uploaded.url);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Error al subir el logotipo al servidor';
-      toast.error('Error de subida', msg);
+      const msg = err instanceof Error ? err.message : t('toasts.uploadErrorFallback');
+      toast.error(t('toasts.uploadErrorTitle'), msg);
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) {
@@ -51,10 +53,10 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({
           </div>
           <div>
             <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider">
-              Logotipo de la Tienda Web
+              {t('store.logo.title')}
             </h4>
             <p className="text-[11px] text-stone-500">
-              Imagen de cabecera y pie de página de la tienda del cliente
+              {t('store.logo.subtitle')}
             </p>
           </div>
         </div>
@@ -66,9 +68,9 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({
           disabled={isUploading}
           onClick={onResetDefault}
           leftIcon={<RotateCcw className="w-3 h-3" />}
-          title="Restablecer logo predeterminado"
+          title={t('store.logo.resetTooltip')}
         >
-          <span>Restablecer</span>
+          <span>{t('store.logo.resetButton')}</span>
         </Button>
       </div>
 
@@ -79,12 +81,12 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({
           {isUploading ? (
             <div className="flex flex-col items-center justify-center text-maribel-700">
               <Loader2 className="w-6 h-6 animate-spin mb-1" />
-              <span className="text-[10px] font-semibold">Subiendo...</span>
+              <span className="text-[10px] font-semibold">{t('store.logo.uploadingShort')}</span>
             </div>
           ) : (
             <img
               src={resolveImageUrl(currentLogoUrl) || '/logo-maribel.png'}
-              alt="Logo de la tienda"
+              alt={t('store.logo.logoAlt')}
               className="max-w-full max-h-full object-contain"
             />
           )}
@@ -94,7 +96,7 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({
         <div className="flex-1 space-y-3 w-full">
           <div className="flex items-center space-x-2 text-xs text-stone-600">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>Visible en la barra de navegación y en el footer de la web</span>
+            <span>{t('store.logo.visibleNote')}</span>
           </div>
 
           <div>
@@ -120,10 +122,10 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({
               }
               className="w-full py-2.5 font-bold text-stone-800"
             >
-              <span>{isUploading ? 'Subiendo imagen...' : 'Subir nuevo logotipo'}</span>
+              <span>{isUploading ? t('store.logo.uploadingLong') : t('store.logo.uploadButton')}</span>
             </Button>
             <span className="text-[10px] text-stone-400 block text-center mt-1.5">
-              PNG transparente, SVG o JPG (512x512px recomendado, máx. 2MB)
+              {t('store.logo.formatHint')}
             </span>
           </div>
         </div>

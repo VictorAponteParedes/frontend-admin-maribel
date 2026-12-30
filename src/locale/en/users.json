@@ -1,0 +1,306 @@
+{
+  "header": {
+    "title": "Team & Access Control",
+    "subtitle": "Manage Backoffice users, assign roles, and control their permissions.",
+    "newUserButton": "New Team Member",
+    "stats": {
+      "total": "Registered Members",
+      "admins": "Super Administrators",
+      "managers": "Store Managers",
+      "active": "Active Accounts"
+    }
+  },
+  "tabs": {
+    "users": "Team Members",
+    "roles": "What can each Role do?"
+  },
+  "filters": {
+    "searchPlaceholder": "Search by name or email...",
+    "roleLabel": "Role:",
+    "clearButton": "Clear",
+    "pills": {
+      "ALL": "All",
+      "ADMIN": "Super Admin",
+      "MANAGER": "Managers",
+      "STAFF": "Sales / Staff"
+    }
+  },
+  "loading": "Loading team members...",
+  "empty": {
+    "title": "No team members found",
+    "subtitle": "Try adjusting your search filters or register a new user."
+  },
+  "table": {
+    "collaborator": "Team Member",
+    "accessRole": "Access Role",
+    "status": "Status",
+    "registeredAt": "Registered Date",
+    "actions": "Actions",
+    "youBadge": "You",
+    "active": "Active",
+    "suspended": "Suspended",
+    "editTooltip": "Edit team member",
+    "resetPasswordTooltip": "Reset password",
+    "suspendTooltip": "Suspend access",
+    "activateTooltip": "Activate access",
+    "deleteTooltip": "Delete user"
+  },
+  "roleBadge": {
+    "ADMIN": "Super Admin",
+    "MANAGER": "Manager",
+    "STAFF": "Sales / Staff"
+  },
+  "formModal": {
+    "editTitle": "Edit Team Member",
+    "createTitle": "New Team Member",
+    "editSubtitle": "Update the user's details and access role.",
+    "createSubtitle": "Register a new team member in the Backoffice.",
+    "closeAriaLabel": "Close modal",
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "e.g. Laura Méndez",
+    "fullNameRequired": "Name is required",
+    "fullNameMinLength": "Must be at least 3 characters",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "member@maribelregalos.com",
+    "emailRequired": "Email address is required",
+    "emailInvalid": "Enter a valid email address",
+    "emailHelperEdit": "Email is the primary identifier and cannot be changed.",
+    "passwordLabel": "Temporary Password",
+    "passwordPlaceholder": "Minimum 6 characters",
+    "passwordRequired": "Password is required for new users",
+    "passwordMinLength": "Password must be at least 6 characters",
+    "roleSectionLabel": "System Access Role",
+    "selectedBadge": "Selected",
+    "cancelButton": "Cancel",
+    "saveButton": "Save Changes",
+    "createButton": "Register Member",
+    "roles": {
+      "STAFF": {
+        "title": "Sales / Staff",
+        "description": "POS checkout, payments, orders, and customers. No access to costs or settings."
+      },
+      "MANAGER": {
+        "title": "Store Manager",
+        "description": "Product management, stock entries, sales, and operational reports."
+      },
+      "ADMIN": {
+        "title": "Super Administrator",
+        "description": "Full system control, financial metrics, configuration, and user management."
+      }
+    }
+  },
+  "resetModal": {
+    "title": "Reset Password",
+    "userPrefix": "User:",
+    "closeAriaLabel": "Close modal",
+    "newPasswordLabel": "New Password",
+    "newPasswordPlaceholder": "Minimum 6 characters",
+    "passwordRequired": "Password is required",
+    "passwordMinLength": "Must be at least 6 characters",
+    "confirmPasswordLabel": "Confirm Password",
+    "confirmPasswordPlaceholder": "Repeat password",
+    "confirmRequired": "Please confirm the password",
+    "passwordMismatch": "Passwords do not match",
+    "cancelButton": "Cancel",
+    "submitButton": "Update Password"
+  },
+  "confirmModals": {
+    "suspendTitle": "Suspend team member's access?",
+    "reactivateTitle": "Reactivate team member's access?",
+    "suspendDescription": "The user will not be able to sign in to the Backoffice while suspended.",
+    "reactivateDescription": "The team member will be able to sign in and operate in the system with their role again.",
+    "suspendButton": "Suspend Account",
+    "reactivateButton": "Reactivate Account",
+    "deleteTitle": "Delete team member?",
+    "deleteDescription": "This action will permanently disable the user's access.",
+    "deleteButton": "Delete Member"
+  },
+  "rolesMatrix": {
+    "idealFor": "Ideal for:",
+    "matrixTitle": "Comparative Permissions Matrix",
+    "matrixSubtitle": "Exact breakdown of what each team member can view and perform based on their role.",
+    "compareAll": "Compare All",
+    "tabAdmin": "Admin",
+    "tabManager": "Manager",
+    "tabStaff": "Staff",
+    "colAction": "Action / Capability",
+    "colAdmin": "Super Admin",
+    "colManager": "Manager",
+    "colStaff": "Staff / Cashier",
+    "roles": {
+      "ADMIN": {
+        "title": "Super Administrator",
+        "subtitle": "Full Access & Complete Control",
+        "description": "Has unrestricted privileges across all modules. The only profile authorized to manage users, change critical system settings, and permanently delete historical records.",
+        "idealFor": "Business owners, general managers, or managing partners."
+      },
+      "MANAGER": {
+        "title": "Store Manager",
+        "subtitle": "Operational Management & Stock Control",
+        "description": "Oversees daily operations: manages products, adjusts stock, creates combos and promotions, handles returns or voided sales, and views operational reports.",
+        "idealFor": "Branch supervisors, warehouse managers, or store leads."
+      },
+      "STAFF": {
+        "title": "Sales / Cashier",
+        "subtitle": "Customer Service & Point of Sale (POS)",
+        "description": "Focused on fast counter sales: processes POS payments, registers customers, and tracks orders. Blocked from viewing costs, business settings, and deleting data.",
+        "idealFor": "Cashiers, counter salespeople, and customer service staff."
+      }
+    },
+    "modules": {
+      "sales": {
+        "title": "Sales & Billing (POS)",
+        "actions": {
+          "register": {
+            "name": "Record POS sales",
+            "description": "Scan products, apply discounts, and charge customers."
+          },
+          "history": {
+            "name": "View sales history",
+            "description": "Review completed sales from today and past dates."
+          },
+          "void": {
+            "name": "Void or refund sales",
+            "description": "Cancel a recorded sale and return stock to inventory."
+          }
+        }
+      },
+      "inventory": {
+        "title": "Products, Pricing & Inventory",
+        "actions": {
+          "view": {
+            "name": "View catalog and available stock",
+            "description": "Search fragrances, check availability and selling prices."
+          },
+          "create": {
+            "name": "Create new products and fragrances",
+            "description": "Add perfumes, barcodes, and product details."
+          },
+          "stockEntry": {
+            "name": "Adjust stock (Stock entries)",
+            "description": "Record merchandise received from suppliers and batches."
+          },
+          "delete": {
+            "name": "Permanently delete products",
+            "description": "Remove records from the master catalog."
+          }
+        }
+      },
+      "webCatalog": {
+        "title": "Promotions & Web Catalog",
+        "actions": {
+          "combosManage": {
+            "name": "Create and edit Gift Combos/Sets",
+            "description": "Build special fragrance bundles with promotional pricing."
+          },
+          "combosDelete": {
+            "name": "Delete promotional combos",
+            "description": "Permanently remove gift sets or combos from the system."
+          },
+          "categories": {
+            "name": "Manage Categories and Brands",
+            "description": "Structure the catalog menu and classifications."
+          }
+        }
+      },
+      "orders": {
+        "title": "Orders & Shipping (E-commerce)",
+        "actions": {
+          "view": {
+            "name": "View web orders",
+            "description": "List of online purchases pending packaging."
+          },
+          "updateStatus": {
+            "name": "Update order status (or mark canceled)",
+            "description": "Mark as Packed, In Transit, Delivered, or Canceled."
+          },
+          "delete": {
+            "name": "Delete order from database",
+            "description": "Permanent deletion of the order record."
+          }
+        }
+      },
+      "customers": {
+        "title": "Customers (CRM & WhatsApp)",
+        "actions": {
+          "view": {
+            "name": "View customer database",
+            "description": "Search contact info, history, and GPS location."
+          },
+          "manage": {
+            "name": "Create and update customer profiles",
+            "description": "Register new customers at checkout and edit phone numbers."
+          }
+        }
+      },
+      "dashboard": {
+        "title": "Metrics & Dashboard",
+        "actions": {
+          "daily": {
+            "name": "View daily operational Dashboard",
+            "description": "Today's sales, pending orders, and stock alerts."
+          },
+          "financial": {
+            "name": "View financial balances and total revenue",
+            "description": "Monthly revenue charts and commercial evolution."
+          }
+        }
+      },
+      "settings": {
+        "title": "Online Store Settings",
+        "actions": {
+          "storeData": {
+            "name": "Edit business info & WhatsApp",
+            "description": "Change floating WhatsApp number, business hours, and address."
+          },
+          "campaigns": {
+            "name": "Manage web banners and campaigns",
+            "description": "Enable featured promotions in the online store."
+          }
+        }
+      },
+      "security": {
+        "title": "Team, Security & Users",
+        "actions": {
+          "register": {
+            "name": "Register new team members",
+            "description": "Create accounts for employees and cashiers."
+          },
+          "roles": {
+            "name": "Assign or change access roles",
+            "description": "Define whether a user is Admin, Manager, or Staff."
+          },
+          "suspend": {
+            "name": "Suspend accounts or reset passwords",
+            "description": "Block access immediately and reassign passwords."
+          }
+        }
+      }
+    }
+  },
+  "toasts": {
+    "fetchErrorTitle": "Error loading team members",
+    "fetchErrorFallback": "Could not retrieve the team members list.",
+    "createSuccessTitle": "Team member created",
+    "createSuccessMessage": "User \"{{name}}\" was registered successfully.",
+    "createErrorTitle": "Error creating member",
+    "createErrorFallback": "An error occurred while creating the team member.",
+    "updateSuccessTitle": "Team member updated",
+    "updateSuccessMessage": "User details have been saved.",
+    "updateErrorTitle": "Error updating",
+    "updateErrorFallback": "An error occurred while updating user details.",
+    "statusUpdatedTitle": "Status updated",
+    "statusActivatedMessage": "\"{{name}}\"'s account has been activated.",
+    "statusSuspendedMessage": "\"{{name}}\"'s account has been suspended.",
+    "statusErrorTitle": "Error changing status",
+    "statusErrorFallback": "Could not change the team member's status.",
+    "resetSuccessTitle": "Password reset",
+    "resetSuccessMessage": "The user's password was updated successfully.",
+    "resetErrorTitle": "Error resetting password",
+    "resetErrorFallback": "Could not reset the password.",
+    "deleteSuccessTitle": "Team member deleted",
+    "deleteSuccessMessage": "The user has been removed from the system.",
+    "deleteErrorTitle": "Error deleting",
+    "deleteErrorFallback": "Could not delete the team member."
+  }
+}

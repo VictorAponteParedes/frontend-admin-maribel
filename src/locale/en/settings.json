@@ -1,0 +1,303 @@
+{
+  "breadcrumb": {
+    "system": "System",
+    "settings": "Settings",
+    "store": "Store Details (Web)",
+    "inventory": "Inventory & Alerts",
+    "shipping": "Shipping & Rates"
+  },
+  "common": {
+    "goToStoreSettings": "Go to Store Details",
+    "saveChanges": "Save Changes",
+    "saving": "Saving...",
+    "save": "Save"
+  },
+  "loading": {
+    "store": "Loading store settings...",
+    "inventory": "Loading inventory settings...",
+    "shipping": "Loading shipping rates..."
+  },
+  "store": {
+    "header": {
+      "title": "Store Details & Web Footer",
+      "subtitle": "Customize the business information, social media links, opening hours, and contact details shown to customers on your website.",
+      "resetAll": "Reset all"
+    },
+    "tabsAriaLabel": "Store settings tabs",
+    "tabErrorTooltip": "There are required fields pending completion",
+    "tabs": {
+      "identity": {
+        "label": "Brand Identity & Web Presentation",
+        "shortLabel": "Brand Identity"
+      },
+      "announcement": {
+        "label": "Announcement Bar & Web Promotions",
+        "shortLabel": "Announcement Bar"
+      },
+      "contact": {
+        "label": "Direct Contact & Order Channels",
+        "shortLabel": "Contact & Orders"
+      },
+      "location": {
+        "label": "Physical Store & Pickup Location",
+        "shortLabel": "Store & Pickup"
+      },
+      "hours_social": {
+        "label": "Opening Hours & Social Media",
+        "shortLabel": "Hours & Social"
+      }
+    },
+    "stepper": {
+      "previous": "Previous: {{label}}",
+      "next": "Next: {{label}}"
+    },
+    "actions": {
+      "localRealtimeNote": "Changes saved locally and reflected in real time.",
+      "saveAndPublish": "Save & Publish to Web"
+    },
+    "logo": {
+      "title": "Online Store Logo",
+      "subtitle": "Header and footer image for the customer storefront",
+      "resetTooltip": "Reset default logo",
+      "resetButton": "Reset",
+      "uploadingShort": "Uploading...",
+      "logoAlt": "Store logo",
+      "visibleNote": "Visible in the navigation bar and website footer",
+      "uploadingLong": "Uploading image...",
+      "uploadButton": "Upload new logo",
+      "formatHint": "Transparent PNG, SVG or JPG (512x512px recommended, max 2MB)"
+    },
+    "identity": {
+      "title": "Brand Identity & Web Presentation",
+      "subtitle": "Store name displayed in the header and brand bio",
+      "tradeNameLabel": "Store Name (Trade Brand) *",
+      "tradeNamePlaceholder": "e.g. Maribel Gift Shop",
+      "tradeNameRequired": "Store name is required",
+      "tradeNameMinLength": "Minimum 3 characters",
+      "tradeNameHelper": "Primary name displayed on the website and footer",
+      "storeBioLabel": "Store Slogan or Summary (Visible in Footer) *",
+      "storeBioPlaceholder": "e.g. Fine perfumery, exclusive fragrances, and special gifts...",
+      "storeBioRequired": "A short store description is required",
+      "storeBioHelper": "Short sentence explaining your catalog to visitors",
+      "legalNameLabel": "Legal Name / Business Owner *",
+      "legalNamePlaceholder": "e.g. Maribel Escriva",
+      "legalNameRequired": "Owner or legal name is required",
+      "legalNameHelper": "Displayed in the legal footer of the site",
+      "taxIdLabel": "Tax ID (RUC) *",
+      "taxIdPlaceholder": "e.g. 4815234-7",
+      "taxIdRequired": "Tax ID is required",
+      "taxIdHelper": "Tax ID number for commercial transparency"
+    },
+    "announcement": {
+      "title": "Announcement Bar & Web Promotions",
+      "subtitle": "Configure the top promotional banner and special notices shown on the online store",
+      "toggleTitle": "Show Announcement Bar in Online Store",
+      "toggleActiveDesc": "Active: customers will see the announcement at the top of the page",
+      "toggleInactiveDesc": "Disabled: the top announcement bar will be hidden on the web",
+      "toggleAriaLabel": "Toggle web announcement bar",
+      "textLabel": "Announcement Text / Promotional Message *",
+      "textPlaceholder": "e.g. Nationwide shipping · Complimentary luxury gift box with card on orders over Gs. 250.000",
+      "textRequired": "Announcement text is required while the bar is active",
+      "textMaxLength": "Announcement must be at most 200 characters",
+      "textHelper": "Appears with a burgundy background at the top of the storefront and catalog",
+      "freeShippingLabel": "Minimum Order for Free Shipping (Gs.)",
+      "freeShippingHelper": "Amount in Guaraníes above which shipping is marked as complimentary on the web",
+      "previewLabel": "Web Header Preview:",
+      "previewLive": "Live",
+      "previewHidden": "Hidden",
+      "previewPlaceholder": "Write a promotional message to preview it here...",
+      "previewHiddenMessage": "The announcement bar will not be shown to visitors"
+    },
+    "contact": {
+      "title": "Direct Contact & Order Channels",
+      "subtitle": "Phone numbers where customers place orders and ask questions",
+      "whatsappLabel": "Official WhatsApp for Orders *",
+      "whatsappPlaceholder": "e.g. 0986 314 630",
+      "whatsappRequired": "WhatsApp number is required",
+      "whatsappHelper": "Direct link in the floating button and web footer",
+      "phoneLabel": "Business Phone / Calls",
+      "phonePlaceholder": "e.g. 0986 314 630",
+      "phoneRequired": "Contact phone number is required",
+      "phoneHelper": "Secondary customer support line"
+    },
+    "location": {
+      "title": "Physical Store & Pickup Location",
+      "subtitle": "Address customers will see to locate your store",
+      "addressLabel": "Store Address *",
+      "addressPlaceholder": "e.g. Avda. Dr. Francia e/ Tte. Herrero",
+      "addressRequired": "Address is required",
+      "addressHelper": "Street, store number, or key landmarks",
+      "cityLabel": "City / Department *",
+      "cityPlaceholder": "e.g. Pedro Juan Caballero",
+      "cityRequired": "City is required",
+      "countryLabel": "Country *",
+      "countryPlaceholder": "Paraguay",
+      "countryRequired": "Country is required",
+      "mapsLabel": "Google Maps Link (Directions)",
+      "mapsHelper": "Link that opens Google Maps on the customer's phone",
+      "testMapsLink": "Test Maps link in a new tab"
+    },
+    "hoursSocial": {
+      "title": "Opening Hours & Social Media",
+      "subtitle": "Additional details shown in the website footer",
+      "hoursLabel": "Customer Opening Hours *",
+      "hoursPlaceholder": "e.g. Monday to Saturday: 07:30 to 19:30",
+      "hoursRequired": "Opening hours are required",
+      "hoursHelper": "Hours when customers can pick up orders",
+      "instagramLabel": "Instagram (Optional)",
+      "instagramHelper": "Link to your Instagram profile",
+      "facebookLabel": "Facebook (Optional)",
+      "facebookHelper": "Official Facebook page",
+      "tiktokLabel": "TikTok (Optional)",
+      "tiktokHelper": "Official TikTok channel",
+      "copyrightLabel": "Footer Copyright Notice *",
+      "copyrightPlaceholder": "e.g. © 2026 Maribel Gift Shop. All rights reserved.",
+      "copyrightRequired": "Copyright text is required",
+      "copyrightHelper": "Bottom line at the footer of the customer storefront"
+    },
+    "footerPreview": {
+      "title": "Online Store Preview",
+      "subtitle": "How customers see the footer on the storefront",
+      "badge": "Customer Page",
+      "bannerTitle": "Questions about a fragrance or special order?",
+      "bannerSubtitle": "Message us directly on our official WhatsApp",
+      "whatsappButton": "WhatsApp Chat",
+      "contactColumn": "Support & Contact",
+      "whatsappOrders": "WhatsApp Orders:",
+      "businessPhone": "Business Phone:",
+      "openingHours": "Opening Hours:",
+      "locationColumn": "Pickup & Store",
+      "storeAddress": "Store Address:",
+      "viewOnMaps": "View location on Google Maps",
+      "taxIdPrefix": "Tax ID"
+    },
+    "resetConfirm": "Do you want to reset store details to their initial default values?"
+  },
+  "inventory": {
+    "title": "Inventory & Alerts",
+    "subtitle": "Control web stock visibility, low-stock thresholds, and overselling protection.",
+    "showStockTitle": "Show stock quantity on the Online Store",
+    "showStockDesc": "When enabled, product cards and detail pages on the website will display the exact available units to customers (e.g. Stock: 10 pcs).",
+    "showStockAriaLabel": "Show stock on online store",
+    "transparentMode": "Transparent Mode Active: Customers will see how many units remain for each perfume before adding to cart.",
+    "boutiqueMode": "Boutique Mode Active: Exact stock count is hidden on the public catalog, but the cart will still prevent ordering more than available.",
+    "blockTitle": "Block orders and sales without sufficient stock",
+    "blockDesc": "Prevents web customers from ordering more units than exist in inventory (e.g. ordering 15 when 10 are in stock) and blocks billing when physical stock is insufficient.",
+    "blockAriaLabel": "Block out-of-stock orders",
+    "thresholdLabel": "Critical / Low Stock Threshold (units)",
+    "thresholdDesc": "When stock is at or below this value, it will be flagged as critical in Inventory and shown as \"Last units\" on the website.",
+    "unitsShort": "pcs",
+    "alertListTitle": "Products in alert at threshold ≤ {{threshold}} pcs ({{count}})",
+    "goToStockEntry": "+ Go to Stock Entry",
+    "allAboveThreshold": "Your entire catalog currently exceeds {{threshold}} units.",
+    "outOfStockBadge": "OUT OF STOCK · 0 pcs",
+    "unitsBadge": "{{count}} pcs",
+    "restockButton": "Restock",
+    "preview": {
+      "kicker": "Real-Time Preview",
+      "title": "Web Product Card",
+      "visibleBadge": "Stock visible",
+      "hiddenBadge": "Stock hidden",
+      "sampleStock": "Stock: 10 pcs",
+      "sampleProduct": "Product description",
+      "addButton": "+ Add",
+      "footerNote": "In both modes, customers are capped at the available stock in their shopping bag."
+    }
+  },
+  "shipping": {
+    "title": "Shipping & Rates by Department and City",
+    "subtitle": "Set the base rate for each department and customize city-specific delivery fees for web checkout.",
+    "loading": "Loading departments and cities of Paraguay...",
+    "departmentsTitle": "Departments ({{count}})",
+    "searchDepartmentPlaceholder": "Search department...",
+    "citiesCount": "{{active}}/{{total}} cities · Base:",
+    "statusActive": "Active",
+    "statusInactive": "Inactive",
+    "shippingEnabled": "Shipping enabled",
+    "departmentDisabled": "Department disabled",
+    "toggleDeptAriaLabel": "Enable shipping in {{name}}",
+    "baseFeeLabel": "Department Base Rate (Gs.)",
+    "baseFeeDesc": "Automatically applies to all cities in {{name}} that do not have a custom rate.",
+    "citiesTitle": "Cities / Districts of {{name}} ({{count}})",
+    "filterCityPlaceholder": "Filter city...",
+    "emptyCities": "No cities found matching that search.",
+    "addCity": {
+      "label": "Add city to {{department}}",
+      "placeholder": "e.g. Barrio Obrero, Costa Sosa...",
+      "required": "Enter the city name",
+      "feeLabel": "Custom rate (Optional)",
+      "feePlaceholder": "Inherits from dept.",
+      "addButton": "Add"
+    },
+    "cityRow": {
+      "deleteConfirm": "Delete city \"{{name}}\"?",
+      "toggleAriaLabel": "Enable or disable {{name}}",
+      "customFee": "Custom rate: Gs. {{fee}}",
+      "inheritedFee": "Inherited from department: Gs. {{fee}}",
+      "saveFeeTooltip": "Save rate",
+      "resetFeeTooltip": "Use department base rate",
+      "deleteTooltip": "Delete city"
+    }
+  },
+  "placeholder": {
+    "defaultBadge": "In development",
+    "moduleHeading": "{{title}} Module",
+    "description": "This standalone view is prepared for detailed configuration in upcoming system phases.",
+    "plannedFeatures": "Planned features:"
+  },
+  "whatsapp": {
+    "title": "WhatsApp Integration",
+    "description": "Automated message templates and floating contact link for customers.",
+    "bullets": {
+      "welcome": "Custom welcome and order confirmation message template.",
+      "maps": "Automatic message with Google Maps link for in-store pickup.",
+      "directLink": "Direct link for WhatsApp sales and customer support channel."
+    }
+  },
+  "toasts": {
+    "incompleteFieldsTitle": "Incomplete fields",
+    "incompleteFieldsMessage": "Please review the required fields in \"{{tab}}\".",
+    "settingsSavedTitle": "Settings Saved",
+    "settingsSavedMessage": "Online store details were synced and saved on the server successfully.",
+    "saveErrorTitle": "Error saving",
+    "saveErrorFallback": "Could not save settings",
+    "resetSuccessTitle": "Defaults Restored",
+    "resetSuccessMessage": "Default values have been restored on the server.",
+    "logoUpdatedTitle": "Logo Updated",
+    "logoUpdatedMessage": "The new logo was saved on the server and is now live in the store.",
+    "logoSaveErrorTitle": "Error",
+    "logoSaveErrorMessage": "Could not save the logo on the server.",
+    "logoResetTitle": "Default Logo",
+    "logoResetMessage": "The official logo has been restored.",
+    "logoResetErrorMessage": "Could not restore the logo on the server.",
+    "fileTooLargeTitle": "File too large",
+    "fileTooLargeMessage": "Image must not exceed 2MB",
+    "uploadErrorTitle": "Upload error",
+    "uploadErrorFallback": "Error uploading logo to the server",
+    "stockVisibleTitle": "Stock visible on web",
+    "stockHiddenTitle": "Stock hidden on web",
+    "stockVisibleMessage": "Customers will now see the available quantity on each product.",
+    "stockHiddenMessage": "Exact stock quantity is now hidden in the online store.",
+    "stockVisibilityErrorMessage": "Could not update web stock visibility.",
+    "inventorySavedTitle": "Settings saved",
+    "blockEnabledMessage": "Blocking orders without sufficient stock is now enabled.",
+    "blockDisabledMessage": "Blocking orders without sufficient stock is now disabled.",
+    "blockRuleErrorMessage": "Could not update the stock blocking rule.",
+    "inventoryRulesSavedMessage": "Inventory rules and web stock visibility were updated successfully.",
+    "inventoryRulesErrorMessage": "Could not update inventory settings.",
+    "locationsErrorTitle": "Error",
+    "locationsFetchErrorFallback": "Error loading departments and cities.",
+    "deptUpdatedTitle": "Department updated",
+    "deptUpdatedMessage": "Changes for {{name}} were saved.",
+    "deptUpdateErrorFallback": "Could not update the department.",
+    "cityCreatedTitle": "City added",
+    "cityCreatedMessage": "\"{{name}}\" was created successfully.",
+    "cityCreateErrorFallback": "Could not add the city.",
+    "cityUpdatedTitle": "City updated",
+    "cityUpdatedMessage": "\"{{name}}\" was updated.",
+    "cityUpdateErrorFallback": "Could not update the city.",
+    "cityDeletedTitle": "City deleted",
+    "cityDeletedMessage": "The city was deleted successfully.",
+    "cityDeleteErrorFallback": "Could not delete the city."
+  }
+}

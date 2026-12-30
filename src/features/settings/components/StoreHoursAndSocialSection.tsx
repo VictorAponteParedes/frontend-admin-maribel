@@ -2,6 +2,7 @@ import React from 'react';
 import { Control } from 'react-hook-form';
 import { Clock } from 'lucide-react';
 import { ControlledInput } from '@/components/ui';
+import { useTranslation } from '@/locale';
 import { StoreGeneralSettings } from '../types/settings.types';
 
 const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
@@ -31,6 +32,8 @@ interface StoreHoursAndSocialSectionProps {
 export const StoreHoursAndSocialSection: React.FC<StoreHoursAndSocialSectionProps> = ({
   control,
 }) => {
+  const { t } = useTranslation('settings');
+
   return (
     <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-xs space-y-5">
       <div className="flex items-center space-x-3 pb-3 border-b border-stone-100">
@@ -39,10 +42,10 @@ export const StoreHoursAndSocialSection: React.FC<StoreHoursAndSocialSectionProp
         </div>
         <div>
           <h3 className="text-sm font-bold text-stone-900">
-            Horarios de Atención & Redes Sociales
+            {t('store.hoursSocial.title')}
           </h3>
           <p className="text-xs text-stone-500">
-            Información complementaria visible al pie de la página
+            {t('store.hoursSocial.subtitle')}
           </p>
         </div>
       </div>
@@ -51,53 +54,53 @@ export const StoreHoursAndSocialSection: React.FC<StoreHoursAndSocialSectionProp
         <ControlledInput
           name="openingHours"
           control={control}
-          label="Horarios de Atención al Público *"
-          placeholder="Ej. Lunes a Sábados: 07:30 a 19:30 hs"
+          label={t('store.hoursSocial.hoursLabel')}
+          placeholder={t('store.hoursSocial.hoursPlaceholder')}
           leftIcon={<Clock className="w-4 h-4 text-stone-400" />}
           rules={{
-            required: 'Los horarios de atención son requeridos',
+            required: t('store.hoursSocial.hoursRequired'),
           }}
-          helperText="Horarios en los que los clientes pueden retirar productos"
+          helperText={t('store.hoursSocial.hoursHelper')}
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <ControlledInput
             name="instagramUrl"
             control={control}
-            label="Instagram (Opcional)"
+            label={t('store.hoursSocial.instagramLabel')}
             placeholder="https://instagram.com/maribel_tiendaderegalos"
             leftIcon={<InstagramIcon className="w-4 h-4 text-rose-500" />}
-            helperText="Enlace al perfil de Instagram"
+            helperText={t('store.hoursSocial.instagramHelper')}
           />
 
           <ControlledInput
             name="facebookUrl"
             control={control}
-            label="Facebook (Opcional)"
+            label={t('store.hoursSocial.facebookLabel')}
             placeholder="https://facebook.com/maribel_tiendaderegalos"
             leftIcon={<FacebookIcon className="w-4 h-4 text-blue-600" />}
-            helperText="Página oficial de Facebook"
+            helperText={t('store.hoursSocial.facebookHelper')}
           />
 
           <ControlledInput
             name="tiktokUrl"
             control={control}
-            label="TikTok (Opcional)"
+            label={t('store.hoursSocial.tiktokLabel')}
             placeholder="https://tiktok.com/@maribel_tiendaderegalos"
             leftIcon={<TikTokIcon className="w-4 h-4 text-stone-900" />}
-            helperText="Canal oficial en TikTok"
+            helperText={t('store.hoursSocial.tiktokHelper')}
           />
         </div>
 
         <ControlledInput
           name="footerCopyright"
           control={control}
-          label="Texto de Derechos / Copyright en Footer *"
-          placeholder="Ej. © 2026 Maribel Tienda de Regalos. Todos los derechos reservados."
+          label={t('store.hoursSocial.copyrightLabel')}
+          placeholder={t('store.hoursSocial.copyrightPlaceholder')}
           rules={{
-            required: 'El texto de copyright es requerido',
+            required: t('store.hoursSocial.copyrightRequired'),
           }}
-          helperText="Línea final al pie de la tienda del cliente"
+          helperText={t('store.hoursSocial.copyrightHelper')}
         />
       </div>
     </div>

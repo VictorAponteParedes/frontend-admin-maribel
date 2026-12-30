@@ -3,6 +3,7 @@ import { FieldErrors } from 'react-hook-form';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { toast } from '@/store/useToastStore';
+import { useTranslation } from '@/locale';
 import { useSettingsForm } from '../../hooks/useSettingsForm';
 import { SettingsHeader } from '../../components/SettingsHeader';
 import {
@@ -20,6 +21,7 @@ import { StoreFooterPreviewCard } from '../../components/StoreFooterPreviewCard'
 import { StoreGeneralSettings, StoreSettingsTabId } from '../../types/settings.types';
 
 export const StoreSettingsScreen: React.FC = () => {
+  const { t } = useTranslation('settings');
   const { form, actions } = useSettingsForm();
   const [activeTab, setActiveTab] = useState<StoreSettingsTabId>('identity');
 
@@ -31,8 +33,10 @@ export const StoreSettingsScreen: React.FC = () => {
     if (tabWithError) {
       setActiveTab(tabWithError.id);
       toast.warning(
-        'Campos incompletos',
-        `Revisa los campos obligatorios en "${tabWithError.shortLabel}".`
+        t('toasts.incompleteFieldsTitle'),
+        t('toasts.incompleteFieldsMessage', {
+          tab: t(`store.tabs.${tabWithError.id}.shortLabel`),
+        })
       );
     }
   };
@@ -103,7 +107,11 @@ export const StoreSettingsScreen: React.FC = () => {
                   onClick={() => setActiveTab(prevTab.id)}
                   className="text-stone-600 hover:text-stone-900"
                 >
-                  <span>Anterior: {prevTab.shortLabel}</span>
+                  <span>
+                    {t('store.stepper.previous', {
+                      label: t(`store.tabs.${prevTab.id}.shortLabel`),
+                    })}
+                  </span>
                 </Button>
               ) : (
                 <div />
@@ -117,7 +125,11 @@ export const StoreSettingsScreen: React.FC = () => {
                   onClick={() => setActiveTab(nextTab.id)}
                   className="text-stone-600 hover:text-stone-900 ml-auto flex items-center gap-1.5"
                 >
-                  <span>Siguiente: {nextTab.shortLabel}</span>
+                  <span>
+                    {t('store.stepper.next', {
+                      label: t(`store.tabs.${nextTab.id}.shortLabel`),
+                    })}
+                  </span>
                   <ChevronRight className="w-4 h-4" />
                 </Button>
               )}

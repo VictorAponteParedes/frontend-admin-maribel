@@ -11,6 +11,8 @@ import ordersEs from './es/orders.json';
 import authEs from './es/auth.json';
 import categoriesEs from './es/categories.json';
 import webCatalogEs from './es/webCatalog.json';
+import usersEs from './es/users.json';
+import settingsEs from './es/settings.json';
 
 import commonEn from './en/common.json';
 import navEn from './en/nav.json';
@@ -22,6 +24,8 @@ import ordersEn from './en/orders.json';
 import authEn from './en/auth.json';
 import categoriesEn from './en/categories.json';
 import webCatalogEn from './en/webCatalog.json';
+import usersEn from './en/users.json';
+import settingsEn from './en/settings.json';
 
 import { APP_STORAGE_KEYS } from '@/config/constants';
 
@@ -38,6 +42,8 @@ const esTranslation = {
   auth: authEs,
   categories: categoriesEs,
   webCatalog: webCatalogEs,
+  users: usersEs,
+  settings: settingsEs,
 };
 
 const enTranslation = {
@@ -51,6 +57,8 @@ const enTranslation = {
   auth: authEn,
   categories: categoriesEn,
   webCatalog: webCatalogEn,
+  users: usersEn,
+  settings: settingsEn,
 };
 
 export const resources = {
@@ -66,6 +74,8 @@ export const resources = {
     auth: authEs,
     categories: categoriesEs,
     webCatalog: webCatalogEs,
+    users: usersEs,
+    settings: settingsEs,
   },
   en: {
     translation: enTranslation,
@@ -79,6 +89,8 @@ export const resources = {
     auth: authEn,
     categories: categoriesEn,
     webCatalog: webCatalogEn,
+    users: usersEn,
+    settings: settingsEn,
   },
 } as const;
 
@@ -92,7 +104,7 @@ i18n.use(initReactI18next).init({
   lng: savedLanguage,
   fallbackLng: 'es',
   defaultNS: 'translation',
-  fallbackNS: ['translation', 'common', 'nav', 'dashboard', 'sales', 'inventory', 'customers', 'orders', 'auth', 'categories', 'webCatalog'],
+  fallbackNS: ['translation', 'common', 'nav', 'dashboard', 'sales', 'inventory', 'customers', 'orders', 'auth', 'categories', 'webCatalog', 'users', 'settings'],
   interpolation: {
     escapeValue: false,
   },

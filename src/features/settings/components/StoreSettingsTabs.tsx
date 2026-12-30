@@ -8,6 +8,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { FieldErrors } from 'react-hook-form';
+import { useTranslation } from '@/locale';
 import { StoreGeneralSettings, StoreSettingsTabId } from '../types/settings.types';
 
 export interface StoreSettingsTabItem {
@@ -67,11 +68,13 @@ export const StoreSettingsTabs: React.FC<StoreSettingsTabsProps> = ({
   onTabChange,
   errors = {},
 }) => {
+  const { t } = useTranslation('settings');
+
   return (
     <div className="bg-white border border-stone-200/80 rounded-2xl p-1.5 shadow-xs">
       <nav
         className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth"
-        aria-label="Pestañas de configuración de la tienda"
+        aria-label={t('store.tabsAriaLabel')}
       >
         {STORE_SETTINGS_TABS.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -100,13 +103,13 @@ export const StoreSettingsTabs: React.FC<StoreSettingsTabsProps> = ({
               </div>
 
               <span>
-                <span className="hidden xl:inline">{tab.label}</span>
-                <span className="inline xl:hidden">{tab.shortLabel}</span>
+                <span className="hidden xl:inline">{t(`store.tabs.${tab.id}.label`)}</span>
+                <span className="inline xl:hidden">{t(`store.tabs.${tab.id}.shortLabel`)}</span>
               </span>
 
               {hasError && (
                 <span
-                  title="Hay campos obligatorios pendientes de completar"
+                  title={t('store.tabErrorTooltip')}
                   className={`flex items-center justify-center ${
                     isActive ? 'text-amber-200' : 'text-rose-600'
                   }`}

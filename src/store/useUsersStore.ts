@@ -8,6 +8,7 @@ import type {
 } from '@/features/users/types/user.types';
 import { usersService } from '@/features/users/services/users.service';
 import { toast } from '@/store/useToastStore';
+import { t } from '@/locale';
 
 export interface UsersState {
   users: User[];
@@ -49,8 +50,8 @@ export const useUsersStore = create<UsersState>((set, get) => ({
       const message =
         axios.isAxiosError(error) && error.response?.data?.message
           ? error.response.data.message
-          : 'No se pudo obtener la lista de colaboradores.';
-      toast.error('Error al cargar colaboradores', message);
+          : t('users.toasts.fetchErrorFallback');
+      toast.error(t('users.toasts.fetchErrorTitle'), message);
     } finally {
       set({ isLoading: false });
     }
@@ -61,8 +62,8 @@ export const useUsersStore = create<UsersState>((set, get) => ({
     try {
       await usersService.createUser(data);
       toast.success(
-        'Colaborador creado',
-        `El usuario "${data.fullName}" fue registrado correctamente.`,
+        t('users.toasts.createSuccessTitle'),
+        t('users.toasts.createSuccessMessage', { name: data.fullName }),
       );
       await get().fetchUsers();
       return true;
@@ -70,8 +71,8 @@ export const useUsersStore = create<UsersState>((set, get) => ({
       const message =
         axios.isAxiosError(error) && error.response?.data?.message
           ? error.response.data.message
-          : 'Ocurrió un error al crear el colaborador.';
-      toast.error('Error al crear colaborador', message);
+          : t('users.toasts.createErrorFallback');
+      toast.error(t('users.toasts.createErrorTitle'), message);
       return false;
     } finally {
       set({ isSubmitting: false });
@@ -83,8 +84,8 @@ export const useUsersStore = create<UsersState>((set, get) => ({
     try {
       await usersService.updateUser(id, data);
       toast.success(
-        'Colaborador actualizado',
-        'Los datos del usuario fueron guardados.',
+        t('users.toasts.updateSuccessTitle'),
+        t('users.toasts.updateSuccessMessage'),
       );
       await get().fetchUsers();
       return true;
@@ -92,8 +93,8 @@ export const useUsersStore = create<UsersState>((set, get) => ({
       const message =
         axios.isAxiosError(error) && error.response?.data?.message
           ? error.response.data.message
-          : 'Ocurrió un error al actualizar los datos.';
-      toast.error('Error al actualizar', message);
+          : t('users.toasts.updateErrorFallback');
+      toast.error(t('users.toasts.updateErrorTitle'), message);
       return false;
     } finally {
       set({ isSubmitting: false });
@@ -103,10 +104,11 @@ export const useUsersStore = create<UsersState>((set, get) => ({
   toggleStatus: async (id: string) => {
     try {
       const updated = await usersService.toggleUserStatus(id);
-      const actionText = updated.isActive ? 'activada' : 'suspendida';
       toast.success(
-        'Estado actualizado',
-        `La cuenta de "${updated.fullName}" ha sido ${actionText}.`,
+        t('users.toasts.statusUpdatedTitle'),
+        updated.isActive
+          ? t('users.toasts.statusActivatedMessage', { name: updated.fullName })
+          : t('users.toasts.statusSuspendedMessage', { name: updated.fullName }),
       );
       await get().fetchUsers();
       return true;
@@ -114,8 +116,8 @@ export const useUsersStore = create<UsersState>((set, get) => ({
       const message =
         axios.isAxiosError(error) && error.response?.data?.message
           ? error.response.data.message
-          : 'No fue posible cambiar el estado del colaborador.';
-      toast.error('Error al cambiar estado', message);
+          : t('users.toasts.statusErrorFallback');
+      toast.error(t('users.toasts.statusErrorTitle'), message);
       return false;
     }
   },
@@ -125,16 +127,16 @@ export const useUsersStore = create<UsersState>((set, get) => ({
     try {
       await usersService.resetPassword(id, newPassword);
       toast.success(
-        'Contraseña restablecida',
-        'La contraseña del usuario se actualizó con éxito.',
+        t('users.toasts.resetSuccessTitle'),
+        t('users.toasts.resetSuccessMessage'),
       );
       return true;
     } catch (error) {
       const message =
         axios.isAxiosError(error) && error.response?.data?.message
           ? error.response.data.message
-          : 'No se pudo restablecer la contraseña.';
-      toast.error('Error al cambiar contraseña', message);
+          : t('users.toasts.resetErrorFallback');
+      toast.error(t('users.toasts.resetErrorTitle'), message);
       return false;
     } finally {
       set({ isSubmitting: false });
@@ -145,8 +147,8 @@ export const useUsersStore = create<UsersState>((set, get) => ({
     try {
       await usersService.deleteUser(id);
       toast.success(
-        'Colaborador eliminado',
-        'El usuario ha sido removido del sistema.',
+        t('users.toasts.deleteSuccessTitle'),
+        t('users.toasts.deleteSuccessMessage'),
       );
       await get().fetchUsers();
       return true;
@@ -154,8 +156,8 @@ export const useUsersStore = create<UsersState>((set, get) => ({
       const message =
         axios.isAxiosError(error) && error.response?.data?.message
           ? error.response.data.message
-          : 'No fue posible eliminar al colaborador.';
-      toast.error('Error al eliminar', message);
+          : t('users.toasts.deleteErrorFallback');
+      toast.error(t('users.toasts.deleteErrorTitle'), message);
       return false;
     }
   },

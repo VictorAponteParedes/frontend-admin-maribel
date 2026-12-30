@@ -3,8 +3,10 @@ import { useForm } from 'react-hook-form';
 import { useSettingsStore, DEFAULT_STORE_SETTINGS } from '../store/useSettingsStore';
 import { StoreGeneralSettings } from '../types/settings.types';
 import { toast } from '@/store/useToastStore';
+import { useTranslation } from '@/locale';
 
 export const useSettingsForm = () => {
+  const { t } = useTranslation('settings');
   const {
     settings,
     isLoading,
@@ -42,27 +44,23 @@ export const useSettingsForm = () => {
       await saveSettings(data);
       reset(data);
       toast.success(
-        'Configuración Guardada',
-        'Los datos de la tienda online fueron sincronizados y guardados en el servidor con éxito.'
+        t('toasts.settingsSavedTitle'),
+        t('toasts.settingsSavedMessage')
       );
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo guardar la configuración';
-      toast.error('Error al guardar', message);
+        err instanceof Error ? err.message : t('toasts.saveErrorFallback');
+      toast.error(t('toasts.saveErrorTitle'), message);
     }
   };
 
   const handleReset = async () => {
-    if (
-      window.confirm(
-        '¿Deseas restablecer los datos de la tienda a los valores iniciales?'
-      )
-    ) {
+    if (window.confirm(t('store.resetConfirm'))) {
       await resetToDefaults();
       reset(DEFAULT_STORE_SETTINGS);
       toast.info(
-        'Valores Restablecidos',
-        'Se han restaurado los datos predeterminados en el servidor.'
+        t('toasts.resetSuccessTitle'),
+        t('toasts.resetSuccessMessage')
       );
     }
   };
@@ -72,11 +70,11 @@ export const useSettingsForm = () => {
     try {
       await saveSettings({ logoUrl: newLogoUrl });
       toast.success(
-        'Logotipo Actualizado',
-        'El nuevo logo fue guardado en el servidor y ya está visible en la tienda.'
+        t('toasts.logoUpdatedTitle'),
+        t('toasts.logoUpdatedMessage')
       );
     } catch {
-      toast.error('Error', 'No se pudo guardar el logotipo en el servidor.');
+      toast.error(t('toasts.logoSaveErrorTitle'), t('toasts.logoSaveErrorMessage'));
     }
   };
 
@@ -84,9 +82,9 @@ export const useSettingsForm = () => {
     setValue('logoUrl', DEFAULT_STORE_SETTINGS.logoUrl, { shouldDirty: true });
     try {
       await saveSettings({ logoUrl: DEFAULT_STORE_SETTINGS.logoUrl });
-      toast.info('Logo Predeterminado', 'Se restauró el logo oficial.');
+      toast.info(t('toasts.logoResetTitle'), t('toasts.logoResetMessage'));
     } catch {
-      toast.error('Error', 'No se pudo restaurar el logo en el servidor.');
+      toast.error(t('toasts.logoSaveErrorTitle'), t('toasts.logoResetErrorMessage'));
     }
   };
 

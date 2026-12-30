@@ -1,0 +1,303 @@
+{
+  "breadcrumb": {
+    "system": "Sistema",
+    "settings": "Configuración",
+    "store": "Datos de la Tienda (Web)",
+    "inventory": "Inventario & Alertas",
+    "shipping": "Envíos & Tarifas"
+  },
+  "common": {
+    "goToStoreSettings": "Ir a Datos de la Tienda",
+    "saveChanges": "Guardar Cambios",
+    "saving": "Guardando...",
+    "save": "Guardar"
+  },
+  "loading": {
+    "store": "Cargando datos de la tienda...",
+    "inventory": "Cargando ajustes de inventario...",
+    "shipping": "Cargando tarifas de envío..."
+  },
+  "store": {
+    "header": {
+      "title": "Datos de la Tienda & Footer Web",
+      "subtitle": "Personaliza la información institucional, redes sociales, horarios y contacto que verán tus clientes en la página web.",
+      "resetAll": "Restablecer todo"
+    },
+    "tabsAriaLabel": "Pestañas de configuración de la tienda",
+    "tabErrorTooltip": "Hay campos obligatorios pendientes de completar",
+    "tabs": {
+      "identity": {
+        "label": "Identidad Comercial & Presentación Web",
+        "shortLabel": "Identidad Comercial"
+      },
+      "announcement": {
+        "label": "Cintillo de Anuncios & Promociones Web",
+        "shortLabel": "Cintillo de Anuncios"
+      },
+      "contact": {
+        "label": "Canales de Contacto Directo & Pedidos",
+        "shortLabel": "Contacto & Pedidos"
+      },
+      "location": {
+        "label": "Local Físico & Ubicación para Retiros",
+        "shortLabel": "Local & Retiros"
+      },
+      "hours_social": {
+        "label": "Horarios de Atención & Redes Sociales",
+        "shortLabel": "Horarios & Redes"
+      }
+    },
+    "stepper": {
+      "previous": "Anterior: {{label}}",
+      "next": "Siguiente: {{label}}"
+    },
+    "actions": {
+      "localRealtimeNote": "Cambios guardados localmente y reflejados en tiempo real.",
+      "saveAndPublish": "Guardar y Publicar en Web"
+    },
+    "logo": {
+      "title": "Logotipo de la Tienda Web",
+      "subtitle": "Imagen de cabecera y pie de página de la tienda del cliente",
+      "resetTooltip": "Restablecer logo predeterminado",
+      "resetButton": "Restablecer",
+      "uploadingShort": "Subiendo...",
+      "logoAlt": "Logo de la tienda",
+      "visibleNote": "Visible en la barra de navegación y en el footer de la web",
+      "uploadingLong": "Subiendo imagen...",
+      "uploadButton": "Subir nuevo logotipo",
+      "formatHint": "PNG transparente, SVG o JPG (512x512px recomendado, máx. 2MB)"
+    },
+    "identity": {
+      "title": "Identidad Comercial & Presentación Web",
+      "subtitle": "Nombre visible en el encabezado y descripción de la tienda",
+      "tradeNameLabel": "Nombre de la Tienda (Marca Comercial) *",
+      "tradeNamePlaceholder": "Ej. Maribel Tienda de Regalos",
+      "tradeNameRequired": "El nombre de la tienda es obligatorio",
+      "tradeNameMinLength": "Mínimo 3 caracteres",
+      "tradeNameHelper": "Nombre principal desplegado en la web y footer",
+      "storeBioLabel": "Slogan o Resumen de la Tienda (Visible en Footer) *",
+      "storeBioPlaceholder": "Ej. Perfumería fina, fragancias exclusivas y detalles especiales...",
+      "storeBioRequired": "La descripción breve de la tienda es obligatoria",
+      "storeBioHelper": "Frase breve que explica tu catálogo a los visitantes",
+      "legalNameLabel": "Razón Social / Nombre del Titular *",
+      "legalNamePlaceholder": "Ej. Maribel Escriva",
+      "legalNameRequired": "El nombre del titular o razón social es obligatorio",
+      "legalNameHelper": "Aparece en el pie legal del sitio",
+      "taxIdLabel": "RUC Paraguay *",
+      "taxIdPlaceholder": "Ej. 4815234-7",
+      "taxIdRequired": "El RUC es obligatorio",
+      "taxIdHelper": "Número de RUC para transparencia comercial"
+    },
+    "announcement": {
+      "title": "Cintillo de Anuncios & Promociones Web",
+      "subtitle": "Configura la barra publicitaria superior y avisos especiales visibles en la tienda online",
+      "toggleTitle": "Mostrar Cintillo en la Tienda Online",
+      "toggleActiveDesc": "Activo: los clientes verán el anuncio en el encabezado superior",
+      "toggleInactiveDesc": "Desactivado: la barra superior estará oculta en la web",
+      "toggleAriaLabel": "Activar cintillo de anuncio en la web",
+      "textLabel": "Texto del Anuncio / Frase Promocional *",
+      "textPlaceholder": "Ej. Envíos a todo el país · Caja de lujo de obsequio con tarjeta dedicatoria en compras desde Gs. 250.000",
+      "textRequired": "El texto del anuncio es requerido mientras el cintillo esté activo",
+      "textMaxLength": "El anuncio debe tener como máximo 200 caracteres",
+      "textHelper": "Aparece con fondo bordeaux en la parte superior de la pantalla de bienvenida y catálogo",
+      "freeShippingLabel": "Monto Mínimo para Envío Gratis (Gs.)",
+      "freeShippingHelper": "Monto en Guaraníes a partir del cual el flete se marca como cortesía en la web",
+      "previewLabel": "Vista Previa del Encabezado Web:",
+      "previewLive": "En vivo",
+      "previewHidden": "Oculto",
+      "previewPlaceholder": "Escribe un texto promocional para visualizarlo aquí...",
+      "previewHiddenMessage": "El cintillo no se mostrará a los visitantes"
+    },
+    "contact": {
+      "title": "Canales de Contacto Directo & Pedidos",
+      "subtitle": "Números donde tus clientes harán pedidos y consultas",
+      "whatsappLabel": "WhatsApp Oficial para Pedidos *",
+      "whatsappPlaceholder": "Ej. 0986 314 630",
+      "whatsappRequired": "El número de WhatsApp es requerido",
+      "whatsappHelper": "Enlace directo en el botón flotante y footer web",
+      "phoneLabel": "Teléfono Comercial / Llamadas",
+      "phonePlaceholder": "Ej. 0986 314 630",
+      "phoneRequired": "El teléfono de contacto es requerido",
+      "phoneHelper": "Línea secundaria de atención al cliente"
+    },
+    "location": {
+      "title": "Local Físico & Ubicación para Retiros",
+      "subtitle": "Dirección que verán los clientes para ubicar la tienda",
+      "addressLabel": "Dirección del Local *",
+      "addressPlaceholder": "Ej. Avda. Dr. Francia e/ Tte. Herrero",
+      "addressRequired": "La dirección es obligatoria",
+      "addressHelper": "Calle, número de local o referencias clave",
+      "cityLabel": "Ciudad / Departamento *",
+      "cityPlaceholder": "Ej. Pedro Juan Caballero",
+      "cityRequired": "La ciudad es requerida",
+      "countryLabel": "País *",
+      "countryPlaceholder": "Paraguay",
+      "countryRequired": "El país es requerido",
+      "mapsLabel": "Enlace de Google Maps (Cómo llegar)",
+      "mapsHelper": "Enlace que abre Google Maps en el celular del cliente",
+      "testMapsLink": "Probar enlace de Maps en pestaña nueva"
+    },
+    "hoursSocial": {
+      "title": "Horarios de Atención & Redes Sociales",
+      "subtitle": "Información complementaria visible al pie de la página",
+      "hoursLabel": "Horarios de Atención al Público *",
+      "hoursPlaceholder": "Ej. Lunes a Sábados: 07:30 a 19:30 hs",
+      "hoursRequired": "Los horarios de atención son requeridos",
+      "hoursHelper": "Horarios en los que los clientes pueden retirar productos",
+      "instagramLabel": "Instagram (Opcional)",
+      "instagramHelper": "Enlace al perfil de Instagram",
+      "facebookLabel": "Facebook (Opcional)",
+      "facebookHelper": "Página oficial de Facebook",
+      "tiktokLabel": "TikTok (Opcional)",
+      "tiktokHelper": "Canal oficial en TikTok",
+      "copyrightLabel": "Texto de Derechos / Copyright en Footer *",
+      "copyrightPlaceholder": "Ej. © 2026 Maribel Tienda de Regalos. Todos los derechos reservados.",
+      "copyrightRequired": "El texto de copyright es requerido",
+      "copyrightHelper": "Línea final al pie de la tienda del cliente"
+    },
+    "footerPreview": {
+      "title": "Vista Previa en Tienda Web",
+      "subtitle": "Así ven tus clientes el pie de página (Footer) en la tienda",
+      "badge": "Página del Cliente",
+      "bannerTitle": "¿Dudas con una fragancia o pedido especial?",
+      "bannerSubtitle": "Escríbenos directamente a nuestro WhatsApp oficial",
+      "whatsappButton": "Chat WhatsApp",
+      "contactColumn": "Atención & Contacto",
+      "whatsappOrders": "WhatsApp de Pedidos:",
+      "businessPhone": "Teléfono Comercial:",
+      "openingHours": "Horarios de Atención:",
+      "locationColumn": "Retiros & Local",
+      "storeAddress": "Dirección del Local:",
+      "viewOnMaps": "Ver ubicación en Google Maps",
+      "taxIdPrefix": "RUC"
+    },
+    "resetConfirm": "¿Deseas restablecer los datos de la tienda a los valores iniciales?"
+  },
+  "inventory": {
+    "title": "Inventario & Alertas",
+    "subtitle": "Control de visibilidad de stock en la tienda web, umbrales críticos y protección contra sobreventa.",
+    "showStockTitle": "Mostrar cantidad de stock en la Tienda Web",
+    "showStockDesc": "Si está activo, las tarjetas de productos y la vista de detalle en la web mostrarán a los clientes la cantidad exacta de unidades disponibles (ej: Stock: 10 uds).",
+    "showStockAriaLabel": "Mostrar stock en la tienda web",
+    "transparentMode": "Modo Transparente Activo: Los clientes verán cuántas unidades quedan en cada perfume antes de agregar al carrito.",
+    "boutiqueMode": "Modo Boutique Activo: El número exacto de stock se oculta en el catálogo público, pero el carrito igualmente impedirá que pidan más de lo disponible.",
+    "blockTitle": "Bloquear pedidos y ventas sin stock suficiente",
+    "blockDesc": "Impide que un cliente en la web pida más unidades de las que existen en inventario (ej: pedir 15 cuando hay 10) y bloquea la facturación si el saldo físico no alcanza.",
+    "blockAriaLabel": "Bloquear pedidos sin stock",
+    "thresholdLabel": "Umbral de Stock Crítico / Bajo (unidades)",
+    "thresholdDesc": "Cuando el saldo sea menor o igual a este valor, se marcará como crítico en Inventario y como \"Últimas unidades\" en la web.",
+    "unitsShort": "uds",
+    "alertListTitle": "Productos en alerta con umbral ≤ {{threshold}} uds ({{count}})",
+    "goToStockEntry": "+ Ir a Registrar Ingreso",
+    "allAboveThreshold": "Todo tu catálogo supera las {{threshold}} unidades actualmente.",
+    "outOfStockBadge": "AGOTADO · 0 uds",
+    "unitsBadge": "{{count}} uds",
+    "restockButton": "Reponer",
+    "preview": {
+      "kicker": "Vista Previa en Tiempo Real",
+      "title": "Card de Producto en la Web",
+      "visibleBadge": "Stock visible",
+      "hiddenBadge": "Stock oculto",
+      "sampleStock": "Stock: 10 uds",
+      "sampleProduct": "Descripción del producto",
+      "addButton": "+ Agregar",
+      "footerNote": "En ambos modos, el cliente tendrá un tope máximo igual al stock disponible en su bolsa de compras."
+    }
+  },
+  "shipping": {
+    "title": "Envíos & Tarifas por Departamento y Ciudad",
+    "subtitle": "Define la tarifa base de cada departamento y personaliza precios específicos por ciudad para el checkout web.",
+    "loading": "Cargando departamentos y ciudades de Paraguay...",
+    "departmentsTitle": "Departamentos ({{count}})",
+    "searchDepartmentPlaceholder": "Buscar departamento...",
+    "citiesCount": "{{active}}/{{total}} ciudades · Base:",
+    "statusActive": "Activo",
+    "statusInactive": "Inactivo",
+    "shippingEnabled": "Envíos habilitados",
+    "departmentDisabled": "Departamento desactivado",
+    "toggleDeptAriaLabel": "Habilitar envíos en {{name}}",
+    "baseFeeLabel": "Tarifa Base del Departamento (Gs.)",
+    "baseFeeDesc": "Se aplica automáticamente a todas las ciudades de {{name}} que no tengan una tarifa propia.",
+    "citiesTitle": "Ciudades / Distritos de {{name}} ({{count}})",
+    "filterCityPlaceholder": "Filtrar ciudad...",
+    "emptyCities": "No se encontraron ciudades con esa búsqueda.",
+    "addCity": {
+      "label": "Agregar ciudad a {{department}}",
+      "placeholder": "Ej: Barrio Obrero, Costa Sosa...",
+      "required": "Ingresa el nombre de la ciudad",
+      "feeLabel": "Tarifa propia (Opcional)",
+      "feePlaceholder": "Hereda del depto.",
+      "addButton": "Agregar"
+    },
+    "cityRow": {
+      "deleteConfirm": "¿Eliminar la ciudad \"{{name}}\"?",
+      "toggleAriaLabel": "Activar o desactivar {{name}}",
+      "customFee": "Tarifa personalizada: Gs. {{fee}}",
+      "inheritedFee": "Hereda del departamento: Gs. {{fee}}",
+      "saveFeeTooltip": "Guardar tarifa",
+      "resetFeeTooltip": "Usar tarifa base del departamento",
+      "deleteTooltip": "Eliminar ciudad"
+    }
+  },
+  "placeholder": {
+    "defaultBadge": "En desarrollo",
+    "moduleHeading": "Módulo {{title}}",
+    "description": "Esta vista independiente está preparada para su configuración detallada en las siguientes fases del sistema.",
+    "plannedFeatures": "Características planificadas:"
+  },
+  "whatsapp": {
+    "title": "Integración WhatsApp",
+    "description": "Plantillas de mensajes automáticos y enlace flotante para clientes.",
+    "bullets": {
+      "welcome": "Plantilla personalizada de bienvenida y confirmación de pedidos.",
+      "maps": "Mensaje automático con enlace de Google Maps para retiro en local.",
+      "directLink": "Enlace directo para canal de ventas y atención por WhatsApp."
+    }
+  },
+  "toasts": {
+    "incompleteFieldsTitle": "Campos incompletos",
+    "incompleteFieldsMessage": "Revisa los campos obligatorios en \"{{tab}}\".",
+    "settingsSavedTitle": "Configuración Guardada",
+    "settingsSavedMessage": "Los datos de la tienda online fueron sincronizados y guardados en el servidor con éxito.",
+    "saveErrorTitle": "Error al guardar",
+    "saveErrorFallback": "No se pudo guardar la configuración",
+    "resetSuccessTitle": "Valores Restablecidos",
+    "resetSuccessMessage": "Se han restaurado los datos predeterminados en el servidor.",
+    "logoUpdatedTitle": "Logotipo Actualizado",
+    "logoUpdatedMessage": "El nuevo logo fue guardado en el servidor y ya está visible en la tienda.",
+    "logoSaveErrorTitle": "Error",
+    "logoSaveErrorMessage": "No se pudo guardar el logotipo en el servidor.",
+    "logoResetTitle": "Logo Predeterminado",
+    "logoResetMessage": "Se restauró el logo oficial.",
+    "logoResetErrorMessage": "No se pudo restaurar el logo en el servidor.",
+    "fileTooLargeTitle": "Archivo muy grande",
+    "fileTooLargeMessage": "La imagen no debe superar los 2MB",
+    "uploadErrorTitle": "Error de subida",
+    "uploadErrorFallback": "Error al subir el logotipo al servidor",
+    "stockVisibleTitle": "Stock visible en la web",
+    "stockHiddenTitle": "Stock oculto en la web",
+    "stockVisibleMessage": "Los clientes ahora verán la cantidad disponible en cada producto.",
+    "stockHiddenMessage": "La cantidad exacta de stock se ocultó en la tienda web.",
+    "stockVisibilityErrorMessage": "No se pudo actualizar la visibilidad de stock en la web.",
+    "inventorySavedTitle": "Configuración guardada",
+    "blockEnabledMessage": "Se activó el bloqueo de pedidos sin stock suficiente.",
+    "blockDisabledMessage": "Se desactivó el bloqueo de pedidos sin stock suficiente.",
+    "blockRuleErrorMessage": "No se pudo actualizar la regla de bloqueo por stock.",
+    "inventoryRulesSavedMessage": "Las reglas de inventario y visibilidad de stock en la web se actualizaron correctamente.",
+    "inventoryRulesErrorMessage": "No se pudo actualizar la configuración de inventario.",
+    "locationsErrorTitle": "Error",
+    "locationsFetchErrorFallback": "Error al cargar departamentos y ciudades.",
+    "deptUpdatedTitle": "Departamento actualizado",
+    "deptUpdatedMessage": "Se guardaron los cambios de {{name}}.",
+    "deptUpdateErrorFallback": "No se pudo actualizar el departamento.",
+    "cityCreatedTitle": "Ciudad agregada",
+    "cityCreatedMessage": "\"{{name}}\" fue creada con éxito.",
+    "cityCreateErrorFallback": "No se pudo agregar la ciudad.",
+    "cityUpdatedTitle": "Ciudad actualizada",
+    "cityUpdatedMessage": "Se actualizó \"{{name}}\".",
+    "cityUpdateErrorFallback": "No se pudo actualizar la ciudad.",
+    "cityDeletedTitle": "Ciudad eliminada",
+    "cityDeletedMessage": "La ciudad se eliminó correctamente.",
+    "cityDeleteErrorFallback": "No se pudo eliminar la ciudad."
+  }
+}

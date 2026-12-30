@@ -2,6 +2,7 @@ import React from 'react';
 import { Control } from 'react-hook-form';
 import { Store, Building2, FileBadge, Sparkles } from 'lucide-react';
 import { ControlledInput } from '@/components/ui';
+import { useTranslation } from '@/locale';
 import { StoreGeneralSettings } from '../types/settings.types';
 
 interface StoreIdentitySectionProps {
@@ -9,6 +10,8 @@ interface StoreIdentitySectionProps {
 }
 
 export const StoreIdentitySection: React.FC<StoreIdentitySectionProps> = ({ control }) => {
+  const { t } = useTranslation('settings');
+
   return (
     <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-xs space-y-5">
       <div className="flex items-center space-x-3 pb-3 border-b border-stone-100">
@@ -17,10 +20,10 @@ export const StoreIdentitySection: React.FC<StoreIdentitySectionProps> = ({ cont
         </div>
         <div>
           <h3 className="text-sm font-bold text-stone-900">
-            Identidad Comercial & Presentación Web
+            {t('store.identity.title')}
           </h3>
           <p className="text-xs text-stone-500">
-            Nombre visible en el encabezado y descripción de la tienda
+            {t('store.identity.subtitle')}
           </p>
         </div>
       </div>
@@ -29,51 +32,51 @@ export const StoreIdentitySection: React.FC<StoreIdentitySectionProps> = ({ cont
         <ControlledInput
           name="tradeName"
           control={control}
-          label="Nombre de la Tienda (Marca Comercial) *"
-          placeholder="Ej. Maribel Tienda de Regalos"
+          label={t('store.identity.tradeNameLabel')}
+          placeholder={t('store.identity.tradeNamePlaceholder')}
           leftIcon={<Store className="w-4 h-4 text-stone-400" />}
           rules={{
-            required: 'El nombre de la tienda es obligatorio',
-            minLength: { value: 3, message: 'Mínimo 3 caracteres' },
+            required: t('store.identity.tradeNameRequired'),
+            minLength: { value: 3, message: t('store.identity.tradeNameMinLength') },
           }}
-          helperText="Nombre principal desplegado en la web y footer"
+          helperText={t('store.identity.tradeNameHelper')}
         />
 
         <ControlledInput
           name="storeBio"
           control={control}
-          label="Slogan o Resumen de la Tienda (Visible en Footer) *"
-          placeholder="Ej. Perfumería fina, fragancias exclusivas y detalles especiales..."
+          label={t('store.identity.storeBioLabel')}
+          placeholder={t('store.identity.storeBioPlaceholder')}
           leftIcon={<Sparkles className="w-4 h-4 text-stone-400" />}
           rules={{
-            required: 'La descripción breve de la tienda es obligatoria',
+            required: t('store.identity.storeBioRequired'),
           }}
-          helperText="Frase breve que explica tu catálogo a los visitantes"
+          helperText={t('store.identity.storeBioHelper')}
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <ControlledInput
             name="legalName"
             control={control}
-            label="Razón Social / Nombre del Titular *"
-            placeholder="Ej. Maribel Escriva"
+            label={t('store.identity.legalNameLabel')}
+            placeholder={t('store.identity.legalNamePlaceholder')}
             leftIcon={<Building2 className="w-4 h-4 text-stone-400" />}
             rules={{
-              required: 'El nombre del titular o razón social es obligatorio',
+              required: t('store.identity.legalNameRequired'),
             }}
-            helperText="Aparece en el pie legal del sitio"
+            helperText={t('store.identity.legalNameHelper')}
           />
 
           <ControlledInput
             name="taxId"
             control={control}
-            label="RUC Paraguay *"
-            placeholder="Ej. 4815234-7"
+            label={t('store.identity.taxIdLabel')}
+            placeholder={t('store.identity.taxIdPlaceholder')}
             leftIcon={<FileBadge className="w-4 h-4 text-stone-400" />}
             rules={{
-              required: 'El RUC es obligatorio',
+              required: t('store.identity.taxIdRequired'),
             }}
-            helperText="Número de RUC para transparencia comercial"
+            helperText={t('store.identity.taxIdHelper')}
           />
         </div>
       </div>

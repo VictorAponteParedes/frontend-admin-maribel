@@ -1,6 +1,7 @@
 import React from 'react';
 import { RotateCcw, Save } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { useTranslation } from '@/locale';
 
 interface SettingsHeaderProps {
   onReset: () => void;
@@ -15,21 +16,23 @@ export const SettingsHeader: React.FC<SettingsHeaderProps> = ({
   isDirty,
   isSubmitting,
 }) => {
+  const { t } = useTranslation('settings');
+
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
         <div className="flex items-center space-x-2 text-xs text-stone-500 mb-1">
-          <span>Sistema</span>
+          <span>{t('breadcrumb.system')}</span>
           <span>/</span>
-          <span>Configuración</span>
+          <span>{t('breadcrumb.settings')}</span>
           <span>/</span>
-          <span className="text-maribel-700 font-semibold">Datos de la Tienda (Web)</span>
+          <span className="text-maribel-700 font-semibold">{t('breadcrumb.store')}</span>
         </div>
         <h1 className="text-2xl font-bold font-serif text-stone-900 tracking-tight flex items-center gap-2">
-          Datos de la Tienda & Footer Web
+          {t('store.header.title')}
         </h1>
         <p className="text-xs text-stone-500 mt-1">
-          Personaliza la información institucional, redes sociales, horarios y contacto que verán tus clientes en la página web.
+          {t('store.header.subtitle')}
         </p>
       </div>
 
@@ -42,7 +45,7 @@ export const SettingsHeader: React.FC<SettingsHeaderProps> = ({
           onClick={onReset}
           leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
         >
-          <span>Restablecer todo</span>
+          <span>{t('store.header.resetAll')}</span>
         </Button>
 
         <Button
@@ -54,7 +57,7 @@ export const SettingsHeader: React.FC<SettingsHeaderProps> = ({
           leftIcon={<Save className="w-4 h-4" />}
           className={!isDirty ? '!bg-stone-800 !text-white hover:!bg-stone-900' : ''}
         >
-          <span>{isSubmitting ? 'Guardando...' : 'Guardar Cambios'}</span>
+          <span>{isSubmitting ? t('common.saving') : t('common.saveChanges')}</span>
         </Button>
       </div>
     </div>

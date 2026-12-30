@@ -15,6 +15,7 @@ import {
   Layers,
 } from 'lucide-react';
 import type { UserRole } from '@/store/useAuthStore';
+import { useTranslation } from '@/locale';
 
 interface RoleCapability {
   module: string;
@@ -29,6 +30,7 @@ interface RoleCapability {
 }
 
 export const RolesMatrixView: React.FC = () => {
+  const { t } = useTranslation('users');
   const [selectedRoleTab, setSelectedRoleTab] = useState<UserRole | 'ALL'>('ALL');
 
   const rolesInfo: Record<
@@ -45,62 +47,59 @@ export const RolesMatrixView: React.FC = () => {
     }
   > = {
     ADMIN: {
-      title: 'Super Administrador',
-      subtitle: 'Acceso Total & Control Absoluto',
+      title: t('rolesMatrix.roles.ADMIN.title'),
+      subtitle: t('rolesMatrix.roles.ADMIN.subtitle'),
       icon: ShieldAlert,
       color: 'border-purple-300 bg-purple-50/40 text-purple-900',
       badgeBg: 'bg-purple-100',
       badgeText: 'text-purple-800',
-      description:
-        'Tiene privilegios irrestrictos sobre todos los módulos. Es el único perfil autorizado para gestionar usuarios, cambiar configuraciones críticas del sistema y eliminar registros históricos.',
-      idealFor: 'Dueños del negocio, gerentes generales o socios principales.',
+      description: t('rolesMatrix.roles.ADMIN.description'),
+      idealFor: t('rolesMatrix.roles.ADMIN.idealFor'),
     },
     MANAGER: {
-      title: 'Encargado de Tienda',
-      subtitle: 'Gestión Operativa & Control de Stock',
+      title: t('rolesMatrix.roles.MANAGER.title'),
+      subtitle: t('rolesMatrix.roles.MANAGER.subtitle'),
       icon: Shield,
       color: 'border-blue-300 bg-blue-50/40 text-blue-900',
       badgeBg: 'bg-blue-100',
       badgeText: 'text-blue-800',
-      description:
-        'Supervisa la operación diaria: administra productos, ajusta existencias, crea combos y promociones, atiende devoluciones o anulación de ventas y consulta reportes operativos.',
-      idealFor: 'Supervisores de sucursal, encargados de almacén o jefes de tienda.',
+      description: t('rolesMatrix.roles.MANAGER.description'),
+      idealFor: t('rolesMatrix.roles.MANAGER.idealFor'),
     },
     STAFF: {
-      title: 'Vendedor / Cajero',
-      subtitle: 'Atención al Cliente & Punto de Venta (POS)',
+      title: t('rolesMatrix.roles.STAFF.title'),
+      subtitle: t('rolesMatrix.roles.STAFF.subtitle'),
       icon: UserCheck,
       color: 'border-emerald-300 bg-emerald-50/40 text-emerald-900',
       badgeBg: 'bg-emerald-100',
       badgeText: 'text-emerald-800',
-      description:
-        'Enfocado en la venta rápida en mostrador: realiza cobros en el POS, registra clientes y da seguimiento a pedidos. Tiene bloqueado el acceso a costos, configuraciones del negocio y eliminación de datos.',
-      idealFor: 'Cajeros, vendedores de mostrador y personal de atención.',
+      description: t('rolesMatrix.roles.STAFF.description'),
+      idealFor: t('rolesMatrix.roles.STAFF.idealFor'),
     },
   };
 
   const capabilities: RoleCapability[] = [
     {
-      module: 'Ventas & Facturación (POS)',
+      module: t('rolesMatrix.modules.sales.title'),
       icon: ShoppingBag,
       actions: [
         {
-          name: 'Registrar ventas en caja (POS)',
-          description: 'Escanear productos, aplicar descuentos y cobrar a clientes.',
+          name: t('rolesMatrix.modules.sales.actions.register.name'),
+          description: t('rolesMatrix.modules.sales.actions.register.description'),
           admin: true,
           manager: true,
           staff: true,
         },
         {
-          name: 'Consultar historial de ventas',
-          description: 'Revisar ventas completadas del día y fechas pasadas.',
+          name: t('rolesMatrix.modules.sales.actions.history.name'),
+          description: t('rolesMatrix.modules.sales.actions.history.description'),
           admin: true,
           manager: true,
           staff: true,
         },
         {
-          name: 'Anular o reembolsar ventas',
-          description: 'Cancelar una venta ya registrada y devolver stock a inventario.',
+          name: t('rolesMatrix.modules.sales.actions.void.name'),
+          description: t('rolesMatrix.modules.sales.actions.void.description'),
           admin: true,
           manager: true,
           staff: false,
@@ -108,33 +107,33 @@ export const RolesMatrixView: React.FC = () => {
       ],
     },
     {
-      module: 'Productos, Precios & Inventario',
+      module: t('rolesMatrix.modules.inventory.title'),
       icon: Package,
       actions: [
         {
-          name: 'Consultar catálogo y stock disponible',
-          description: 'Buscar fragancias, verificar disponibilidad y precios de venta.',
+          name: t('rolesMatrix.modules.inventory.actions.view.name'),
+          description: t('rolesMatrix.modules.inventory.actions.view.description'),
           admin: true,
           manager: true,
           staff: true,
         },
         {
-          name: 'Crear nuevos productos y fragancias',
-          description: 'Dar de alta perfumes, códigos de barra y detalles.',
+          name: t('rolesMatrix.modules.inventory.actions.create.name'),
+          description: t('rolesMatrix.modules.inventory.actions.create.description'),
           admin: true,
           manager: true,
           staff: false,
         },
         {
-          name: 'Ajustar existencias (Entradas de stock)',
-          description: 'Ingresar mercadería recibida de proveedores y lotes.',
+          name: t('rolesMatrix.modules.inventory.actions.stockEntry.name'),
+          description: t('rolesMatrix.modules.inventory.actions.stockEntry.description'),
           admin: true,
           manager: true,
           staff: false,
         },
         {
-          name: 'Eliminar productos definitivamente',
-          description: 'Dar de baja registros del catálogo general.',
+          name: t('rolesMatrix.modules.inventory.actions.delete.name'),
+          description: t('rolesMatrix.modules.inventory.actions.delete.description'),
           admin: true,
           manager: false,
           staff: false,
@@ -142,26 +141,26 @@ export const RolesMatrixView: React.FC = () => {
       ],
     },
     {
-      module: 'Promociones & Catálogo Web',
+      module: t('rolesMatrix.modules.webCatalog.title'),
       icon: Layers,
       actions: [
         {
-          name: 'Crear y editar Combos/Kits de regalo',
-          description: 'Armar paquetes especiales de fragancias con precio promocional.',
+          name: t('rolesMatrix.modules.webCatalog.actions.combosManage.name'),
+          description: t('rolesMatrix.modules.webCatalog.actions.combosManage.description'),
           admin: true,
           manager: true,
           staff: false,
         },
         {
-          name: 'Eliminar combos promocionales',
-          description: 'Dar de baja permanentemente sets o combos del sistema.',
+          name: t('rolesMatrix.modules.webCatalog.actions.combosDelete.name'),
+          description: t('rolesMatrix.modules.webCatalog.actions.combosDelete.description'),
           admin: true,
           manager: false,
           staff: false,
         },
         {
-          name: 'Administrar Categorías y Marcas',
-          description: 'Estructurar el menú del catálogo y clasificaciones.',
+          name: t('rolesMatrix.modules.webCatalog.actions.categories.name'),
+          description: t('rolesMatrix.modules.webCatalog.actions.categories.description'),
           admin: true,
           manager: true,
           staff: false,
@@ -169,26 +168,26 @@ export const RolesMatrixView: React.FC = () => {
       ],
     },
     {
-      module: 'Pedidos & Envíos (E-commerce)',
+      module: t('rolesMatrix.modules.orders.title'),
       icon: Truck,
       actions: [
         {
-          name: 'Ver pedidos recibidos de la web',
-          description: 'Listado de compras online pendientes de empaque.',
+          name: t('rolesMatrix.modules.orders.actions.view.name'),
+          description: t('rolesMatrix.modules.orders.actions.view.description'),
           admin: true,
           manager: true,
           staff: true,
         },
         {
-          name: 'Actualizar estado del pedido (o marcar cancelado)',
-          description: 'Marcar como Empacado, En camino, Entregado o Cancelado.',
+          name: t('rolesMatrix.modules.orders.actions.updateStatus.name'),
+          description: t('rolesMatrix.modules.orders.actions.updateStatus.description'),
           admin: true,
           manager: true,
           staff: true,
         },
         {
-          name: 'Eliminar pedido de la base de datos',
-          description: 'Borrado permanente del registro de la orden.',
+          name: t('rolesMatrix.modules.orders.actions.delete.name'),
+          description: t('rolesMatrix.modules.orders.actions.delete.description'),
           admin: true,
           manager: false,
           staff: false,
@@ -196,19 +195,19 @@ export const RolesMatrixView: React.FC = () => {
       ],
     },
     {
-      module: 'Clientes (CRM & WhatsApp)',
+      module: t('rolesMatrix.modules.customers.title'),
       icon: Users,
       actions: [
         {
-          name: 'Consultar base de clientes',
-          description: 'Buscar datos de contacto, historial y ubicación GPS.',
+          name: t('rolesMatrix.modules.customers.actions.view.name'),
+          description: t('rolesMatrix.modules.customers.actions.view.description'),
           admin: true,
           manager: true,
           staff: true,
         },
         {
-          name: 'Crear y actualizar fichas de clientes',
-          description: 'Registrar nuevos clientes en caja y editar su teléfono.',
+          name: t('rolesMatrix.modules.customers.actions.manage.name'),
+          description: t('rolesMatrix.modules.customers.actions.manage.description'),
           admin: true,
           manager: true,
           staff: true,
@@ -216,19 +215,19 @@ export const RolesMatrixView: React.FC = () => {
       ],
     },
     {
-      module: 'Métricas & Dashboard',
+      module: t('rolesMatrix.modules.dashboard.title'),
       icon: BarChart3,
       actions: [
         {
-          name: 'Ver Dashboard operativo del día',
-          description: 'Ventas del día, pedidos pendientes y alertas de existencias.',
+          name: t('rolesMatrix.modules.dashboard.actions.daily.name'),
+          description: t('rolesMatrix.modules.dashboard.actions.daily.description'),
           admin: true,
           manager: true,
           staff: true,
         },
         {
-          name: 'Ver balances financieros y facturación total',
-          description: 'Gráficos de ingresos mensuales y evolución comercial.',
+          name: t('rolesMatrix.modules.dashboard.actions.financial.name'),
+          description: t('rolesMatrix.modules.dashboard.actions.financial.description'),
           admin: true,
           manager: true,
           staff: false,
@@ -236,19 +235,19 @@ export const RolesMatrixView: React.FC = () => {
       ],
     },
     {
-      module: 'Configuración de la Tienda Web',
+      module: t('rolesMatrix.modules.settings.title'),
       icon: Settings,
       actions: [
         {
-          name: 'Modificar datos del negocio & WhatsApp',
-          description: 'Cambiar número de WhatsApp flotante, horarios y dirección.',
+          name: t('rolesMatrix.modules.settings.actions.storeData.name'),
+          description: t('rolesMatrix.modules.settings.actions.storeData.description'),
           admin: true,
           manager: false,
           staff: false,
         },
         {
-          name: 'Gestionar banners y campañas de la web',
-          description: 'Activar promociones destacadas en la tienda online.',
+          name: t('rolesMatrix.modules.settings.actions.campaigns.name'),
+          description: t('rolesMatrix.modules.settings.actions.campaigns.description'),
           admin: true,
           manager: false,
           staff: false,
@@ -256,26 +255,26 @@ export const RolesMatrixView: React.FC = () => {
       ],
     },
     {
-      module: 'Equipo, Seguridad & Usuarios',
+      module: t('rolesMatrix.modules.security.title'),
       icon: ShieldCheck,
       actions: [
         {
-          name: 'Registrar nuevos colaboradores',
-          description: 'Crear cuentas para empleados y cajeros.',
+          name: t('rolesMatrix.modules.security.actions.register.name'),
+          description: t('rolesMatrix.modules.security.actions.register.description'),
           admin: true,
           manager: false,
           staff: false,
         },
         {
-          name: 'Asignar o cambiar roles de acceso',
-          description: 'Definir si un usuario es Admin, Encargado o Vendedor.',
+          name: t('rolesMatrix.modules.security.actions.roles.name'),
+          description: t('rolesMatrix.modules.security.actions.roles.description'),
           admin: true,
           manager: false,
           staff: false,
         },
         {
-          name: 'Suspender cuentas o restablecer contraseñas',
-          description: 'Bloquear accesos de inmediato y reasignar claves.',
+          name: t('rolesMatrix.modules.security.actions.suspend.name'),
+          description: t('rolesMatrix.modules.security.actions.suspend.description'),
           admin: true,
           manager: false,
           staff: false,
@@ -336,7 +335,7 @@ export const RolesMatrixView: React.FC = () => {
 
               <div className="pt-3 border-t border-stone-200/60">
                 <span className="block text-[11px] font-bold uppercase tracking-wider text-stone-400">
-                  Ideal para:
+                  {t('rolesMatrix.idealFor')}
                 </span>
                 <span className="text-xs text-stone-700 font-medium">
                   {role.idealFor}
@@ -352,10 +351,10 @@ export const RolesMatrixView: React.FC = () => {
         <div className="p-5 sm:p-6 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-stone-50/50">
           <div>
             <h2 className="font-serif font-bold text-stone-900 text-lg">
-              Matriz Comparativa de Permisos
+              {t('rolesMatrix.matrixTitle')}
             </h2>
             <p className="text-xs text-stone-500">
-              Detalle exacto de lo que cada colaborador puede ver y ejecutar según su rol.
+              {t('rolesMatrix.matrixSubtitle')}
             </p>
           </div>
 
@@ -369,7 +368,7 @@ export const RolesMatrixView: React.FC = () => {
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              Comparar Todos
+              {t('rolesMatrix.compareAll')}
             </button>
             <button
               type="button"
@@ -380,7 +379,7 @@ export const RolesMatrixView: React.FC = () => {
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              Admin
+              {t('rolesMatrix.tabAdmin')}
             </button>
             <button
               type="button"
@@ -391,7 +390,7 @@ export const RolesMatrixView: React.FC = () => {
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              Encargado
+              {t('rolesMatrix.tabManager')}
             </button>
             <button
               type="button"
@@ -402,7 +401,7 @@ export const RolesMatrixView: React.FC = () => {
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              Staff
+              {t('rolesMatrix.tabStaff')}
             </button>
           </div>
         </div>
@@ -428,20 +427,20 @@ export const RolesMatrixView: React.FC = () => {
                   <table className="w-full text-left text-xs">
                     <thead>
                       <tr className="text-stone-400 uppercase tracking-wider text-[10px] border-b border-stone-100">
-                        <th className="pb-2 font-semibold">Acción / Capacidad</th>
+                        <th className="pb-2 font-semibold">{t('rolesMatrix.colAction')}</th>
                         {(selectedRoleTab === 'ALL' || selectedRoleTab === 'ADMIN') && (
                           <th className="pb-2 text-center w-28 text-purple-700 font-bold">
-                            Super Admin
+                            {t('rolesMatrix.colAdmin')}
                           </th>
                         )}
                         {(selectedRoleTab === 'ALL' || selectedRoleTab === 'MANAGER') && (
                           <th className="pb-2 text-center w-28 text-blue-700 font-bold">
-                            Encargado
+                            {t('rolesMatrix.colManager')}
                           </th>
                         )}
                         {(selectedRoleTab === 'ALL' || selectedRoleTab === 'STAFF') && (
                           <th className="pb-2 text-center w-28 text-emerald-700 font-bold">
-                            Staff / Cajero
+                            {t('rolesMatrix.colStaff')}
                           </th>
                         )}
                       </tr>

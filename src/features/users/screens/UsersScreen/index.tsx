@@ -3,6 +3,7 @@ import { Search, Users, RotateCcw, ShieldCheck } from 'lucide-react';
 import { AppInput, Button, LoadingSpinner } from '@/components/ui';
 import { ConfirmModal } from '@/componentes';
 import { useUsersStore } from '@/store/useUsersStore';
+import { useTranslation } from '@/locale';
 import type { UserRole } from '@/store/useAuthStore';
 import type {
   User,
@@ -16,6 +17,7 @@ import { ResetPasswordModal } from '../../components/ResetPasswordModal';
 import { RolesMatrixView } from '../../components/RolesMatrixView';
 
 export const UsersScreen: React.FC = () => {
+  const { t } = useTranslation('users');
   const {
     users,
     isLoading,
@@ -107,10 +109,10 @@ export const UsersScreen: React.FC = () => {
   }, [users, filterParams]);
 
   const rolePills: Array<{ id: UserRole | 'ALL'; label: string }> = [
-    { id: 'ALL', label: 'Todos' },
-    { id: 'ADMIN', label: 'Super Admin' },
-    { id: 'MANAGER', label: 'Encargados' },
-    { id: 'STAFF', label: 'Ventas / Staff' },
+    { id: 'ALL', label: t('filters.pills.ALL') },
+    { id: 'ADMIN', label: t('filters.pills.ADMIN') },
+    { id: 'MANAGER', label: t('filters.pills.MANAGER') },
+    { id: 'STAFF', label: t('filters.pills.STAFF') },
   ];
 
   return (
@@ -130,7 +132,7 @@ export const UsersScreen: React.FC = () => {
           }`}
         >
           <Users className="w-4 h-4" />
-          <span>Colaboradores</span>
+          <span>{t('tabs.users')}</span>
           <span
             className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
               activeTab === 'users'
@@ -152,7 +154,7 @@ export const UsersScreen: React.FC = () => {
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
-          <span>¿Qué puede hacer cada Rol?</span>
+          <span>{t('tabs.roles')}</span>
         </button>
       </div>
 
@@ -166,7 +168,7 @@ export const UsersScreen: React.FC = () => {
             {/* Input de búsqueda */}
             <div className="w-full sm:max-w-xs">
               <AppInput
-                placeholder="Buscar por nombre o correo..."
+                placeholder={t('filters.searchPlaceholder')}
                 value={filterParams.search || ''}
                 onChange={(e) => setFilterParams({ search: e.target.value })}
                 leftIcon={<Search className="w-4 h-4 text-stone-400" />}
@@ -176,7 +178,7 @@ export const UsersScreen: React.FC = () => {
             {/* Filtros por Rol */}
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wider mr-1 hidden lg:inline">
-                Rol:
+                {t('filters.roleLabel')}
               </span>
               {rolePills.map((pill) => {
                 const isSelected =
@@ -218,7 +220,7 @@ export const UsersScreen: React.FC = () => {
                   className="text-stone-400 hover:text-stone-700 text-xs gap-1 ml-1"
                 >
                   <RotateCcw className="w-3 h-3" />
-                  <span>Limpiar</span>
+                  <span>{t('filters.clearButton')}</span>
                 </Button>
               )}
             </div>
@@ -228,7 +230,7 @@ export const UsersScreen: React.FC = () => {
           <div className="bg-white rounded-3xl border border-stone-200 shadow-2xs overflow-hidden">
             {isLoading && users.length === 0 ? (
               <div className="p-12">
-                <LoadingSpinner message="Cargando colaboradores..." />
+                <LoadingSpinner message={t('loading')} />
               </div>
             ) : filteredUsers.length > 0 ? (
               <UserTable
@@ -245,11 +247,10 @@ export const UsersScreen: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-serif font-bold text-stone-900 text-sm">
-                    No se encontraron colaboradores
+                    {t('empty.title')}
                   </h3>
                   <p className="text-xs text-stone-500 mt-0.5">
-                    Prueba ajustando los filtros de búsqueda o registra un nuevo
-                    usuario.
+                    {t('empty.subtitle')}
                   </p>
                 </div>
               </div>
@@ -283,17 +284,19 @@ export const UsersScreen: React.FC = () => {
         onConfirm={handleConfirmToggle}
         title={
           userToToggle?.isActive
-            ? '¿Suspender acceso al colaborador?'
-            : '¿Reactivar acceso al colaborador?'
+            ? t('confirmModals.suspendTitle')
+            : t('confirmModals.reactivateTitle')
         }
         itemTitle={userToToggle?.fullName}
         description={
           userToToggle?.isActive
-            ? 'El usuario no podrá iniciar sesión en el Backoffice mientras esté suspendido.'
-            : 'El colaborador podrá volver a ingresar y operar en el sistema con su rol.'
+            ? t('confirmModals.suspendDescription')
+            : t('confirmModals.reactivateDescription')
         }
         confirmText={
-          userToToggle?.isActive ? 'Suspender Cuenta' : 'Reactivar Cuenta'
+          userToToggle?.isActive
+            ? t('confirmModals.suspendButton')
+            : t('confirmModals.reactivateButton')
         }
         variant={userToToggle?.isActive ? 'warning' : 'primary'}
       />
@@ -303,10 +306,10 @@ export const UsersScreen: React.FC = () => {
         isOpen={Boolean(userToDelete)}
         onClose={() => setUserToDelete(null)}
         onConfirm={handleConfirmDelete}
-        title="¿Eliminar colaborador?"
+        title={t('confirmModals.deleteTitle')}
         itemTitle={userToDelete?.fullName}
-        description="Esta acción deshabilitará permanentemente el acceso del usuario."
-        confirmText="Eliminar Colaborador"
+        description={t('confirmModals.deleteDescription')}
+        confirmText={t('confirmModals.deleteButton')}
         variant="danger"
       />
     </div>

@@ -3,6 +3,7 @@ import { Users, UserPlus, ShieldAlert, Shield, CheckCircle } from 'lucide-react'
 import { Button } from '@/components/ui';
 import { Can } from '@/componentes';
 import { Permission } from '@/types/permissions';
+import { useTranslation } from '@/locale';
 import type { User } from '../types/user.types';
 
 export interface UsersHeaderProps {
@@ -14,6 +15,7 @@ export const UsersHeader: React.FC<UsersHeaderProps> = ({
   users,
   onNewUser,
 }) => {
+  const { t } = useTranslation('users');
   const totalUsers = users.length;
   const adminCount = users.filter((u) => u.role === 'ADMIN').length;
   const managerCount = users.filter((u) => u.role === 'MANAGER').length;
@@ -21,25 +23,25 @@ export const UsersHeader: React.FC<UsersHeaderProps> = ({
 
   const stats = [
     {
-      label: 'Colaboradores Registrados',
+      label: t('header.stats.total'),
       value: totalUsers,
       icon: Users,
       color: 'text-stone-700 bg-stone-100',
     },
     {
-      label: 'Super Administradores',
+      label: t('header.stats.admins'),
       value: adminCount,
       icon: ShieldAlert,
       color: 'text-purple-700 bg-purple-50',
     },
     {
-      label: 'Encargados de Tienda',
+      label: t('header.stats.managers'),
       value: managerCount,
       icon: Shield,
       color: 'text-blue-700 bg-blue-50',
     },
     {
-      label: 'Cuentas Activas',
+      label: t('header.stats.active'),
       value: activeCount,
       icon: CheckCircle,
       color: 'text-emerald-700 bg-emerald-50',
@@ -52,10 +54,10 @@ export const UsersHeader: React.FC<UsersHeaderProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-serif font-bold text-stone-900 tracking-tight">
-            Equipo & Control de Acceso
+            {t('header.title')}
           </h1>
           <p className="text-xs sm:text-sm text-stone-500 mt-1">
-            Administra los usuarios del Backoffice, asigna roles y gestiona sus permisos.
+            {t('header.subtitle')}
           </p>
         </div>
 
@@ -68,7 +70,7 @@ export const UsersHeader: React.FC<UsersHeaderProps> = ({
             className="inline-flex items-center gap-2 shadow-xs"
           >
             <UserPlus className="w-4 h-4" />
-            <span>Nuevo Colaborador</span>
+            <span>{t('header.newUserButton')}</span>
           </Button>
         </Can>
       </div>

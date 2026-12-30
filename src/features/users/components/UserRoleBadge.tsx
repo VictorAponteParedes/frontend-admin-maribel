@@ -1,5 +1,6 @@
 import React from 'react';
 import { Shield, ShieldAlert, UserCheck } from 'lucide-react';
+import { useTranslation } from '@/locale';
 import type { UserRole } from '@/store/useAuthStore';
 
 export interface UserRoleBadgeProps {
@@ -11,26 +12,28 @@ export const UserRoleBadge: React.FC<UserRoleBadgeProps> = ({
   role,
   size = 'md',
 }) => {
+  const { t } = useTranslation('users');
+
   const configs: Record<
     UserRole,
     { label: string; icon: React.ComponentType<{ className?: string }>; bg: string; text: string; border: string }
   > = {
     ADMIN: {
-      label: 'Super Admin',
+      label: t('roleBadge.ADMIN'),
       icon: ShieldAlert,
       bg: 'bg-purple-50',
       text: 'text-purple-700',
       border: 'border-purple-200',
     },
     MANAGER: {
-      label: 'Encargado',
+      label: t('roleBadge.MANAGER'),
       icon: Shield,
       bg: 'bg-blue-50',
       text: 'text-blue-700',
       border: 'border-blue-200',
     },
     STAFF: {
-      label: 'Vendedor / Staff',
+      label: t('roleBadge.STAFF'),
       icon: UserCheck,
       bg: 'bg-emerald-50',
       text: 'text-emerald-700',

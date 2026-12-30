@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { StoreGeneralSettings } from '../types/settings.types';
 import { resolveImageUrl } from '@/services/files.service';
+import { useTranslation } from '@/locale';
 
 const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -39,6 +40,7 @@ export interface StoreFooterPreviewCardProps {
 export const StoreFooterPreviewCard: React.FC<StoreFooterPreviewCardProps> = ({
   settings,
 }) => {
+  const { t } = useTranslation('settings');
   const {
     tradeName = 'Maribel Tienda de Regalos',
     storeBio = 'Perfumería fina, fragancias exclusivas y detalles especiales con atención cálida en Pedro Juan Caballero y envíos a todo Paraguay.',
@@ -71,16 +73,16 @@ export const StoreFooterPreviewCard: React.FC<StoreFooterPreviewCardProps> = ({
           </div>
           <div>
             <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider">
-              Vista Previa en Tienda Web
+              {t('store.footerPreview.title')}
             </h4>
             <p className="text-[11px] text-stone-500">
-              Así ven tus clientes el pie de página (Footer) en la tienda
+              {t('store.footerPreview.subtitle')}
             </p>
           </div>
         </div>
 
         <span className="text-[10px] bg-rose-50 text-maribel-800 font-semibold px-2.5 py-1 rounded-full border border-rose-200">
-          Página del Cliente
+          {t('store.footerPreview.badge')}
         </span>
       </div>
 
@@ -94,10 +96,10 @@ export const StoreFooterPreviewCard: React.FC<StoreFooterPreviewCardProps> = ({
             </div>
             <div>
               <p className="text-white font-bold text-xs">
-                ¿Dudas con una fragancia o pedido especial?
+                {t('store.footerPreview.bannerTitle')}
               </p>
               <p className="text-[11px] text-stone-400">
-                Escríbenos directamente a nuestro WhatsApp oficial
+                {t('store.footerPreview.bannerSubtitle')}
               </p>
             </div>
           </div>
@@ -109,7 +111,7 @@ export const StoreFooterPreviewCard: React.FC<StoreFooterPreviewCardProps> = ({
             className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold text-xs transition-colors shrink-0 shadow-xs"
           >
             <MessageCircle className="w-3.5 h-3.5" />
-            <span>Chat WhatsApp</span>
+            <span>{t('store.footerPreview.whatsappButton')}</span>
           </a>
         </div>
 
@@ -180,14 +182,14 @@ export const StoreFooterPreviewCard: React.FC<StoreFooterPreviewCardProps> = ({
           <div className="space-y-3">
             <h5 className="font-semibold text-white text-xs uppercase tracking-wider border-b border-stone-800 pb-1.5 flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-maribel-400" />
-              <span>Atención & Contacto</span>
+              <span>{t('store.footerPreview.contactColumn')}</span>
             </h5>
 
             <div className="space-y-2 text-[11px] text-stone-300">
               <div className="flex items-start space-x-2">
                 <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-stone-400 block text-[10px]">WhatsApp de Pedidos:</span>
+                  <span className="text-stone-400 block text-[10px]">{t('store.footerPreview.whatsappOrders')}</span>
                   <span className="font-semibold text-white">{whatsappNumber}</span>
                 </div>
               </div>
@@ -195,7 +197,7 @@ export const StoreFooterPreviewCard: React.FC<StoreFooterPreviewCardProps> = ({
               <div className="flex items-start space-x-2">
                 <Phone className="w-3.5 h-3.5 text-stone-400 shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-stone-400 block text-[10px]">Teléfono Comercial:</span>
+                  <span className="text-stone-400 block text-[10px]">{t('store.footerPreview.businessPhone')}</span>
                   <span>{businessPhone}</span>
                 </div>
               </div>
@@ -203,7 +205,7 @@ export const StoreFooterPreviewCard: React.FC<StoreFooterPreviewCardProps> = ({
               <div className="flex items-start space-x-2 pt-0.5">
                 <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-stone-400 block text-[10px]">Horarios de Atención:</span>
+                  <span className="text-stone-400 block text-[10px]">{t('store.footerPreview.openingHours')}</span>
                   <span>{openingHours}</span>
                 </div>
               </div>
@@ -214,14 +216,14 @@ export const StoreFooterPreviewCard: React.FC<StoreFooterPreviewCardProps> = ({
           <div className="space-y-3">
             <h5 className="font-semibold text-white text-xs uppercase tracking-wider border-b border-stone-800 pb-1.5 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-maribel-400" />
-              <span>Retiros & Local</span>
+              <span>{t('store.footerPreview.locationColumn')}</span>
             </h5>
 
             <div className="space-y-2 text-[11px] text-stone-300">
               <div className="flex items-start space-x-2">
                 <Store className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-stone-400 block text-[10px]">Dirección del Local:</span>
+                  <span className="text-stone-400 block text-[10px]">{t('store.footerPreview.storeAddress')}</span>
                   <span className="font-medium text-white">{address}</span>
                   <span className="block text-stone-400 text-[10px] mt-0.5">
                     {city}, {country}
@@ -238,7 +240,7 @@ export const StoreFooterPreviewCard: React.FC<StoreFooterPreviewCardProps> = ({
                     className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-200 text-[11px] transition-colors"
                   >
                     <MapPin className="w-3 h-3 text-red-400" />
-                    <span>Ver ubicación en Google Maps</span>
+                    <span>{t('store.footerPreview.viewOnMaps')}</span>
                     <ExternalLink className="w-2.5 h-2.5 text-stone-500" />
                   </a>
                 </div>
@@ -252,7 +254,7 @@ export const StoreFooterPreviewCard: React.FC<StoreFooterPreviewCardProps> = ({
           <div className="flex items-center space-x-2">
             <ShieldCheck className="w-3.5 h-3.5 text-stone-400" />
             <span>
-              {legalName} • RUC {taxId}
+              {legalName} • {t('store.footerPreview.taxIdPrefix')} {taxId}
             </span>
           </div>
 

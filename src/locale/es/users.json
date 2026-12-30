@@ -1,0 +1,306 @@
+{
+  "header": {
+    "title": "Equipo & Control de Acceso",
+    "subtitle": "Administra los usuarios del Backoffice, asigna roles y gestiona sus permisos.",
+    "newUserButton": "Nuevo Colaborador",
+    "stats": {
+      "total": "Colaboradores Registrados",
+      "admins": "Super Administradores",
+      "managers": "Encargados de Tienda",
+      "active": "Cuentas Activas"
+    }
+  },
+  "tabs": {
+    "users": "Colaboradores",
+    "roles": "¿Qué puede hacer cada Rol?"
+  },
+  "filters": {
+    "searchPlaceholder": "Buscar por nombre o correo...",
+    "roleLabel": "Rol:",
+    "clearButton": "Limpiar",
+    "pills": {
+      "ALL": "Todos",
+      "ADMIN": "Super Admin",
+      "MANAGER": "Encargados",
+      "STAFF": "Ventas / Staff"
+    }
+  },
+  "loading": "Cargando colaboradores...",
+  "empty": {
+    "title": "No se encontraron colaboradores",
+    "subtitle": "Prueba ajustando los filtros de búsqueda o registra un nuevo usuario."
+  },
+  "table": {
+    "collaborator": "Colaborador",
+    "accessRole": "Rol de Acceso",
+    "status": "Estado",
+    "registeredAt": "Fecha Registro",
+    "actions": "Acciones",
+    "youBadge": "Tú",
+    "active": "Activo",
+    "suspended": "Suspendido",
+    "editTooltip": "Editar colaborador",
+    "resetPasswordTooltip": "Restablecer contraseña",
+    "suspendTooltip": "Suspender acceso",
+    "activateTooltip": "Activar acceso",
+    "deleteTooltip": "Eliminar usuario"
+  },
+  "roleBadge": {
+    "ADMIN": "Super Admin",
+    "MANAGER": "Encargado",
+    "STAFF": "Vendedor / Staff"
+  },
+  "formModal": {
+    "editTitle": "Editar Colaborador",
+    "createTitle": "Nuevo Colaborador",
+    "editSubtitle": "Modifica los datos y rol de acceso del usuario.",
+    "createSubtitle": "Registra un nuevo miembro del equipo en el Backoffice.",
+    "closeAriaLabel": "Cerrar modal",
+    "fullNameLabel": "Nombre Completo",
+    "fullNamePlaceholder": "Ej: Laura Méndez",
+    "fullNameRequired": "El nombre es obligatorio",
+    "fullNameMinLength": "Debe tener al menos 3 caracteres",
+    "emailLabel": "Correo Electrónico",
+    "emailPlaceholder": "colaborador@maribelregalos.com",
+    "emailRequired": "El correo electrónico es obligatorio",
+    "emailInvalid": "Ingresa un correo electrónico válido",
+    "emailHelperEdit": "El correo es el identificador principal y no puede modificarse.",
+    "passwordLabel": "Contraseña Temporal",
+    "passwordPlaceholder": "Mínimo 6 caracteres",
+    "passwordRequired": "La contraseña es obligatoria para nuevos usuarios",
+    "passwordMinLength": "La contraseña debe tener al menos 6 caracteres",
+    "roleSectionLabel": "Rol de Acceso en el Sistema",
+    "selectedBadge": "Seleccionado",
+    "cancelButton": "Cancelar",
+    "saveButton": "Guardar Cambios",
+    "createButton": "Registrar Colaborador",
+    "roles": {
+      "STAFF": {
+        "title": "Vendedor / Staff",
+        "description": "Caja POS, cobros, registro de pedidos y clientes. Sin acceso a costos ni configuraciones."
+      },
+      "MANAGER": {
+        "title": "Encargado de Tienda",
+        "description": "Gestión de productos, existencias, ventas y reportes operativos."
+      },
+      "ADMIN": {
+        "title": "Super Administrador",
+        "description": "Control absoluto del sistema, métricas financieras, configuración y usuarios."
+      }
+    }
+  },
+  "resetModal": {
+    "title": "Restablecer Contraseña",
+    "userPrefix": "Usuario:",
+    "closeAriaLabel": "Cerrar modal",
+    "newPasswordLabel": "Nueva Contraseña",
+    "newPasswordPlaceholder": "Mínimo 6 caracteres",
+    "passwordRequired": "La contraseña es obligatoria",
+    "passwordMinLength": "Debe contener al menos 6 caracteres",
+    "confirmPasswordLabel": "Confirmar Contraseña",
+    "confirmPasswordPlaceholder": "Repite la contraseña",
+    "confirmRequired": "Confirma la contraseña",
+    "passwordMismatch": "Las contraseñas no coinciden",
+    "cancelButton": "Cancelar",
+    "submitButton": "Actualizar Contraseña"
+  },
+  "confirmModals": {
+    "suspendTitle": "¿Suspender acceso al colaborador?",
+    "reactivateTitle": "¿Reactivar acceso al colaborador?",
+    "suspendDescription": "El usuario no podrá iniciar sesión en el Backoffice mientras esté suspendido.",
+    "reactivateDescription": "El colaborador podrá volver a ingresar y operar en el sistema con su rol.",
+    "suspendButton": "Suspender Cuenta",
+    "reactivateButton": "Reactivar Cuenta",
+    "deleteTitle": "¿Eliminar colaborador?",
+    "deleteDescription": "Esta acción deshabilitará permanentemente el acceso del usuario.",
+    "deleteButton": "Eliminar Colaborador"
+  },
+  "rolesMatrix": {
+    "idealFor": "Ideal para:",
+    "matrixTitle": "Matriz Comparativa de Permisos",
+    "matrixSubtitle": "Detalle exacto de lo que cada colaborador puede ver y ejecutar según su rol.",
+    "compareAll": "Comparar Todos",
+    "tabAdmin": "Admin",
+    "tabManager": "Encargado",
+    "tabStaff": "Staff",
+    "colAction": "Acción / Capacidad",
+    "colAdmin": "Super Admin",
+    "colManager": "Encargado",
+    "colStaff": "Staff / Cajero",
+    "roles": {
+      "ADMIN": {
+        "title": "Super Administrador",
+        "subtitle": "Acceso Total & Control Absoluto",
+        "description": "Tiene privilegios irrestrictos sobre todos los módulos. Es el único perfil autorizado para gestionar usuarios, cambiar configuraciones críticas del sistema y eliminar registros históricos.",
+        "idealFor": "Dueños del negocio, gerentes generales o socios principales."
+      },
+      "MANAGER": {
+        "title": "Encargado de Tienda",
+        "subtitle": "Gestión Operativa & Control de Stock",
+        "description": "Supervisa la operación diaria: administra productos, ajusta existencias, crea combos y promociones, atiende devoluciones o anulación de ventas y consulta reportes operativos.",
+        "idealFor": "Supervisores de sucursal, encargados de almacén o jefes de tienda."
+      },
+      "STAFF": {
+        "title": "Vendedor / Cajero",
+        "subtitle": "Atención al Cliente & Punto de Venta (POS)",
+        "description": "Enfocado en la venta rápida en mostrador: realiza cobros en el POS, registra clientes y da seguimiento a pedidos. Tiene bloqueado el acceso a costos, configuraciones del negocio y eliminación de datos.",
+        "idealFor": "Cajeros, vendedores de mostrador y personal de atención."
+      }
+    },
+    "modules": {
+      "sales": {
+        "title": "Ventas & Facturación (POS)",
+        "actions": {
+          "register": {
+            "name": "Registrar ventas en caja (POS)",
+            "description": "Escanear productos, aplicar descuentos y cobrar a clientes."
+          },
+          "history": {
+            "name": "Consultar historial de ventas",
+            "description": "Revisar ventas completadas del día y fechas pasadas."
+          },
+          "void": {
+            "name": "Anular o reembolsar ventas",
+            "description": "Cancelar una venta ya registrada y devolver stock a inventario."
+          }
+        }
+      },
+      "inventory": {
+        "title": "Productos, Precios & Inventario",
+        "actions": {
+          "view": {
+            "name": "Consultar catálogo y stock disponible",
+            "description": "Buscar fragancias, verificar disponibilidad y precios de venta."
+          },
+          "create": {
+            "name": "Crear nuevos productos y fragancias",
+            "description": "Dar de alta perfumes, códigos de barra y detalles."
+          },
+          "stockEntry": {
+            "name": "Ajustar existencias (Entradas de stock)",
+            "description": "Ingresar mercadería recibida de proveedores y lotes."
+          },
+          "delete": {
+            "name": "Eliminar productos definitivamente",
+            "description": "Dar de baja registros del catálogo general."
+          }
+        }
+      },
+      "webCatalog": {
+        "title": "Promociones & Catálogo Web",
+        "actions": {
+          "combosManage": {
+            "name": "Crear y editar Combos/Kits de regalo",
+            "description": "Armar paquetes especiales de fragancias con precio promocional."
+          },
+          "combosDelete": {
+            "name": "Eliminar combos promocionales",
+            "description": "Dar de baja permanentemente sets o combos del sistema."
+          },
+          "categories": {
+            "name": "Administrar Categorías y Marcas",
+            "description": "Estructurar el menú del catálogo y clasificaciones."
+          }
+        }
+      },
+      "orders": {
+        "title": "Pedidos & Envíos (E-commerce)",
+        "actions": {
+          "view": {
+            "name": "Ver pedidos recibidos de la web",
+            "description": "Listado de compras online pendientes de empaque."
+          },
+          "updateStatus": {
+            "name": "Actualizar estado del pedido (o marcar cancelado)",
+            "description": "Marcar como Empacado, En camino, Entregado o Cancelado."
+          },
+          "delete": {
+            "name": "Eliminar pedido de la base de datos",
+            "description": "Borrado permanente del registro de la orden."
+          }
+        }
+      },
+      "customers": {
+        "title": "Clientes (CRM & WhatsApp)",
+        "actions": {
+          "view": {
+            "name": "Consultar base de clientes",
+            "description": "Buscar datos de contacto, historial y ubicación GPS."
+          },
+          "manage": {
+            "name": "Crear y actualizar fichas de clientes",
+            "description": "Registrar nuevos clientes en caja y editar su teléfono."
+          }
+        }
+      },
+      "dashboard": {
+        "title": "Métricas & Dashboard",
+        "actions": {
+          "daily": {
+            "name": "Ver Dashboard operativo del día",
+            "description": "Ventas del día, pedidos pendientes y alertas de existencias."
+          },
+          "financial": {
+            "name": "Ver balances financieros y facturación total",
+            "description": "Gráficos de ingresos mensuales y evolución comercial."
+          }
+        }
+      },
+      "settings": {
+        "title": "Configuración de la Tienda Web",
+        "actions": {
+          "storeData": {
+            "name": "Modificar datos del negocio & WhatsApp",
+            "description": "Cambiar número de WhatsApp flotante, horarios y dirección."
+          },
+          "campaigns": {
+            "name": "Gestionar banners y campañas de la web",
+            "description": "Activar promociones destacadas en la tienda online."
+          }
+        }
+      },
+      "security": {
+        "title": "Equipo, Seguridad & Usuarios",
+        "actions": {
+          "register": {
+            "name": "Registrar nuevos colaboradores",
+            "description": "Crear cuentas para empleados y cajeros."
+          },
+          "roles": {
+            "name": "Asignar o cambiar roles de acceso",
+            "description": "Definir si un usuario es Admin, Encargado o Vendedor."
+          },
+          "suspend": {
+            "name": "Suspender cuentas o restablecer contraseñas",
+            "description": "Bloquear accesos de inmediato y reasignar claves."
+          }
+        }
+      }
+    }
+  },
+  "toasts": {
+    "fetchErrorTitle": "Error al cargar colaboradores",
+    "fetchErrorFallback": "No se pudo obtener la lista de colaboradores.",
+    "createSuccessTitle": "Colaborador creado",
+    "createSuccessMessage": "El usuario \"{{name}}\" fue registrado correctamente.",
+    "createErrorTitle": "Error al crear colaborador",
+    "createErrorFallback": "Ocurrió un error al crear el colaborador.",
+    "updateSuccessTitle": "Colaborador actualizado",
+    "updateSuccessMessage": "Los datos del usuario fueron guardados.",
+    "updateErrorTitle": "Error al actualizar",
+    "updateErrorFallback": "Ocurrió un error al actualizar los datos.",
+    "statusUpdatedTitle": "Estado actualizado",
+    "statusActivatedMessage": "La cuenta de \"{{name}}\" ha sido activada.",
+    "statusSuspendedMessage": "La cuenta de \"{{name}}\" ha sido suspendida.",
+    "statusErrorTitle": "Error al cambiar estado",
+    "statusErrorFallback": "No fue posible cambiar el estado del colaborador.",
+    "resetSuccessTitle": "Contraseña restablecida",
+    "resetSuccessMessage": "La contraseña del usuario se actualizó con éxito.",
+    "resetErrorTitle": "Error al cambiar contraseña",
+    "resetErrorFallback": "No se pudo restablecer la contraseña.",
+    "deleteSuccessTitle": "Colaborador eliminado",
+    "deleteSuccessMessage": "El usuario ha sido removido del sistema.",
+    "deleteErrorTitle": "Error al eliminar",
+    "deleteErrorFallback": "No fue posible eliminar al colaborador."
+  }
+}

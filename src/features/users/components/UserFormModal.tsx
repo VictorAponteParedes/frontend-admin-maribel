@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { X, UserPlus, Shield, ShieldAlert, UserCheck, Mail, Lock, User as UserIcon } from 'lucide-react';
 import { ControlledInput, Button } from '@/components/ui';
+import { useTranslation } from '@/locale';
 import type { UserRole } from '@/store/useAuthStore';
 import type { User, CreateUserData, UpdateUserData } from '../types/user.types';
 
@@ -27,6 +28,7 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
   onSubmit,
   isSubmitting = false,
 }) => {
+  const { t } = useTranslation('users');
   const isEditing = Boolean(userToEdit);
 
   const {
@@ -99,22 +101,22 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
   }> = [
     {
       id: 'STAFF',
-      title: 'Vendedor / Staff',
-      description: 'Caja POS, cobros, registro de pedidos y clientes. Sin acceso a costos ni configuraciones.',
+      title: t('formModal.roles.STAFF.title'),
+      description: t('formModal.roles.STAFF.description'),
       icon: UserCheck,
       accentColor: 'border-emerald-500 bg-emerald-50/50 text-emerald-900',
     },
     {
       id: 'MANAGER',
-      title: 'Encargado de Tienda',
-      description: 'Gestión de productos, existencias, ventas y reportes operativos.',
+      title: t('formModal.roles.MANAGER.title'),
+      description: t('formModal.roles.MANAGER.description'),
       icon: Shield,
       accentColor: 'border-blue-500 bg-blue-50/50 text-blue-900',
     },
     {
       id: 'ADMIN',
-      title: 'Super Administrador',
-      description: 'Control absoluto del sistema, métricas financieras, configuración y usuarios.',
+      title: t('formModal.roles.ADMIN.title'),
+      description: t('formModal.roles.ADMIN.description'),
       icon: ShieldAlert,
       accentColor: 'border-purple-500 bg-purple-50/50 text-purple-900',
     },
@@ -131,12 +133,10 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
             </div>
             <div>
               <h3 className="font-serif font-bold text-stone-900 text-lg">
-                {isEditing ? 'Editar Colaborador' : 'Nuevo Colaborador'}
+                {isEditing ? t('formModal.editTitle') : t('formModal.createTitle')}
               </h3>
               <p className="text-xs text-stone-500">
-                {isEditing
-                  ? 'Modifica los datos y rol de acceso del usuario.'
-                  : 'Registra un nuevo miembro del equipo en el Backoffice.'}
+                {isEditing ? t('formModal.editSubtitle') : t('formModal.createSubtitle')}
               </p>
             </div>
           </div>
@@ -146,7 +146,7 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
             size="xs"
             onClick={onClose}
             className="p-2 text-stone-400 hover:text-stone-600 rounded-xl hover:bg-stone-100 transition-colors"
-            aria-label="Cerrar modal"
+            aria-label={t('formModal.closeAriaLabel')}
           >
             <X className="w-4 h-4" />
           </Button>
@@ -157,14 +157,14 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
           <ControlledInput
             control={control}
             name="fullName"
-            label="Nombre Completo"
-            placeholder="Ej: Laura Méndez"
+            label={t('formModal.fullNameLabel')}
+            placeholder={t('formModal.fullNamePlaceholder')}
             leftIcon={<UserIcon className="w-4 h-4 text-stone-400" />}
             rules={{
-              required: 'El nombre es obligatorio',
+              required: t('formModal.fullNameRequired'),
               minLength: {
                 value: 3,
-                message: 'Debe tener al menos 3 caracteres',
+                message: t('formModal.fullNameMinLength'),
               },
             }}
           />
@@ -172,20 +172,18 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
           <ControlledInput
             control={control}
             name="email"
-            label="Correo Electrónico"
-            placeholder="colaborador@maribelregalos.com"
+            label={t('formModal.emailLabel')}
+            placeholder={t('formModal.emailPlaceholder')}
             disabled={isEditing}
             leftIcon={<Mail className="w-4 h-4 text-stone-400" />}
             rules={{
-              required: 'El correo electrónico es obligatorio',
+              required: t('formModal.emailRequired'),
               pattern: {
                 value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: 'Ingresa un correo electrónico válido',
+                message: t('formModal.emailInvalid'),
               },
             }}
-            helperText={
-              isEditing ? 'El correo es el identificador principal y no puede modificarse.' : undefined
-            }
+            helperText={isEditing ? t('formModal.emailHelperEdit') : undefined}
           />
 
           {!isEditing && (
@@ -193,14 +191,14 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
               control={control}
               name="password"
               type="password"
-              label="Contraseña Temporal"
-              placeholder="Mínimo 6 caracteres"
+              label={t('formModal.passwordLabel')}
+              placeholder={t('formModal.passwordPlaceholder')}
               leftIcon={<Lock className="w-4 h-4 text-stone-400" />}
               rules={{
-                required: 'La contraseña es obligatoria para nuevos usuarios',
+                required: t('formModal.passwordRequired'),
                 minLength: {
                   value: 6,
-                  message: 'La contraseña debe tener al menos 6 caracteres',
+                  message: t('formModal.passwordMinLength'),
                 },
               }}
             />
@@ -209,7 +207,7 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
           {/* Selector de Rol */}
           <div className="space-y-2 pt-1">
             <label className="block text-xs font-semibold text-stone-700">
-              Rol de Acceso en el Sistema
+              {t('formModal.roleSectionLabel')}
             </label>
             <div className="grid grid-cols-1 gap-2.5">
               {roleOptions.map((opt) => {
@@ -237,7 +235,7 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
                         <span className="text-xs font-bold font-serif">{opt.title}</span>
                         {isSelected && (
                           <span className="text-[10px] font-semibold uppercase tracking-wider bg-maribel-700 text-white px-2 py-0.5 rounded-full">
-                            Seleccionado
+                            {t('formModal.selectedBadge')}
                           </span>
                         )}
                       </div>
@@ -263,7 +261,7 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
               onClick={onClose}
               disabled={isSubmitting}
             >
-              Cancelar
+              {t('formModal.cancelButton')}
             </Button>
             <Button
               type="submit"
@@ -271,7 +269,7 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
               size="sm"
               isLoading={isSubmitting}
             >
-              {isEditing ? 'Guardar Cambios' : 'Registrar Colaborador'}
+              {isEditing ? t('formModal.saveButton') : t('formModal.createButton')}
             </Button>
           </div>
         </form>

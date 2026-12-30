@@ -2,6 +2,7 @@ import React from 'react';
 import { Control } from 'react-hook-form';
 import { MessageCircle, Phone } from 'lucide-react';
 import { ControlledInput } from '@/components/ui';
+import { useTranslation } from '@/locale';
 import { StoreGeneralSettings } from '../types/settings.types';
 
 interface StoreContactSectionProps {
@@ -9,6 +10,8 @@ interface StoreContactSectionProps {
 }
 
 export const StoreContactSection: React.FC<StoreContactSectionProps> = ({ control }) => {
+  const { t } = useTranslation('settings');
+
   return (
     <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-xs space-y-5">
       <div className="flex items-center space-x-3 pb-3 border-b border-stone-100">
@@ -17,10 +20,10 @@ export const StoreContactSection: React.FC<StoreContactSectionProps> = ({ contro
         </div>
         <div>
           <h3 className="text-sm font-bold text-stone-900">
-            Canales de Contacto Directo & Pedidos
+            {t('store.contact.title')}
           </h3>
           <p className="text-xs text-stone-500">
-            Números donde tus clientes harán pedidos y consultas
+            {t('store.contact.subtitle')}
           </p>
         </div>
       </div>
@@ -29,25 +32,25 @@ export const StoreContactSection: React.FC<StoreContactSectionProps> = ({ contro
         <ControlledInput
           name="whatsappNumber"
           control={control}
-          label="WhatsApp Oficial para Pedidos *"
-          placeholder="Ej. 0986 314 630"
+          label={t('store.contact.whatsappLabel')}
+          placeholder={t('store.contact.whatsappPlaceholder')}
           leftIcon={<MessageCircle className="w-4 h-4 text-emerald-600" />}
           rules={{
-            required: 'El número de WhatsApp es requerido',
+            required: t('store.contact.whatsappRequired'),
           }}
-          helperText="Enlace directo en el botón flotante y footer web"
+          helperText={t('store.contact.whatsappHelper')}
         />
 
         <ControlledInput
           name="businessPhone"
           control={control}
-          label="Teléfono Comercial / Llamadas"
-          placeholder="Ej. 0986 314 630"
+          label={t('store.contact.phoneLabel')}
+          placeholder={t('store.contact.phonePlaceholder')}
           leftIcon={<Phone className="w-4 h-4 text-stone-400" />}
           rules={{
-            required: 'El teléfono de contacto es requerido',
+            required: t('store.contact.phoneRequired'),
           }}
-          helperText="Línea secundaria de atención al cliente"
+          helperText={t('store.contact.phoneHelper')}
         />
       </div>
     </div>

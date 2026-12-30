@@ -4,6 +4,7 @@ import { Button } from '@/components/ui';
 import { Can } from '@/componentes';
 import { useAuthStore } from '@/store/useAuthStore';
 import { Permission } from '@/types/permissions';
+import { useTranslation } from '@/locale';
 import { UserRoleBadge } from './UserRoleBadge';
 import type { User } from '../types/user.types';
 
@@ -22,6 +23,7 @@ export const UserTable: React.FC<UserTableProps> = ({
   onToggleStatus,
   onDelete,
 }) => {
+  const { t, i18n } = useTranslation('users');
   const { user: currentUser } = useAuthStore();
 
   const getInitials = (name: string) => {
@@ -36,7 +38,7 @@ export const UserTable: React.FC<UserTableProps> = ({
   const formatDate = (dateString: string) => {
     try {
       const date = new Date(dateString);
-      return date.toLocaleDateString('es-ES', {
+      return date.toLocaleDateString(i18n.language === 'en' ? 'en-US' : 'es-ES', {
         day: '2-digit',
         month: 'short',
         year: 'numeric',
@@ -51,11 +53,11 @@ export const UserTable: React.FC<UserTableProps> = ({
       <table className="w-full text-left text-xs">
         <thead className="bg-stone-50 text-stone-500 uppercase tracking-wider text-[11px] border-b border-stone-200">
           <tr>
-            <th className="px-5 py-3.5">Colaborador</th>
-            <th className="px-5 py-3.5">Rol de Acceso</th>
-            <th className="px-5 py-3.5 text-center">Estado</th>
-            <th className="px-5 py-3.5">Fecha Registro</th>
-            <th className="px-5 py-3.5 text-right">Acciones</th>
+            <th className="px-5 py-3.5">{t('table.collaborator')}</th>
+            <th className="px-5 py-3.5">{t('table.accessRole')}</th>
+            <th className="px-5 py-3.5 text-center">{t('table.status')}</th>
+            <th className="px-5 py-3.5">{t('table.registeredAt')}</th>
+            <th className="px-5 py-3.5 text-right">{t('table.actions')}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-stone-100">
@@ -85,7 +87,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                         </span>
                         {isMe && (
                           <span className="px-1.5 py-0.2 bg-stone-200 text-stone-700 text-[10px] font-bold rounded-sm">
-                            Tú
+                            {t('table.youBadge')}
                           </span>
                         )}
                       </div>
@@ -106,12 +108,12 @@ export const UserTable: React.FC<UserTableProps> = ({
                   {collab.isActive ? (
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                      Activo
+                      {t('table.active')}
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">
                       <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                      Suspendido
+                      {t('table.suspended')}
                     </span>
                   )}
                 </td>
@@ -132,7 +134,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                         size="xs"
                         onClick={() => onEdit(collab)}
                         className="p-1.5 text-stone-600 hover:text-stone-900 hover:bg-stone-100 rounded-lg"
-                        title="Editar colaborador"
+                        title={t('table.editTooltip')}
                       >
                         <PenLine className="w-3.5 h-3.5" />
                       </Button>
@@ -144,7 +146,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                         size="xs"
                         onClick={() => onResetPassword(collab)}
                         className="p-1.5 text-amber-600 hover:text-amber-800 hover:bg-amber-50 rounded-lg"
-                        title="Restablecer contraseña"
+                        title={t('table.resetPasswordTooltip')}
                       >
                         <KeyRound className="w-3.5 h-3.5" />
                       </Button>
@@ -161,7 +163,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                               ? 'text-stone-400 hover:text-rose-600 hover:bg-rose-50'
                               : 'text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50'
                           }`}
-                          title={collab.isActive ? 'Suspender acceso' : 'Activar acceso'}
+                          title={collab.isActive ? t('table.suspendTooltip') : t('table.activateTooltip')}
                         >
                           <Power className="w-3.5 h-3.5" />
                         </Button>
@@ -175,7 +177,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                           size="xs"
                           onClick={() => onDelete(collab)}
                           className="p-1.5 text-stone-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg"
-                          title="Eliminar usuario"
+                          title={t('table.deleteTooltip')}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </Button>
