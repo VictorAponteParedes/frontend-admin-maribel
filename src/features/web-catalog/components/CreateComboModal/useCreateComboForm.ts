@@ -13,8 +13,9 @@ export const useCreateComboForm = (onClose: () => void) => {
   const createCombo = useWebCatalogStore((state) => state.createCombo);
 
   const [title, setTitle] = useState('');
-  const [kicker, setKicker] = useState('★ FAVORITO BOUTIQUE');
+  const [kicker, setKicker] = useState('');
   const [description, setDescription] = useState('');
+  const [tags, setTags] = useState<string[]>([]);
   const [imageUrl, setImageUrl] = useState('');
   const [images, setImages] = useState<string[]>([]);
   const [imageId, setImageId] = useState<string | undefined>(undefined);
@@ -130,6 +131,20 @@ export const useCreateComboForm = (onClose: () => void) => {
     setImageUrl(newImages[0] || '');
   };
 
+  const handleAddTag = (rawTag: string) => {
+    const clean = rawTag.trim();
+    if (!clean) return;
+    setTags((prev) =>
+      prev.some((t) => t.toLowerCase() === clean.toLowerCase())
+        ? prev
+        : [...prev, clean]
+    );
+  };
+
+  const handleRemoveTag = (tagToRemove: string) => {
+    setTags((prev) => prev.filter((t) => t !== tagToRemove));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -144,7 +159,7 @@ export const useCreateComboForm = (onClose: () => void) => {
 
       const created = await createCombo({
         title: title.trim(),
-        kicker: kicker.trim() || '★ FAVORITO BOUTIQUE',
+        kicker: kicker.trim(),
         description:
           description.trim() ||
           t('comboModal.defaultDescription', {
@@ -154,6 +169,7 @@ export const useCreateComboForm = (onClose: () => void) => {
         imageId,
         imageUrl: effectiveImages[0] || undefined,
         images: effectiveImages,
+        tags,
         items: selectedItems,
         isActive,
       });
@@ -177,6 +193,7 @@ export const useCreateComboForm = (onClose: () => void) => {
       title,
       kicker,
       description,
+      tags,
       imageUrl,
       images,
       imageId,
@@ -196,6 +213,8 @@ export const useCreateComboForm = (onClose: () => void) => {
       setTitle,
       setKicker,
       setDescription,
+      handleAddTag,
+      handleRemoveTag,
       setImageUrl,
       setImages: handleImagesChange,
       setIsActive,

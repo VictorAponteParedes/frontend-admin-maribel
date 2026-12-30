@@ -49,6 +49,9 @@ export const EditComboModal: React.FC<EditComboModalProps> = ({
               onKickerChange={actions.setKicker}
               description={state.description}
               onDescriptionChange={actions.setDescription}
+              tags={state.tags}
+              onAddTag={actions.handleAddTag}
+              onRemoveTag={actions.handleRemoveTag}
             />
 
             <CreateComboImageUploader

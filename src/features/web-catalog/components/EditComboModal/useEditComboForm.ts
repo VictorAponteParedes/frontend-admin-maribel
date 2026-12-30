@@ -16,8 +16,9 @@ export const useEditComboForm = (
   const updateCombo = useWebCatalogStore((state) => state.updateCombo);
 
   const [title, setTitle] = useState('');
-  const [kicker, setKicker] = useState('★ FAVORITO BOUTIQUE');
+  const [kicker, setKicker] = useState('');
   const [description, setDescription] = useState('');
+  const [tags, setTags] = useState<string[]>([]);
   const [imageUrl, setImageUrl] = useState('');
   const [images, setImages] = useState<string[]>([]);
   const [imageId, setImageId] = useState<string | undefined>(undefined);
@@ -39,8 +40,9 @@ export const useEditComboForm = (
   useEffect(() => {
     if (combo) {
       setTitle(combo.title || '');
-      setKicker(combo.kicker || '★ FAVORITO BOUTIQUE');
+      setKicker(combo.kicker || '');
       setDescription(combo.description || '');
+      setTags(Array.isArray(combo.tags) ? [...combo.tags] : []);
       setImageUrl(combo.imageUrl || '');
       const comboImages =
         Array.isArray(combo.images) && combo.images.length > 0
@@ -157,6 +159,20 @@ export const useEditComboForm = (
     setImageUrl(newImages[0] || '');
   };
 
+  const handleAddTag = (rawTag: string) => {
+    const clean = rawTag.trim();
+    if (!clean) return;
+    setTags((prev) =>
+      prev.some((t) => t.toLowerCase() === clean.toLowerCase())
+        ? prev
+        : [...prev, clean]
+    );
+  };
+
+  const handleRemoveTag = (tagToRemove: string) => {
+    setTags((prev) => prev.filter((t) => t !== tagToRemove));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!combo) return;
@@ -172,12 +188,13 @@ export const useEditComboForm = (
 
       const updated = await updateCombo(combo.id, {
         title: title.trim(),
-        kicker: kicker.trim() || '★ FAVORITO BOUTIQUE',
+        kicker: kicker.trim(),
         description: description.trim(),
         price: numericPromoPrice,
         imageId,
         imageUrl: effectiveImages[0] || undefined,
         images: effectiveImages,
+        tags,
         items: selectedItems,
         isActive,
       });
@@ -201,6 +218,7 @@ export const useEditComboForm = (
       title,
       kicker,
       description,
+      tags,
       imageUrl,
       images,
       imageId,
@@ -220,6 +238,8 @@ export const useEditComboForm = (
       setTitle,
       setKicker,
       setDescription,
+      handleAddTag,
+      handleRemoveTag,
       setImageUrl,
       setImages: handleImagesChange,
       setIsActive,
