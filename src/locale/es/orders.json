@@ -111,6 +111,6 @@
     "printTicket": "Imprimir Ticket de Despacho"
   },
   "whatsapp": {
-    "message": "¡Hola {{name}}! 👋 Te escribimos desde *Maribel Tienda de Regalos* 🎁 con respecto a tu pedido *#{{orderNumber}}* por un total de {{total}}. ¿Cómo estás?"
+    "message": "¡Hola {{name}}! 👋 Te escribimos desde *{{storeName}}* 🎁 con respecto a tu pedido *#{{orderNumber}}* por un total de {{total}}. ¿Cómo estás?"
   }
 }

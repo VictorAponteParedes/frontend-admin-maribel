@@ -99,6 +99,6 @@
     "close": "Close"
   },
   "whatsapp": {
-    "message": "Hello {{name}}! 👋 We're writing from *Maribel Gift Shop* 🎁 regarding your order *#{{orderNumber}}* for a total of {{total}}. How are you?"
+    "message": "Hello {{name}}! 👋 We're writing from *{{storeName}}* 🎁 regarding your order *#{{orderNumber}}* for a total of {{total}}. How are you?"
   }
 }

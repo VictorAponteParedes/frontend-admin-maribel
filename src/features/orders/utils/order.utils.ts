@@ -2,6 +2,7 @@ import {
   OrderStatus,
   PaymentMethod,
 } from '@/features/orders/types/order.types';
+import { useSettingsStore } from '@/features/settings/store/useSettingsStore';
 import { formatCurrency } from '@/utils/formatters';
 import { t } from '@/locale';
 
@@ -11,15 +12,23 @@ export const buildWhatsAppLink = (
   orderNumber: string,
   total: number
 ): string => {
+  const { phoneCountryCode, tradeName } = useSettingsStore.getState().settings;
   const digitsOnly = phone.replace(/\D/g, '');
-  // Si empieza con 0 (ej: 0981...), asumimos código país Paraguay +595
-  const internationalNumber = digitsOnly.startsWith('0')
-    ? `595${digitsOnly.slice(1)}`
-    : digitsOnly;
+  const cleanCode = (phoneCountryCode || '').replace(/\D/g, '');
+
+  let internationalNumber = digitsOnly;
+  if (cleanCode) {
+    if (digitsOnly.startsWith('0')) {
+      internationalNumber = `${cleanCode}${digitsOnly.slice(1)}`;
+    } else if (!digitsOnly.startsWith(cleanCode)) {
+      internationalNumber = `${cleanCode}${digitsOnly}`;
+    }
+  }
 
   const formattedTotal = formatCurrency(total);
   const message = t('orders.whatsapp.message', {
     name: customerName,
+    storeName: tradeName || 'nuestra tienda',
     orderNumber,
     total: formattedTotal,
   });
