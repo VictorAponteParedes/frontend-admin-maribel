@@ -5,6 +5,7 @@ import { Product } from '@/features/products/types/product.types';
 import { CartItem } from '@/features/sales/types/sale.types';
 import { formatCurrency } from '@/utils/formatters';
 import { useTranslation } from '@/locale';
+import { useSettingsStore } from '@/features/settings/store/useSettingsStore';
 
 interface SaleFormProductScannerProps {
   searchInput: string;
@@ -32,6 +33,9 @@ export const SaleFormProductScanner: React.FC<SaleFormProductScannerProps> = ({
   onAddToCart,
 }) => {
   const { t } = useTranslation(['sales']);
+  const lowStockThreshold = useSettingsStore(
+    (state) => state.settings.lowStockThreshold
+  );
 
   return (
     <div className="space-y-2">
@@ -158,7 +162,7 @@ export const SaleFormProductScanner: React.FC<SaleFormProductScannerProps> = ({
                   className={`font-mono text-[10px] ${
                     isDepleted
                       ? 'text-rose-600'
-                      : p.stock <= 5
+                      : p.stock <= lowStockThreshold
                       ? 'text-amber-700'
                       : 'text-emerald-700'
                   }`}

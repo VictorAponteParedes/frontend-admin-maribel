@@ -1,6 +1,7 @@
 import React from 'react';
 import { Layers, ShoppingBag, Boxes } from 'lucide-react';
 import { useTranslation } from '@/locale';
+import { useSettingsStore } from '@/features/settings/store/useSettingsStore';
 import { Product } from '../../types/product.types';
 
 export interface ProductDetailModalMetricsProps {
@@ -11,10 +12,13 @@ export const ProductDetailModalMetrics: React.FC<ProductDetailModalMetricsProps>
   product,
 }) => {
   const { t } = useTranslation(['inventory', 'translation']);
+  const lowStockThreshold = useSettingsStore(
+    (state) => state.settings.lowStockThreshold
+  );
 
   const getStockColorClass = (stock: number): string => {
     if (stock === 0) return 'text-rose-700';
-    if (stock <= 5) return 'text-amber-700';
+    if (stock <= lowStockThreshold) return 'text-amber-700';
     return 'text-emerald-700';
   };
 

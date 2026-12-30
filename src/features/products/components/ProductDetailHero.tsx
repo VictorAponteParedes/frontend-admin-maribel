@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, Barcode, Tag } from 'lucide-react';
 import { useTranslation } from '@/locale';
+import { useSettingsStore } from '@/features/settings/store/useSettingsStore';
 import { Product } from '../types/product.types';
 
 export interface ProductDetailHeroProps {
@@ -9,16 +10,19 @@ export interface ProductDetailHeroProps {
 
 export const ProductDetailHero: React.FC<ProductDetailHeroProps> = ({ product }) => {
   const { t } = useTranslation(['inventory', 'translation']);
+  const lowStockThreshold = useSettingsStore(
+    (state) => state.settings.lowStockThreshold
+  );
 
   const getStockBadgeClass = (stock: number): string => {
     if (stock === 0) return 'bg-rose-50 text-rose-700 border-rose-200';
-    if (stock <= 5) return 'bg-amber-50 text-amber-700 border-amber-200';
+    if (stock <= lowStockThreshold) return 'bg-amber-50 text-amber-700 border-amber-200';
     return 'bg-emerald-50 text-emerald-700 border-emerald-200';
   };
 
   const getStockDotClass = (stock: number): string => {
     if (stock === 0) return 'bg-rose-500';
-    if (stock <= 5) return 'bg-amber-500';
+    if (stock <= lowStockThreshold) return 'bg-amber-500';
     return 'bg-emerald-500';
   };
 
