@@ -6,6 +6,19 @@ import { formatGuarani, parseGuarani } from '@/utils/formatters';
 import { toast } from '@/store/useToastStore';
 import { useTranslation } from '@/locale';
 
+const MAX_COMBO_IMAGES = 10;
+
+const getProductPrimaryImage = (prod?: {
+  images?: string[];
+  imageUrl?: string;
+}): string => {
+  if (!prod) return '';
+  const firstFromList = Array.isArray(prod.images)
+    ? prod.images.find((url) => Boolean(url?.trim()))
+    : '';
+  return (firstFromList || prod.imageUrl || '').trim();
+};
+
 export const useCreateComboForm = (onClose: () => void) => {
   const { t } = useTranslation('webCatalog');
   const products = useWebCatalogStore((state) => state.products);
@@ -79,6 +92,18 @@ export const useCreateComboForm = (onClose: () => void) => {
           quantity: 1,
         },
       ]);
+
+      const prodImage = getProductPrimaryImage(prod);
+      if (prodImage) {
+        setImages((prev) => {
+          if (prev.length >= MAX_COMBO_IMAGES || prev.includes(prodImage)) {
+            return prev;
+          }
+          const next = [...prev, prodImage];
+          setImageUrl(next[0] || '');
+          return next;
+        });
+      }
     }
   };
 
@@ -97,7 +122,26 @@ export const useCreateComboForm = (onClose: () => void) => {
   };
 
   const handleRemoveItem = (productId: string) => {
-    setSelectedItems(selectedItems.filter((i) => i.productId !== productId));
+    const remainingItems = selectedItems.filter((i) => i.productId !== productId);
+    setSelectedItems(remainingItems);
+
+    const removedProd = products.find((p) => p.id === productId);
+    const removedImage = getProductPrimaryImage(removedProd);
+    if (!removedImage) return;
+
+    const stillUsedByAnotherItem = remainingItems.some((item) => {
+      const otherProd = products.find((p) => p.id === item.productId);
+      return getProductPrimaryImage(otherProd) === removedImage;
+    });
+
+    if (!stillUsedByAnotherItem) {
+      setImages((prev) => {
+        if (!prev.includes(removedImage)) return prev;
+        const next = prev.filter((img) => img !== removedImage);
+        setImageUrl(next[0] || '');
+        return next;
+      });
+    }
   };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {

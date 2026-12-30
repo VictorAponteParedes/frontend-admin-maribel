@@ -17,7 +17,7 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
   onImagesChange,
   imageUrl,
   onImageUrlChange,
-  maxImages = 4,
+  maxImages = 10,
 }) => {
   const { t } = useTranslation('webCatalog');
   const [isUploading, setIsUploading] = useState<boolean>(false);

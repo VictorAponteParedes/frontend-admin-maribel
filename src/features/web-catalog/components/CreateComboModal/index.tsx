@@ -26,7 +26,7 @@ export const CreateComboModal: React.FC<CreateComboModalProps> = ({ isOpen, onCl
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 sm:p-6 md:p-8 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl border border-stone-200 overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-5xl border border-stone-200 overflow-hidden flex flex-col max-h-[92vh]">
 
         <CreateComboModalHeader onClose={onClose} />
 

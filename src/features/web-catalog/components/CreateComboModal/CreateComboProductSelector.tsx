@@ -1,6 +1,8 @@
-import React from 'react';
-import { Search, Plus, Minus, Trash2 } from 'lucide-react';
+import React, { useMemo } from 'react';
+import { Search, Plus, Minus, Trash2, Image as ImageIcon } from 'lucide-react';
 import { WebProduct, ComboItemSelection } from '../../types/webCatalog.types';
+import { useWebCatalogStore } from '../../store/useWebCatalogStore';
+import { resolveImageUrl } from '@/services/files.service';
 import { formatGuarani } from '@/utils/formatters';
 import { useTranslation } from '@/locale';
 
@@ -14,6 +16,40 @@ interface CreateComboProductSelectorProps {
   onRemoveItem: (productId: string) => void;
 }
 
+const getProductThumbnail = (prod?: WebProduct): string => {
+  if (!prod) return '';
+  const firstFromList = Array.isArray(prod.images)
+    ? prod.images.find((url) => Boolean(url?.trim()))
+    : '';
+  const raw = (firstFromList || prod.imageUrl || '').trim();
+  return raw ? resolveImageUrl(raw) : '';
+};
+
+interface ProductThumbProps {
+  src: string;
+  alt: string;
+}
+
+const ProductThumb: React.FC<ProductThumbProps> = ({ src, alt }) => {
+  return (
+    <div className="w-11 h-11 rounded-xl overflow-hidden border border-stone-200/90 bg-stone-100 shrink-0 flex items-center justify-center">
+      {src ? (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          className="w-full h-full object-cover"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).style.display = 'none';
+          }}
+        />
+      ) : (
+        <ImageIcon className="w-4 h-4 text-stone-400" />
+      )}
+    </div>
+  );
+};
+
 export const CreateComboProductSelector: React.FC<CreateComboProductSelectorProps> = ({
   products,
   selectedItems,
@@ -24,7 +60,15 @@ export const CreateComboProductSelector: React.FC<CreateComboProductSelectorProp
   onRemoveItem,
 }) => {
   const { t } = useTranslation('webCatalog');
+  const allProducts = useWebCatalogStore((state) => state.products);
   const totalUnits = selectedItems.reduce((acc, i) => acc + i.quantity, 0);
+
+  const productsById = useMemo(() => {
+    const map = new Map<string, WebProduct>();
+    allProducts.forEach((p) => map.set(p.id, p));
+    products.forEach((p) => map.set(p.id, p));
+    return map;
+  }, [allProducts, products]);
 
   return (
     <div className="border border-stone-200 rounded-2xl p-6 bg-stone-50/50 space-y-4">
@@ -55,33 +99,44 @@ export const CreateComboProductSelector: React.FC<CreateComboProductSelectorProp
       </div>
 
       {/* Lista desplegable para añadir */}
-      <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1 divide-y divide-stone-100 bg-white border border-stone-200 rounded-xl p-2.5 shadow-xs">
-        {products.map((prod) => (
-          <div
-            key={prod.id}
-            className="pt-2 first:pt-0 flex items-center justify-between text-xs px-2 py-1.5 hover:bg-stone-50/80 rounded-lg transition-colors"
-          >
-            <div>
-              <span className="font-semibold text-stone-900">{prod.name}</span>
-              <span className="text-[11px] text-stone-500 ml-2">
-                ({prod.brand} · {t('comboModal.productSelector.stockLabel')} <strong className="text-stone-700">{t('comboModal.productSelector.units', { count: prod.stockQuantity })}</strong>)
-              </span>
+      <div className="max-h-60 overflow-y-auto space-y-1 pr-1 divide-y divide-stone-100 bg-white border border-stone-200 rounded-xl p-2.5 shadow-xs">
+        {products.map((prod) => {
+          const thumbSrc = getProductThumbnail(prod);
+          return (
+            <div
+              key={prod.id}
+              className="pt-2 first:pt-0 flex items-center justify-between gap-3 text-xs px-2 py-1.5 hover:bg-stone-50/80 rounded-lg transition-colors"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <ProductThumb src={thumbSrc} alt={prod.name} />
+                <div className="min-w-0">
+                  <span className="font-semibold text-stone-900 block truncate">
+                    {prod.name}
+                  </span>
+                  <span className="text-[11px] text-stone-500 block truncate">
+                    {prod.brand} · {t('comboModal.productSelector.stockLabel')}{' '}
+                    <strong className="text-stone-700">
+                      {t('comboModal.productSelector.units', { count: prod.stockQuantity })}
+                    </strong>
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="font-bold text-stone-700 whitespace-nowrap">
+                  Gs. {formatGuarani(prod.webPrice || prod.sellingPrice)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onAddItem(prod.id)}
+                  className="px-2.5 py-1.5 bg-rose-50 hover:bg-maribel-700 hover:text-white text-maribel-700 font-bold rounded-lg transition-colors cursor-pointer text-xs flex items-center gap-1 shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>{t('comboModal.productSelector.addButton')}</span>
+                </button>
+              </div>
             </div>
-            <div className="flex items-center gap-3">
-              <span className="font-bold text-stone-700">
-                Gs. {formatGuarani(prod.webPrice || prod.sellingPrice)}
-              </span>
-              <button
-                type="button"
-                onClick={() => onAddItem(prod.id)}
-                className="px-2.5 py-1.5 bg-rose-50 hover:bg-maribel-700 hover:text-white text-maribel-700 font-bold rounded-lg transition-colors cursor-pointer text-xs flex items-center gap-1 shadow-xs"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>{t('comboModal.productSelector.addButton')}</span>
-              </button>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Perfumes ya seleccionados en el combo */}
@@ -91,56 +146,66 @@ export const CreateComboProductSelector: React.FC<CreateComboProductSelectorProp
             {t('comboModal.productSelector.includedTitle')}
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {selectedItems.map((item) => (
-              <div
-                key={item.productId}
-                className="bg-white border border-stone-200 rounded-xl p-3 flex items-center justify-between text-xs shadow-xs"
-              >
-                <div>
-                  <span className="font-bold text-stone-900 block truncate max-w-[180px]">
-                    {item.productName}
-                  </span>
-                  <span className="text-stone-400 text-[11px] block">{item.brand}</span>
-                  <span className="text-stone-600 font-semibold text-[11px] mt-0.5 block">
-                    Gs. {formatGuarani(item.originalPrice * item.quantity)}
-                  </span>
-                </div>
+            {selectedItems.map((item) => {
+              const prod = productsById.get(item.productId);
+              const thumbSrc = getProductThumbnail(prod);
 
-                <div className="flex items-center gap-2">
-                  {/* Control de cantidad */}
-                  <div className="flex items-center border border-stone-200 rounded-lg bg-stone-50">
-                    <button
-                      type="button"
-                      onClick={() => onDecreaseQuantity(item.productId)}
-                      className="p-1 text-stone-500 hover:text-stone-800 cursor-pointer"
-                      title={t('comboModal.productSelector.decreaseTooltip')}
-                    >
-                      <Minus className="w-3 h-3" />
-                    </button>
-                    <span className="px-2 font-bold text-xs text-stone-800">
-                      {item.quantity}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onAddItem(item.productId)}
-                      className="p-1 text-stone-500 hover:text-stone-800 cursor-pointer"
-                      title={t('comboModal.productSelector.increaseTooltip')}
-                    >
-                      <Plus className="w-3 h-3" />
-                    </button>
+              return (
+                <div
+                  key={item.productId}
+                  className="bg-white border border-stone-200 rounded-xl p-3 flex items-center justify-between gap-3 text-xs shadow-xs"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <ProductThumb src={thumbSrc} alt={item.productName} />
+                    <div className="min-w-0">
+                      <span className="font-bold text-stone-900 block truncate">
+                        {item.productName}
+                      </span>
+                      <span className="text-stone-400 text-[11px] block truncate">
+                        {item.brand}
+                      </span>
+                      <span className="text-stone-600 font-semibold text-[11px] mt-0.5 block">
+                        Gs. {formatGuarani(item.originalPrice * item.quantity)}
+                      </span>
+                    </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onRemoveItem(item.productId)}
-                    className="p-1.5 text-stone-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
-                    title={t('comboModal.productSelector.removeTooltip')}
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {/* Control de cantidad */}
+                    <div className="flex items-center border border-stone-200 rounded-lg bg-stone-50">
+                      <button
+                        type="button"
+                        onClick={() => onDecreaseQuantity(item.productId)}
+                        className="p-1 text-stone-500 hover:text-stone-800 cursor-pointer"
+                        title={t('comboModal.productSelector.decreaseTooltip')}
+                      >
+                        <Minus className="w-3 h-3" />
+                      </button>
+                      <span className="px-2 font-bold text-xs text-stone-800">
+                        {item.quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onAddItem(item.productId)}
+                        className="p-1 text-stone-500 hover:text-stone-800 cursor-pointer"
+                        title={t('comboModal.productSelector.increaseTooltip')}
+                      >
+                        <Plus className="w-3 h-3" />
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onRemoveItem(item.productId)}
+                      className="p-1.5 text-stone-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
+                      title={t('comboModal.productSelector.removeTooltip')}
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
