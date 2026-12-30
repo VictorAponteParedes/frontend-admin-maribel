@@ -90,8 +90,11 @@ export const useProductDetail = () => {
       };
     }
 
-    const costPrice = product.costPrice || Math.round(product.price * 0.65);
-    const profit = product.profit || product.price - costPrice;
+    const costPrice = Number(product.costPrice || 0);
+    const profit =
+      product.profit !== undefined && product.profit !== null
+        ? Number(product.profit)
+        : product.price - costPrice;
     const marginPercent =
       product.price > 0 ? Math.round((profit / product.price) * 100) : 0;
     const totalStockValueCost = product.stock * costPrice;

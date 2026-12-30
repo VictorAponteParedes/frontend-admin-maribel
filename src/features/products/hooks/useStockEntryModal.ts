@@ -44,7 +44,7 @@ export const useStockEntryModal = () => {
   useEffect(() => {
     if (isEntryModalOpen && products.length > 0) {
       const first = products[0];
-      const initialCost = first.costPrice || Math.round(first.price * 0.65);
+      const initialCost = Number(first.costPrice || 0);
       reset({
         barcode: first.barcode,
         quantity: 12,
@@ -59,7 +59,7 @@ export const useStockEntryModal = () => {
     setValue('barcode', barcode, { shouldValidate: true, shouldDirty: true });
     const prod = getByBarcode(barcode);
     if (prod) {
-      const cost = prod.costPrice || Math.round(prod.price * 0.65);
+      const cost = Number(prod.costPrice || 0);
       setValue('unitCost', cost, { shouldValidate: true, shouldDirty: true });
     }
   };

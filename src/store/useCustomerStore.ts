@@ -32,33 +32,14 @@ export const useCustomerStore = create<CustomerState>((set, get) => ({
   },
 
   addCustomer: async (data: CustomerFormData) => {
-    try {
-      await customersService.createCustomer(data);
-      const refreshed = await customersService.fetchCustomers();
-      if (refreshed?.items && refreshed.items.length > 0) {
-        set({ customers: refreshed.items, totalItems: refreshed.meta.total });
-        return refreshed.items[0];
-      }
-    } catch {
-      // Fallback local si el backend está desconectado
+    const created = await customersService.createCustomer(data);
+    const refreshed = await customersService.fetchCustomers();
+    if (refreshed?.items) {
+      set({ customers: refreshed.items, totalItems: refreshed.meta.total });
+      const found = refreshed.items.find((c) => c.id === created.id);
+      if (found) return found;
     }
-
-    const { customers, totalItems } = get();
-    const nextCode = customers.length > 0 ? Math.max(...customers.map((c) => c.code)) + 1 : 1;
-    const today = new Date().toISOString().split('T')[0];
-
-    const newCustomer: Customer = {
-      id: `c-${Date.now()}`,
-      code: nextCode,
-      registrationDate: today,
-      name: data.name,
-      phone: data.phone || 'Sin teléfono',
-      address: data.address || 'Sin dirección',
-      gpsUrl: data.gpsUrl,
-    };
-
-    set({ customers: [newCustomer, ...customers], totalItems: totalItems + 1 });
-    return newCustomer;
+    return created;
   },
 
   getByCode: (code: number) => {

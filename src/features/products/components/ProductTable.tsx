@@ -120,7 +120,7 @@ export const ProductTable: React.FC<ProductTableProps> = ({ products }) => {
 
                 {/* Fecha de Recepción */}
                 <td className="px-4 py-3.5 text-stone-600 whitespace-nowrap font-mono text-[11px]">
-                  {product.receptionDate || '02/11/2026'}
+                  {product.receptionDate || '-'}
                 </td>
 
                 {/* Precio Compra */}

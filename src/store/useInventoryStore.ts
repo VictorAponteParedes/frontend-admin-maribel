@@ -72,35 +72,9 @@ export const useInventoryStore = create<InventoryState>((set, get) => ({
   },
 
   addProduct: async (productData: ProductFormData) => {
-    try {
-      await productsService.createProduct(productData);
-      const refreshed = await productsService.fetchProducts();
-      set({ products: refreshed || [] });
-    } catch {
-      // Fallback local si no hay conexión al backend
-      const costPrice =
-        productData.costPrice || Math.round(productData.price * 0.65);
-      const profit = productData.price - costPrice;
-      const newProduct: Product = {
-        id: `p-${Date.now()}`,
-        barcode: productData.barcode,
-        brand: productData.brand,
-        name: productData.name,
-        size: productData.size,
-        costPrice,
-        price: productData.price,
-        profit,
-        receptionDate:
-          productData.receptionDate || new Date().toLocaleDateString("es-ES"),
-        totalIn: productData.totalIn,
-        totalSold: 0,
-        stock: productData.totalIn,
-        isActive: true,
-        imageId: productData.imageId || null,
-        imageUrl: productData.imageUrl || null,
-      };
-      set((state) => ({ products: [newProduct, ...state.products] }));
-    }
+    await productsService.createProduct(productData);
+    const refreshed = await productsService.fetchProducts();
+    set({ products: refreshed || [] });
   },
 
   deductStock: (barcode: string, quantity: number): boolean => {
@@ -155,11 +129,11 @@ export const useInventoryStore = create<InventoryState>((set, get) => ({
     barcode: string,
     quantity: number,
     costPrice: number,
-    sellingPrice?: number,
+    _sellingPrice?: number,
     receptionDate?: string,
-    brand?: string,
-    name?: string,
-    size?: string,
+    _brand?: string,
+    _name?: string,
+    _size?: string,
     batchNumber?: string,
     imageId?: string,
   ): Promise<boolean> => {
@@ -183,30 +157,7 @@ export const useInventoryStore = create<InventoryState>((set, get) => ({
       set({ products: refreshed || [] });
       return true;
     } catch {
-      set((state) => ({
-        products: state.products.map((item) => {
-          if (item.barcode === barcode) {
-            const finalPrice =
-              sellingPrice && sellingPrice > 0 ? sellingPrice : item.price;
-            const finalCost =
-              costPrice && costPrice > 0 ? costPrice : item.costPrice;
-            return {
-              ...item,
-              brand: brand?.trim() || item.brand,
-              name: name?.trim() || item.name,
-              size: size?.trim() || item.size,
-              totalIn: item.totalIn + quantity,
-              stock: item.stock + quantity,
-              costPrice: finalCost,
-              price: finalPrice,
-              profit: finalPrice - finalCost,
-              receptionDate: receptionDate || item.receptionDate,
-            };
-          }
-          return item;
-        }),
-      }));
-      return true;
+      return false;
     }
   },
 
