@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { Sidebar } from './Sidebar';
 import { useSidebarStore } from '@/store/useSidebarStore';
+import { useSettingsStore } from '@/features/settings/store/useSettingsStore';
 import { logoAdmin } from '@/assets';
 import { RoutesView } from '@/navigation/routes';
 import { useTranslation } from '@/locale';
@@ -14,6 +15,9 @@ export interface AdminLayoutProps {
 export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const { t } = useTranslation();
   const { toggleMobileOpen } = useSidebarStore();
+  const settings = useSettingsStore((state) => state.settings);
+  const brandName = settings.tradeName || t('common.appName');
+  const brandLogo = settings.logoUrl || logoAdmin;
 
   return (
     <div className="flex flex-col lg:flex-row min-h-screen bg-stone-100 font-sans text-stone-900">
@@ -35,12 +39,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
             className="flex items-center gap-2.5 hover:opacity-90 transition-opacity"
           >
             <img
-              src={logoAdmin}
-              alt="Maribel Tienda de Regalos"
+              src={brandLogo}
+              alt={brandName}
               className="h-7 w-7 rounded-full object-cover ring-1 ring-maribel-600"
             />
-            <span className="font-serif font-bold text-white text-sm tracking-wide">
-              {t('common.appName')}
+            <span className="font-serif font-bold text-white text-sm tracking-wide truncate max-w-[140px]">
+              {brandName}
             </span>
             <span className="text-[10px] text-maribel-400 font-semibold tracking-wider uppercase bg-maribel-950/60 px-1.5 py-0.5 rounded border border-maribel-800/40">
               {t('common.backoffice')}

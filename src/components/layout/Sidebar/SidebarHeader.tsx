@@ -4,6 +4,7 @@ import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { RoutesView } from '@/navigation/routes';
 import { useTranslation } from '@/locale';
+import { useSettingsStore } from '@/features/settings/store/useSettingsStore';
 import { logoAdmin } from '@/assets';
 
 interface SidebarHeaderProps {
@@ -20,6 +21,9 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
   onNavClick,
 }) => {
   const { t } = useTranslation();
+  const settings = useSettingsStore((state) => state.settings);
+  const brandName = settings.tradeName || t('common.appName');
+  const brandLogo = settings.logoUrl || logoAdmin;
 
   return (
     <div
@@ -36,11 +40,11 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
         className={`flex items-center gap-3 overflow-hidden transition-all ${
           isCollapsed ? 'lg:justify-center lg:gap-0' : ''
         }`}
-        title={t('common.appName')}
+        title={brandName}
       >
         <img
-          src={logoAdmin}
-          alt="Maribel Tienda de Regalos"
+          src={brandLogo}
+          alt={brandName}
           className="h-10 w-10 min-w-10 rounded-full object-cover ring-2 ring-maribel-600 shrink-0"
         />
         <div
@@ -48,8 +52,8 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
             isCollapsed ? 'lg:hidden' : 'block'
           }`}
         >
-          <h2 className="font-serif font-bold text-white text-base tracking-wide leading-tight">
-            {t('common.appName')}
+          <h2 className="font-serif font-bold text-white text-base tracking-wide leading-tight truncate max-w-[140px]">
+            {brandName}
           </h2>
           <span className="text-[11px] text-maribel-400 font-medium tracking-wider uppercase">
             {t('common.backoffice')}
