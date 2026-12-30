@@ -11,17 +11,14 @@ export interface BrandSalesChartProps {
 export const BrandSalesChart: React.FC<BrandSalesChartProps> = ({ data }) => {
   const { t } = useTranslation('dashboard');
 
-  const topBrand = data[0] || {
-    id: 'cool-girl',
-    brand: 'Cool Girl Fragrance',
-    percentage: 48,
-    amount: 1650000,
-    color: '#880E2B',
-  };
+  const hasData = data.length > 0;
+  const topBrand = data[0] ?? null;
 
   const [activeBrandId, setActiveBrandId] = useState<string | null>(null);
 
-  const selectedItem = data.find((d) => d.id === activeBrandId) || topBrand;
+  const selectedItem =
+    (activeBrandId ? data.find((d) => d.id === activeBrandId) : null) ||
+    topBrand;
 
   // Donut geometry
   const size = 200;
@@ -33,12 +30,12 @@ export const BrandSalesChart: React.FC<BrandSalesChartProps> = ({ data }) => {
   const formatCompactAmount = (amount: number): string => {
     if (amount >= 1000000) {
       const inMillions = (amount / 1000000).toFixed(2).replace(/\.00$/, '');
-      return `$ ${inMillions}M`;
+      return `Gs. ${inMillions}M`;
     }
     if (amount >= 1000) {
-      return `$ ${Math.round(amount / 1000)}K`;
+      return `Gs. ${Math.round(amount / 1000)}K`;
     }
-    return `$ ${amount.toLocaleString('es-CO')}`;
+    return `Gs. ${amount.toLocaleString('es-PY')}`;
   };
 
   const getBrandDisplayName = (brandItem: BrandSaleShare): string => {
@@ -93,31 +90,42 @@ export const BrandSalesChart: React.FC<BrandSalesChartProps> = ({ data }) => {
           viewBox={`0 0 ${size} ${size}`}
           className="select-none"
         >
-          <g transform={`rotate(-90 ${center} ${center})`}>
-            {segments.map((seg) => {
-              const isSelected = selectedItem.id === seg.id;
-              const gap = 3; // Gap between slices
-              const visibleDash = Math.max(0, seg.strokeDash - gap);
+          {!hasData ? (
+            <circle
+              cx={center}
+              cy={center}
+              r={radius}
+              fill="transparent"
+              stroke="#f1f1f2"
+              strokeWidth={strokeWidth}
+            />
+          ) : (
+            <g transform={`rotate(-90 ${center} ${center})`}>
+              {segments.map((seg) => {
+                const isSelected = selectedItem?.id === seg.id;
+                const gap = segments.length > 1 ? 3 : 0;
+                const visibleDash = Math.max(0, seg.strokeDash - gap);
 
-              return (
-                <circle
-                  key={seg.id}
-                  cx={center}
-                  cy={center}
-                  r={radius}
-                  fill="transparent"
-                  stroke={seg.color}
-                  strokeWidth={isSelected ? strokeWidth + 4 : strokeWidth}
-                  strokeDasharray={`${visibleDash} ${circumference - visibleDash}`}
-                  strokeDashoffset={-seg.strokeOffset}
-                  strokeLinecap="round"
-                  className="transition-all duration-200 cursor-pointer"
-                  onMouseEnter={() => setActiveBrandId(seg.id)}
-                  onMouseLeave={() => setActiveBrandId(null)}
-                />
-              );
-            })}
-          </g>
+                return (
+                  <circle
+                    key={seg.id}
+                    cx={center}
+                    cy={center}
+                    r={radius}
+                    fill="transparent"
+                    stroke={seg.color}
+                    strokeWidth={isSelected ? strokeWidth + 4 : strokeWidth}
+                    strokeDasharray={`${visibleDash} ${circumference - visibleDash}`}
+                    strokeDashoffset={-seg.strokeOffset}
+                    strokeLinecap="round"
+                    className="transition-all duration-200 cursor-pointer"
+                    onMouseEnter={() => setActiveBrandId(seg.id)}
+                    onMouseLeave={() => setActiveBrandId(null)}
+                  />
+                );
+              })}
+            </g>
+          )}
         </svg>
 
         {/* Center Display */}
@@ -126,48 +134,58 @@ export const BrandSalesChart: React.FC<BrandSalesChartProps> = ({ data }) => {
             {activeBrandId ? t('brandSales.shareLabel') : t('brandSales.topSalesLabel')}
           </span>
           <span className="text-3xl font-extrabold text-neutral-900 tracking-tight leading-none">
-            {selectedItem.percentage}%
+            {selectedItem ? `${selectedItem.percentage}%` : '0%'}
           </span>
-          <span className="text-xs font-semibold text-[#880E2B] mt-1 line-clamp-1 max-w-[100px]">
-            {getBrandDisplayName(selectedItem).replace(' Fragrance', '').replace(' Fragrances', '')}
+          <span className="text-xs font-semibold text-[#880E2B] mt-1 line-clamp-1 max-w-[110px]">
+            {selectedItem
+              ? getBrandDisplayName(selectedItem)
+                  .replace(' Fragrance', '')
+                  .replace(' Fragrances', '')
+              : 'Sin ventas'}
           </span>
         </div>
       </div>
 
       {/* Legend Rows */}
       <div className="space-y-3 mt-4 pt-3 border-t border-neutral-100">
-        {data.map((item) => {
-          const isSelected = selectedItem.id === item.id;
-          return (
-            <div
-              key={item.id}
-              onMouseEnter={() => setActiveBrandId(item.id)}
-              onMouseLeave={() => setActiveBrandId(null)}
-              className={`flex items-center justify-between py-1 px-2 rounded-xl cursor-pointer transition-colors ${
-                isSelected ? 'bg-neutral-50' : 'hover:bg-neutral-50/60'
-              }`}
-            >
-              <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
-                  style={{ backgroundColor: item.color }}
-                />
-                <span className="text-xs font-medium text-neutral-700 truncate">
-                  {getBrandDisplayName(item)}
-                </span>
-              </div>
+        {!hasData ? (
+          <p className="text-xs text-neutral-400 text-center py-2">
+            Aún no hay ventas registradas por marca.
+          </p>
+        ) : (
+          data.map((item) => {
+            const isSelected = selectedItem?.id === item.id;
+            return (
+              <div
+                key={item.id}
+                onMouseEnter={() => setActiveBrandId(item.id)}
+                onMouseLeave={() => setActiveBrandId(null)}
+                className={`flex items-center justify-between py-1 px-2 rounded-xl cursor-pointer transition-colors ${
+                  isSelected ? 'bg-neutral-50' : 'hover:bg-neutral-50/60'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: item.color }}
+                  />
+                  <span className="text-xs font-medium text-neutral-700 truncate">
+                    {getBrandDisplayName(item)}
+                  </span>
+                </div>
 
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="text-xs font-bold text-neutral-900">
-                  {item.percentage}%
-                </span>
-                <span className="text-xs text-neutral-400 font-normal">
-                  ({formatCompactAmount(item.amount)})
-                </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="text-xs font-bold text-neutral-900">
+                    {item.percentage}%
+                  </span>
+                  <span className="text-xs text-neutral-400 font-normal">
+                    ({formatCompactAmount(item.amount)})
+                  </span>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })
+        )}
       </div>
     </div>
   );
