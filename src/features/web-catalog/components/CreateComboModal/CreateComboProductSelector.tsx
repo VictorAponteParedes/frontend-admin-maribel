@@ -71,7 +71,7 @@ export const CreateComboProductSelector: React.FC<CreateComboProductSelectorProp
   }, [allProducts, products]);
 
   return (
-    <div className="border border-stone-200 rounded-2xl p-6 bg-stone-50/50 space-y-4">
+    <div className="border border-stone-200 rounded-2xl p-4 sm:p-6 bg-stone-50/50 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <span className="text-sm font-bold text-stone-900 block leading-tight">
@@ -99,21 +99,21 @@ export const CreateComboProductSelector: React.FC<CreateComboProductSelectorProp
       </div>
 
       {/* Lista desplegable para añadir */}
-      <div className="max-h-60 overflow-y-auto space-y-1 pr-1 divide-y divide-stone-100 bg-white border border-stone-200 rounded-xl p-2.5 shadow-xs">
+      <div className="max-h-72 overflow-y-auto space-y-1 pr-1 divide-y divide-stone-100 bg-white border border-stone-200 rounded-xl p-2 sm:p-2.5 shadow-xs">
         {products.map((prod) => {
           const thumbSrc = getProductThumbnail(prod);
           return (
             <div
               key={prod.id}
-              className="pt-2 first:pt-0 flex items-center justify-between gap-3 text-xs px-2 py-1.5 hover:bg-stone-50/80 rounded-lg transition-colors"
+              className="pt-2.5 first:pt-1 pb-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs px-1.5 sm:px-2 hover:bg-stone-50/80 rounded-lg transition-colors"
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
                 <ProductThumb src={thumbSrc} alt={prod.name} />
-                <div className="min-w-0">
-                  <span className="font-semibold text-stone-900 block truncate">
+                <div className="min-w-0 flex-1">
+                  <span className="font-semibold text-stone-900 block leading-snug line-clamp-2 sm:truncate">
                     {prod.name}
                   </span>
-                  <span className="text-[11px] text-stone-500 block truncate">
+                  <span className="text-[11px] text-stone-500 block truncate mt-0.5">
                     {prod.brand} · {t('comboModal.productSelector.stockLabel')}{' '}
                     <strong className="text-stone-700">
                       {t('comboModal.productSelector.units', { count: prod.stockQuantity })}
@@ -121,14 +121,14 @@ export const CreateComboProductSelector: React.FC<CreateComboProductSelectorProp
                   </span>
                 </div>
               </div>
-              <div className="flex items-center gap-3 shrink-0">
-                <span className="font-bold text-stone-700 whitespace-nowrap">
+              <div className="flex items-center justify-between sm:justify-end gap-3 pl-14 sm:pl-0 shrink-0">
+                <span className="font-bold text-stone-800 whitespace-nowrap">
                   Gs. {formatGuarani(prod.webPrice || prod.sellingPrice)}
                 </span>
                 <button
                   type="button"
                   onClick={() => onAddItem(prod.id)}
-                  className="px-2.5 py-1.5 bg-rose-50 hover:bg-maribel-700 hover:text-white text-maribel-700 font-bold rounded-lg transition-colors cursor-pointer text-xs flex items-center gap-1 shadow-xs"
+                  className="px-3 py-1.5 bg-rose-50 hover:bg-maribel-700 hover:text-white text-maribel-700 font-bold rounded-lg transition-colors cursor-pointer text-xs flex items-center gap-1 shadow-xs"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{t('comboModal.productSelector.addButton')}</span>
@@ -153,12 +153,12 @@ export const CreateComboProductSelector: React.FC<CreateComboProductSelectorProp
               return (
                 <div
                   key={item.productId}
-                  className="bg-white border border-stone-200 rounded-xl p-3 flex items-center justify-between gap-3 text-xs shadow-xs"
+                  className="bg-white border border-stone-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs shadow-xs"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
                     <ProductThumb src={thumbSrc} alt={item.productName} />
-                    <div className="min-w-0">
-                      <span className="font-bold text-stone-900 block truncate">
+                    <div className="min-w-0 flex-1">
+                      <span className="font-bold text-stone-900 block leading-snug line-clamp-2 sm:truncate">
                         {item.productName}
                       </span>
                       <span className="text-stone-400 text-[11px] block truncate">
@@ -170,7 +170,7 @@ export const CreateComboProductSelector: React.FC<CreateComboProductSelectorProp
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center justify-end gap-2 shrink-0 pl-14 sm:pl-0">
                     {/* Control de cantidad */}
                     <div className="flex items-center border border-stone-200 rounded-lg bg-stone-50">
                       <button

@@ -33,13 +33,13 @@ export const EditComboModal: React.FC<EditComboModalProps> = ({
     state.isUploadingImage;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 sm:p-6 md:p-8 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-2.5 sm:p-6 md:p-8 animate-in fade-in duration-200">
       <div className="bg-white rounded-3xl shadow-2xl w-full max-w-5xl border border-stone-200 overflow-hidden flex flex-col max-h-[92vh]">
         <EditComboModalHeader comboTitle={combo.title} onClose={onClose} />
 
         <form
           onSubmit={actions.handleSubmit}
-          className="px-8 py-6 space-y-6 overflow-y-auto flex-1"
+          className="px-4 sm:px-8 py-5 sm:py-6 space-y-6 overflow-y-auto flex-1"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <CreateComboBasicInfo
