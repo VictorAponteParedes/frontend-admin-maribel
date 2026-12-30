@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Upload, Loader2, X, Star, Plus } from 'lucide-react';
 import { resolveImageUrl, filesService } from '@/services/files.service';
 import { toast } from '@/store/useToastStore';
+import { useTranslation } from '@/locale';
 
 interface EditWebProductImageUploaderProps {
   images: string[];
@@ -14,6 +15,7 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
   onImagesChange,
   maxImages = 4,
 }) => {
+  const { t } = useTranslation('webCatalog');
   const [isUploading, setIsUploading] = useState(false);
   const [urlInput, setUrlInput] = useState('');
 
@@ -23,7 +25,10 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
 
     const availableSlots = maxImages - images.length;
     if (availableSlots <= 0) {
-      toast.warning('Límite alcanzado', `Máximo ${maxImages} imágenes por producto.`);
+      toast.warning(
+        t('toasts.imageLimitTitle'),
+        t('toasts.productImageLimitMessage', { max: maxImages })
+      );
       return;
     }
 
@@ -42,14 +47,14 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
       if (uploadedUrls.length > 0) {
         onImagesChange([...images, ...uploadedUrls]);
         toast.success(
-          'Fotos subidas',
-          `Se cargaron ${uploadedUrls.length} imagen(es) con éxito.`
+          t('toasts.photosUploadedTitle'),
+          t('toasts.photosUploadedMessage', { count: uploadedUrls.length })
         );
       }
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'Error al subir una o más imágenes.';
-      toast.error('Error al subir', message);
+        err instanceof Error ? err.message : t('toasts.uploadErrorFallback');
+      toast.error(t('toasts.uploadErrorTitle'), message);
     } finally {
       setIsUploading(false);
       e.target.value = '';
@@ -62,7 +67,10 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
     if (!cleanUrl) return;
 
     if (images.length >= maxImages) {
-      toast.warning('Límite alcanzado', `Máximo ${maxImages} imágenes por producto.`);
+      toast.warning(
+        t('toasts.imageLimitTitle'),
+        t('toasts.productImageLimitMessage', { max: maxImages })
+      );
       return;
     }
 
@@ -80,17 +88,20 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
     const selected = images[indexToPrimary];
     const rest = images.filter((_, idx) => idx !== indexToPrimary);
     onImagesChange([selected, ...rest]);
-    toast.info('Foto principal actualizada', 'La imagen seleccionada ahora es la portada.');
+    toast.info(
+      t('toasts.primaryPhotoUpdatedTitle'),
+      t('toasts.primaryPhotoUpdatedMessage')
+    );
   };
 
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <label className="block text-xs font-semibold text-stone-700">
-          Galería de Fotos del Perfume ({images.length}/{maxImages})
+          {t('editProductModal.gallery.title', { current: images.length, max: maxImages })}
         </label>
         <span className="text-[11px] text-stone-400">
-          La primera foto es la principal
+          {t('editProductModal.gallery.subtitle')}
         </span>
       </div>
 
@@ -109,7 +120,7 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
             >
               <img
                 src={resolveImageUrl(imgUrl)}
-                alt={`Foto ${index + 1}`}
+                alt={t('editProductModal.gallery.photoAlt', { index: index + 1 })}
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = 'none';
@@ -120,17 +131,17 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
               {isPrimary ? (
                 <span className="absolute bottom-1 left-1 bg-maribel-700 text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-xs flex items-center gap-0.5 pointer-events-none">
                   <Star className="w-2.5 h-2.5 fill-current" />
-                  <span>Portada</span>
+                  <span>{t('editProductModal.gallery.coverBadge')}</span>
                 </span>
               ) : (
                 <button
                   type="button"
                   onClick={() => handleSetPrimary(index)}
-                  title="Establecer como foto principal"
+                  title={t('editProductModal.gallery.setPrimaryTooltip')}
                   className="absolute bottom-1 left-1 bg-black/60 hover:bg-black/90 text-white text-[9px] font-medium px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 cursor-pointer"
                 >
                   <Star className="w-2.5 h-2.5" />
-                  <span>Principal</span>
+                  <span>{t('editProductModal.gallery.primaryButton')}</span>
                 </button>
               )}
 
@@ -138,7 +149,7 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
               <button
                 type="button"
                 onClick={() => handleRemoveImage(index)}
-                title="Quitar foto"
+                title={t('editProductModal.gallery.removeTooltip')}
                 className="absolute top-1 right-1 p-1 bg-rose-600/90 hover:bg-rose-700 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-xs cursor-pointer"
               >
                 <X className="w-3 h-3" />
@@ -160,10 +171,12 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
               <Plus className="w-5 h-5 text-stone-400 group-hover:text-maribel-700 mb-1" />
             )}
             <span className="text-[10px] font-bold text-stone-600 leading-tight">
-              {isUploading ? 'Subiendo...' : '+ Foto'}
+              {isUploading ? t('editProductModal.gallery.uploadingShort') : t('editProductModal.gallery.addPhoto')}
             </span>
             <span className="text-[9px] text-stone-400">
-              {images.length === 0 ? 'Portada' : `Foto ${images.length + 1}`}
+              {images.length === 0
+                ? t('editProductModal.gallery.coverBadge')
+                : t('editProductModal.gallery.photoNumber', { number: images.length + 1 })}
             </span>
             <input
               type="file"
@@ -191,7 +204,11 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
           ) : (
             <Upload className="w-4 h-4 text-stone-500" />
           )}
-          <span>{isUploading ? 'Cargando fotos...' : 'Subir fotos desde equipo (múltiples)'}</span>
+          <span>
+            {isUploading
+              ? t('editProductModal.gallery.uploadingLong')
+              : t('editProductModal.gallery.uploadMultiple')}
+          </span>
           <input
             type="file"
             accept="image/*"
@@ -208,7 +225,7 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
             type="text"
             value={urlInput}
             onChange={(e) => setUrlInput(e.target.value)}
-            placeholder="O pegar URL de imagen..."
+            placeholder={t('editProductModal.gallery.urlPlaceholder')}
             disabled={images.length >= maxImages}
             className="flex-1 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-800 outline-none focus:bg-white focus:border-maribel-700 transition-colors disabled:opacity-50"
             onKeyDown={(e) => {
@@ -224,7 +241,7 @@ export const EditWebProductImageUploader: React.FC<EditWebProductImageUploaderPr
             disabled={!urlInput.trim() || images.length >= maxImages}
             className="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs font-bold transition-colors disabled:opacity-40 cursor-pointer"
           >
-            Agregar
+            {t('editProductModal.gallery.addButton')}
           </button>
         </div>
       </div>

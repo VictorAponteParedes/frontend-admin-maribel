@@ -3,12 +3,14 @@ import { Plus, Tags, CheckCircle2, Globe, Search, Loader2 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui';
 import { ConfirmModal } from '@/componentes';
+import { useTranslation } from '@/locale';
 import { useCategoriesStore } from '../../store/useCategoriesStore';
 import { Category, CreateCategoryInput } from '../../types/category.types';
 import { CategoriesTable } from '../../components/CategoriesTable';
 import { CategoryFormModal } from '../../components/CategoryFormModal';
 
 export const CategoriesScreen: React.FC = () => {
+  const { t } = useTranslation('categories');
   const categories = useCategoriesStore((state) => state.categories);
   const isLoading = useCategoriesStore((state) => state.isLoading);
   const fetchCategories = useCategoriesStore((state) => state.fetchCategories);
@@ -71,8 +73,8 @@ export const CategoriesScreen: React.FC = () => {
   return (
     <div className="space-y-6">
       <Header
-        title="Categorías de Productos"
-        subtitle="Organiza tus fragancias por familias y colecciones visibles tanto en inventario como en la tienda web."
+        title={t('header.title')}
+        subtitle={t('header.subtitle')}
         action={
           <Button
             variant="primary"
@@ -80,7 +82,7 @@ export const CategoriesScreen: React.FC = () => {
             leftIcon={<Plus className="w-4 h-4" />}
             onClick={handleOpenCreate}
           >
-            Nueva Categoría
+            {t('header.newButton')}
           </Button>
         }
       />
@@ -89,7 +91,7 @@ export const CategoriesScreen: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white rounded-2xl p-4 border border-stone-200/90 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs text-stone-500 font-medium">Total Categorías</span>
+            <span className="text-xs text-stone-500 font-medium">{t('metrics.totalCategories')}</span>
             <div className="font-serif font-bold text-2xl text-stone-900 mt-1">
               {categories.length}
             </div>
@@ -101,9 +103,9 @@ export const CategoriesScreen: React.FC = () => {
 
         <div className="bg-white rounded-2xl p-4 border border-stone-200/90 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs text-stone-500 font-medium">Activas en la Web</span>
+            <span className="text-xs text-stone-500 font-medium">{t('metrics.activeOnWeb')}</span>
             <div className="font-serif font-bold text-2xl text-emerald-700 mt-1">
-              {activeCount} <span className="text-xs font-normal font-sans text-stone-400">visibles</span>
+              {activeCount} <span className="text-xs font-normal font-sans text-stone-400">{t('metrics.visible')}</span>
             </div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
@@ -113,7 +115,7 @@ export const CategoriesScreen: React.FC = () => {
 
         <div className="bg-white rounded-2xl p-4 border border-stone-200/90 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs text-stone-500 font-medium">Productos Clasificados</span>
+            <span className="text-xs text-stone-500 font-medium">{t('metrics.classifiedProducts')}</span>
             <div className="font-serif font-bold text-2xl text-maribel-700 mt-1">
               {totalProducts}
             </div>
@@ -132,7 +134,7 @@ export const CategoriesScreen: React.FC = () => {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar por nombre, slug o descripción..."
+            placeholder={t('search.placeholder')}
             className="w-full bg-stone-50 border border-stone-200 rounded-xl pl-9 pr-3.5 py-2 text-xs text-stone-800 outline-none focus:bg-white focus:border-maribel-700 shadow-xs"
           />
         </div>
@@ -141,11 +143,11 @@ export const CategoriesScreen: React.FC = () => {
           {isLoading && (
             <div className="flex items-center gap-1.5 text-xs text-maribel-700 font-medium">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              <span>Sincronizando...</span>
+              <span>{t('search.syncing')}</span>
             </div>
           )}
           <span className="text-xs text-stone-500">
-            Mostrando <strong>{filteredCategories.length}</strong> de {categories.length} categorías
+            {t('search.showing')} <strong>{filteredCategories.length}</strong> {t('search.of')} {categories.length} {t('search.categories')}
           </span>
         </div>
       </div>
@@ -171,15 +173,15 @@ export const CategoriesScreen: React.FC = () => {
         isOpen={!!categoryToDelete}
         onClose={() => setCategoryToDelete(null)}
         onConfirm={handleConfirmDelete}
-        title="¿Eliminar categoría?"
+        title={t('deleteConfirm.title')}
         itemTitle={categoryToDelete?.name}
         description={
           categoryToDelete?.productCount && categoryToDelete.productCount > 0
-            ? `Esta categoría tiene ${categoryToDelete.productCount} productos asociados. Si la eliminas, dichos productos quedarán sin categoría asignada.`
-            : 'Esta acción eliminará permanentemente la categoría del catálogo y de inventario.'
+            ? t('deleteConfirm.descriptionWithProducts', { count: categoryToDelete.productCount })
+            : t('deleteConfirm.descriptionEmpty')
         }
-        confirmText="Sí, eliminar"
-        cancelText="Cancelar"
+        confirmText={t('deleteConfirm.confirmButton')}
+        cancelText={t('deleteConfirm.cancelButton')}
         variant="danger"
       />
     </div>

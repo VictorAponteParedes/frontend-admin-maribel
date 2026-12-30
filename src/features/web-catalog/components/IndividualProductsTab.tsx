@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { ToggleSwitch, CategorySelect } from '@/componentes';
 import { resolveImageUrl } from '@/services/files.service';
+import { useTranslation } from '@/locale';
 import { useWebCatalogStore } from '../store/useWebCatalogStore';
 import { WebProduct } from '../types/webCatalog.types';
 import { EditWebProductModal } from './EditWebProductModal/index';
@@ -16,6 +17,7 @@ import { EditWebProductModal } from './EditWebProductModal/index';
 type VisibilityFilter = 'Todos' | 'Publicados' | 'Ocultos';
 
 export const IndividualProductsTab: React.FC = () => {
+  const { t } = useTranslation('webCatalog');
   const products = useWebCatalogStore((state) => state.products);
   const toggleVisibility = useWebCatalogStore((state) => state.toggleProductVisibility);
   const updateProduct = useWebCatalogStore((state) => state.updateProduct);
@@ -47,6 +49,12 @@ export const IndividualProductsTab: React.FC = () => {
 
   const publishedCount = products.filter((p) => p.isWebVisible).length;
 
+  const visibilityLabels: Record<VisibilityFilter, string> = {
+    Todos: t('individual.visibility.all'),
+    Publicados: t('individual.visibility.published'),
+    Ocultos: t('individual.visibility.hidden'),
+  };
+
   return (
     <div className="space-y-4">
       {/* Search, Category Dropdown & Status Filter */}
@@ -59,7 +67,7 @@ export const IndividualProductsTab: React.FC = () => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar por nombre, marca o código..."
+              placeholder={t('individual.searchPlaceholder')}
               className="w-full bg-white border border-stone-200 rounded-xl pl-9 pr-3.5 py-2 text-xs text-stone-800 outline-none focus:border-maribel-700 shadow-xs"
             />
           </div>
@@ -70,8 +78,8 @@ export const IndividualProductsTab: React.FC = () => {
               value={selectedCategory}
               onChange={setSelectedCategory}
               includeAllOption
-              allOptionLabel="Todas las categorías"
-              placeholder="Filtrar por categoría"
+              allOptionLabel={t('individual.allCategories')}
+              placeholder={t('individual.filterByCategoryPlaceholder')}
               size="sm"
             />
           </div>
@@ -89,7 +97,7 @@ export const IndividualProductsTab: React.FC = () => {
                     : 'text-stone-600 hover:text-stone-900'
                 }`}
               >
-                {status}
+                {visibilityLabels[status]}
               </button>
             ))}
           </div>
@@ -99,7 +107,7 @@ export const IndividualProductsTab: React.FC = () => {
         <div className="flex items-center gap-2 text-xs text-stone-500 shrink-0">
           <Globe className="w-4 h-4 text-emerald-600" />
           <span>
-            <strong>{publishedCount}</strong> de {products.length} visibles en la web
+            {t('individual.visibleCount', { published: publishedCount, total: products.length })}
           </span>
         </div>
       </div>
@@ -107,7 +115,7 @@ export const IndividualProductsTab: React.FC = () => {
       {/* Chip informativo si hay una categoría activa */}
       {selectedCategory !== 'Todos' && (
         <div className="flex items-center gap-2 text-xs text-stone-600">
-          <span>Filtrando por categoría:</span>
+          <span>{t('individual.filteringByCategory')}</span>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-maribel-800 font-semibold">
             <Tag className="w-3 h-3 text-maribel-700" />
             <span>{selectedCategory}</span>
@@ -115,7 +123,7 @@ export const IndividualProductsTab: React.FC = () => {
               type="button"
               onClick={() => setSelectedCategory('Todos')}
               className="hover:text-maribel-950 cursor-pointer"
-              title="Quitar filtro"
+              title={t('individual.clearFilterTooltip')}
             >
               <X className="w-3 h-3" />
             </button>
@@ -129,13 +137,13 @@ export const IndividualProductsTab: React.FC = () => {
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-stone-50/80 border-b border-stone-200 text-stone-600 font-semibold uppercase tracking-wider text-[10.5px]">
-                <th className="py-3 px-4">Producto & Frasco</th>
-                <th className="py-3 px-3">Stock Físico</th>
-                <th className="py-3 px-3">Precio Tienda / Web</th>
-                <th className="py-3 px-3">Categoría Web</th>
-                <th className="py-3 px-3">Etiqueta</th>
-                <th className="py-3 px-3 text-center">Publicado en Web</th>
-                <th className="py-3 px-4 text-right">Acción</th>
+                <th className="py-3 px-4">{t('individual.table.product')}</th>
+                <th className="py-3 px-3">{t('individual.table.stock')}</th>
+                <th className="py-3 px-3">{t('individual.table.price')}</th>
+                <th className="py-3 px-3">{t('individual.table.category')}</th>
+                <th className="py-3 px-3">{t('individual.table.badge')}</th>
+                <th className="py-3 px-3 text-center">{t('individual.table.published')}</th>
+                <th className="py-3 px-4 text-right">{t('individual.table.action')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-100">
@@ -147,7 +155,7 @@ export const IndividualProductsTab: React.FC = () => {
                       <div
                         onClick={() => setSelectedProductToEdit(prod)}
                         className="w-12 h-12 rounded-xl bg-stone-100 border border-stone-200 overflow-hidden flex-shrink-0 cursor-pointer relative group"
-                        title="Clic para cambiar foto"
+                        title={t('individual.table.changePhotoTooltip')}
                       >
                         <img
                           src={resolveImageUrl(prod.imageUrl)}
@@ -179,7 +187,7 @@ export const IndividualProductsTab: React.FC = () => {
                           : 'bg-amber-50 text-amber-700'
                       }`}
                     >
-                      {prod.stockQuantity} un.
+                      {t('individual.table.units', { count: prod.stockQuantity })}
                     </span>
                   </td>
 
@@ -218,15 +226,15 @@ export const IndividualProductsTab: React.FC = () => {
 
                   {/* Switch Directo en Tabla */}
                   <td className="py-3 px-3 text-center">
-                    <div className="inline-flex items-center gap-1.5" title={prod.isWebVisible ? 'Publicado en la web' : 'Solo en inventario físico'}>
+                    <div className="inline-flex items-center gap-1.5" title={prod.isWebVisible ? t('individual.table.publishedTooltip') : t('individual.table.physicalOnlyTooltip')}>
                       <ToggleSwitch
                         checked={prod.isWebVisible}
                         onChange={() => toggleVisibility(prod.id)}
                         size="sm"
-                        ariaLabel="Publicar en tienda online"
+                        ariaLabel={t('individual.table.publishAriaLabel')}
                       />
                       <span className={`text-[10px] font-bold ${prod.isWebVisible ? 'text-emerald-700' : 'text-stone-400'}`}>
-                        {prod.isWebVisible ? 'Web' : 'Off'}
+                        {prod.isWebVisible ? t('individual.table.statusWeb') : t('individual.table.statusOff')}
                       </span>
                     </div>
                   </td>
@@ -237,7 +245,7 @@ export const IndividualProductsTab: React.FC = () => {
                       type="button"
                       onClick={() => setSelectedProductToEdit(prod)}
                       className="p-1.5 rounded-lg border border-stone-200 text-stone-600 hover:text-maribel-700 hover:border-maribel-300 hover:bg-rose-50 transition-colors cursor-pointer"
-                      title="Editar ficha web"
+                      title={t('individual.table.editTooltip')}
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                     </button>
@@ -250,7 +258,7 @@ export const IndividualProductsTab: React.FC = () => {
 
         {filtered.length === 0 && (
           <div className="py-12 text-center text-stone-400 text-xs">
-            No se encontraron productos con ese filtro.
+            {t('individual.table.empty')}
           </div>
         )}
       </div>

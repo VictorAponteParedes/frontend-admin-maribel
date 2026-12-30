@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, Gift, Layers, ExternalLink, Globe, Loader2 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
+import { useTranslation } from '@/locale';
 import { useWebCatalogStore } from '../../store/useWebCatalogStore';
 import { IndividualProductsTab } from '../../components/IndividualProductsTab';
 import { CombosCreatorTab } from '../../components/CombosCreatorTab';
@@ -9,6 +10,7 @@ import { SectionsManagerTab } from '../../components/SectionsManagerTab';
 type CatalogTab = 'individual' | 'combos' | 'sections';
 
 export const WebCatalogScreen: React.FC = () => {
+  const { t } = useTranslation('webCatalog');
   const [activeTab, setActiveTab] = useState<CatalogTab>('individual');
 
   const products = useWebCatalogStore((state) => state.products);
@@ -28,14 +30,14 @@ export const WebCatalogScreen: React.FC = () => {
   return (
     <div className="space-y-6">
       <Header
-        title="Catálogo Web & Combos"
-        subtitle="Administra qué perfumes de tu inventario se exhiben en la tienda web y crea sets de regalo irresistibles."
+        title={t('header.title')}
+        subtitle={t('header.subtitle')}
         action={
           <div className="flex items-center gap-3">
             {isLoading && (
               <div className="flex items-center gap-1.5 text-xs text-maribel-700 font-medium bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-100">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                <span>Sincronizando...</span>
+                <span>{t('header.syncing')}</span>
               </div>
             )}
             <a
@@ -45,7 +47,7 @@ export const WebCatalogScreen: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-maribel-700 text-white hover:bg-maribel-800 transition-colors shadow-xs"
             >
               <Globe className="w-3.5 h-3.5" />
-              <span>Ver Tienda Online</span>
+              <span>{t('header.viewStore')}</span>
               <ExternalLink className="w-3 h-3 opacity-70" />
             </a>
           </div>
@@ -64,7 +66,7 @@ export const WebCatalogScreen: React.FC = () => {
           }`}
         >
           <Sparkles className="w-4 h-4 text-maribel-700" />
-          <span>🧴 Fragancias Individuales</span>
+          <span>{t('tabs.individual')}</span>
           <span
             className={`text-xs px-2 py-0.5 rounded-full ${
               activeTab === 'individual'
@@ -72,7 +74,7 @@ export const WebCatalogScreen: React.FC = () => {
                 : 'bg-stone-100 text-stone-600'
             }`}
           >
-            {publishedProductsCount} en web
+            {t('tabs.individualCount', { count: publishedProductsCount })}
           </span>
         </button>
 
@@ -86,7 +88,7 @@ export const WebCatalogScreen: React.FC = () => {
           }`}
         >
           <Gift className="w-4 h-4 text-maribel-700" />
-          <span>🎁 Creador de Combos & Sets</span>
+          <span>{t('tabs.combos')}</span>
           <span
             className={`text-xs px-2 py-0.5 rounded-full ${
               activeTab === 'combos'
@@ -94,7 +96,7 @@ export const WebCatalogScreen: React.FC = () => {
                 : 'bg-stone-100 text-stone-600'
             }`}
           >
-            {activeCombosCount} activos
+            {t('tabs.combosCount', { count: activeCombosCount })}
           </span>
         </button>
 
@@ -108,7 +110,7 @@ export const WebCatalogScreen: React.FC = () => {
           }`}
         >
           <Layers className="w-4 h-4 text-maribel-700" />
-          <span>Secciones Web</span>
+          <span>{t('tabs.sections')}</span>
           <span
             className={`text-xs px-2 py-0.5 rounded-full ${
               activeTab === 'sections'
@@ -116,7 +118,7 @@ export const WebCatalogScreen: React.FC = () => {
                 : 'bg-stone-100 text-stone-600'
             }`}
           >
-            {activeSectionsCount} activas
+            {t('tabs.sectionsCount', { count: activeSectionsCount })}
           </span>
         </button>
       </div>

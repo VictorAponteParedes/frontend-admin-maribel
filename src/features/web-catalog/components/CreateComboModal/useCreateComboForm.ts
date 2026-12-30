@@ -4,8 +4,10 @@ import { ComboItemSelection } from '../../types/webCatalog.types';
 import { filesService } from '@/services/files.service';
 import { formatGuarani, parseGuarani } from '@/utils/formatters';
 import { toast } from '@/store/useToastStore';
+import { useTranslation } from '@/locale';
 
 export const useCreateComboForm = (onClose: () => void) => {
+  const { t } = useTranslation('webCatalog');
   const products = useWebCatalogStore((state) => state.products);
   const fetchProducts = useWebCatalogStore((state) => state.fetchProducts);
   const createCombo = useWebCatalogStore((state) => state.createCombo);
@@ -110,11 +112,14 @@ export const useCreateComboForm = (onClose: () => void) => {
       const uploaded = await filesService.uploadFile(file, `Combo: ${title || 'Set Promocional'}`);
       setImageId(uploaded.id);
       setImageUrl(uploaded.url);
-      toast.success('Imagen subida', 'La foto del estuche se cargó exitosamente.');
+      toast.success(
+        t('toasts.imageUploadedTitle'),
+        t('toasts.comboCaseUploadedMessage')
+      );
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'Error al subir la imagen al servidor.';
-      toast.error('Error al subir imagen', message);
+        err instanceof Error ? err.message : t('toasts.imageUploadErrorFallback');
+      toast.error(t('toasts.imageUploadErrorTitle'), message);
     } finally {
       setIsUploadingImage(false);
     }
@@ -142,7 +147,9 @@ export const useCreateComboForm = (onClose: () => void) => {
         kicker: kicker.trim() || '★ FAVORITO BOUTIQUE',
         description:
           description.trim() ||
-          `Incluye: ${selectedItems.map((i) => `${i.productName} (x${i.quantity})`).join(' + ')} en estuche rígido con dedicatoria.`,
+          t('comboModal.defaultDescription', {
+            items: selectedItems.map((i) => `${i.productName} (x${i.quantity})`).join(' + '),
+          }),
         price: numericPromoPrice,
         imageId,
         imageUrl: effectiveImages[0] || undefined,

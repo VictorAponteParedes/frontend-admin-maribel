@@ -1,6 +1,9 @@
 import React from 'react';
+import { useTranslation } from '@/locale';
 
 export const LoginBrandingPanel: React.FC = () => {
+  const { t } = useTranslation('auth');
+
   return (
     <div className="md:col-span-5 relative bg-gradient-to-b from-[#8B1229] via-[#6F0B1F] to-[#450412] p-8 lg:p-10 flex flex-col justify-between overflow-hidden text-white min-h-[420px] md:min-h-full">
       {/* Círculos decorativos de fondo con resplandor */}
@@ -11,16 +14,16 @@ export const LoginBrandingPanel: React.FC = () => {
         <div className="w-10 h-10 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center p-1.5 shadow-md">
           <img
             src="/logo-maribel.png"
-            alt="Maribel Haute Parfumerie"
+            alt={t('branding.logoAlt')}
             className="w-full h-full object-contain drop-shadow"
           />
         </div>
         <div>
           <h2 className="font-serif font-bold text-white tracking-[0.22em] text-sm leading-tight">
-            MARIBEL
+            {t('branding.brandName')}
           </h2>
           <p className="text-[9px] font-medium tracking-[0.16em] text-rose-200/80 uppercase mt-0.5">
-            BACKOFFICE • HAUTE PARFUMERIE
+            {t('branding.subtitle')}
           </p>
         </div>
       </div>
@@ -44,7 +47,7 @@ export const LoginBrandingPanel: React.FC = () => {
           <div className="w-full h-full rounded-full overflow-hidden border border-white/30 shadow-2xl flex items-center justify-center bg-maribel-900">
             <img
               src="/logo-maribel.png"
-              alt="Maribel Haute Parfumerie & Regalos"
+              alt={t('branding.medallionAlt')}
               className="w-full h-full object-cover rounded-full filter drop-shadow-md transition-transform duration-500 group-hover:scale-105"
             />
           </div>
@@ -54,10 +57,10 @@ export const LoginBrandingPanel: React.FC = () => {
       {/* Pie Izquierdo: Mensaje y Paginación decorativa */}
       <div className="relative z-10 space-y-3">
         <h1 className="text-2xl lg:text-3xl font-serif font-normal text-white tracking-tight leading-snug">
-          ¡Bienvenida a la Maison!
+          {t('branding.welcomeTitle')}
         </h1>
         <p className="text-xs text-rose-100/75 leading-relaxed font-light max-w-sm">
-          Plataforma integral de gestión de existencias, pedidos de regalos personalizados y ventas exclusivas de tienda.
+          {t('branding.welcomeDescription')}
         </p>
 
         {/* Indicadores decorativos */}

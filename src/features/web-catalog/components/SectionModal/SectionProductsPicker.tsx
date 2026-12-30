@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Search, Check, Percent, Tag, Package } from 'lucide-react';
 import { CategorySelect } from '@/componentes';
+import { useTranslation } from '@/locale';
 import {
   WebProduct,
   WebSectionFilterMode,
@@ -23,6 +24,7 @@ export const SectionProductsPicker: React.FC<SectionProductsPickerProps> = ({
   categoryName,
   onCategoryChange,
 }) => {
+  const { t } = useTranslation('webCatalog');
   const [search, setSearch] = useState('');
 
   const filteredProducts = useMemo(() => {
@@ -59,31 +61,25 @@ export const SectionProductsPicker: React.FC<SectionProductsPickerProps> = ({
         <div className="flex items-center gap-2">
           <Tag className="w-4 h-4 text-maribel-700" />
           <h4 className="text-xs font-bold uppercase tracking-wider text-stone-800">
-            Categoría Vinculada
+            {t('sectionModal.picker.categoryTitle')}
           </h4>
         </div>
 
         <CategorySelect
-          label="Selecciona la categoría que alimentará esta sección"
+          label={t('sectionModal.picker.categorySelectLabel')}
           value={categoryName}
           onChange={onCategoryChange}
-          placeholder="Ej: Niños, Femenino, Árabe..."
+          placeholder={t('sectionModal.picker.categoryPlaceholder')}
           size="md"
         />
 
         <div className="p-3.5 rounded-xl bg-white border border-stone-200 text-xs text-stone-600">
-          {categoryName ? (
-            <>
-              Actualmente hay{' '}
-              <strong className="text-maribel-800">
-                {categoryMatchesCount} productos publicados
-              </strong>{' '}
-              en la categoría <strong>{categoryName}</strong>. Cualquier nuevo
-              perfume que asignes a esta categoría aparecerá automáticamente.
-            </>
-          ) : (
-            'Elige una categoría para cargar automáticamente todos sus productos visibles en la web.'
-          )}
+          {categoryName
+            ? t('sectionModal.picker.categorySummary', {
+                count: categoryMatchesCount,
+                category: categoryName,
+              })
+            : t('sectionModal.picker.categoryEmptyHint')}
         </div>
       </div>
     );
@@ -95,20 +91,15 @@ export const SectionProductsPicker: React.FC<SectionProductsPickerProps> = ({
         <div className="flex items-center gap-2">
           <Percent className="w-4 h-4 text-amber-700" />
           <h4 className="text-xs font-bold uppercase tracking-wider text-amber-900">
-            Modo Automático de Remates / Ofertas
+            {t('sectionModal.picker.discountTitle')}
           </h4>
         </div>
         <p className="text-xs text-amber-900/80 leading-relaxed">
-          Esta sección reunirá automáticamente todos los productos publicados
-          cuyo <strong>Precio Especial Web</strong> sea menor al{' '}
-          <strong>Precio de Inventario</strong>.
+          {t('sectionModal.picker.discountDesc')}
         </p>
 
         <div className="p-3 rounded-xl bg-white border border-amber-200/80 text-xs text-stone-700">
-          <strong className="text-maribel-800">
-            {discountedProducts.length} productos en oferta
-          </strong>{' '}
-          coinciden actualmente.
+          {t('sectionModal.picker.discountCount', { count: discountedProducts.length })}
         </div>
 
         {discountedProducts.length > 0 && (
@@ -149,11 +140,11 @@ export const SectionProductsPicker: React.FC<SectionProductsPickerProps> = ({
         <div className="flex items-center gap-2">
           <Package className="w-4 h-4 text-maribel-700" />
           <h4 className="text-xs font-bold uppercase tracking-wider text-stone-800">
-            Productos de la Sección
+            {t('sectionModal.picker.manualTitle')}
           </h4>
         </div>
         <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-maribel-100 text-maribel-800">
-          {selectedProductIds.length} seleccionados
+          {t('sectionModal.picker.selectedCount', { count: selectedProductIds.length })}
         </span>
       </div>
 
@@ -163,7 +154,7 @@ export const SectionProductsPicker: React.FC<SectionProductsPickerProps> = ({
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Buscar perfume por nombre, marca o código..."
+          placeholder={t('sectionModal.picker.searchPlaceholder')}
           className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-stone-200 rounded-xl text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-maribel-600/20 focus:border-maribel-700"
         />
       </div>
@@ -209,7 +200,7 @@ export const SectionProductsPicker: React.FC<SectionProductsPickerProps> = ({
                   )}
                   {!prod.isWebVisible && (
                     <span className="ml-1.5 text-amber-700 font-semibold">
-                      (Oculto en web)
+                      {t('sectionModal.picker.hiddenOnWebTag')}
                     </span>
                   )}
                 </p>
@@ -220,7 +211,7 @@ export const SectionProductsPicker: React.FC<SectionProductsPickerProps> = ({
 
         {filteredProducts.length === 0 && (
           <div className="py-8 text-center text-xs text-stone-400">
-            No se encontraron productos con esa búsqueda.
+            {t('sectionModal.picker.emptySearch')}
           </div>
         )}
       </div>

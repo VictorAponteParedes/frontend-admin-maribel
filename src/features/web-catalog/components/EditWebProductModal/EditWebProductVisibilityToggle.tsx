@@ -1,5 +1,6 @@
 import React from 'react';
 import { ToggleSwitch } from '@/componentes';
+import { useTranslation } from '@/locale';
 
 interface EditWebProductVisibilityToggleProps {
   isWebVisible: boolean;
@@ -10,16 +11,18 @@ export const EditWebProductVisibilityToggle: React.FC<EditWebProductVisibilityTo
   isWebVisible,
   onToggle,
 }) => {
+  const { t } = useTranslation('webCatalog');
+
   return (
     <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50/50 flex items-center justify-between">
       <div>
         <span className="text-xs font-bold text-stone-900 block leading-tight">
-          Publicar en Tienda Online
+          {t('editProductModal.visibility.title')}
         </span>
         <span className="text-[11px] text-stone-500">
           {isWebVisible
-            ? 'Visible para los clientes en la web'
-            : 'Solo visible en caja / tienda física'}
+            ? t('editProductModal.visibility.visibleDesc')
+            : t('editProductModal.visibility.hiddenDesc')}
         </span>
       </div>
 
@@ -27,7 +30,7 @@ export const EditWebProductVisibilityToggle: React.FC<EditWebProductVisibilityTo
         checked={isWebVisible}
         onChange={onToggle}
         size="md"
-        ariaLabel="Publicar en tienda online"
+        ariaLabel={t('editProductModal.visibility.ariaLabel')}
       />
     </div>
   );

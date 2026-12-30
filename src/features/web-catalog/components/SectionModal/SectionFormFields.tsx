@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { ControlledInput } from '@/components/ui';
 import { ToggleSwitch } from '@/componentes/ToggleSwitch';
+import { useTranslation } from '@/locale';
 import {
   WebSectionFilterMode,
   WebSectionIcon,
@@ -37,55 +38,36 @@ interface SectionFormFieldsProps {
 
 const ICON_OPTIONS: Array<{
   id: WebSectionIcon;
-  label: string;
   Icon: React.FC<{ className?: string }>;
 }> = [
-  { id: 'none', label: 'Ninguno', Icon: Ban },
-  { id: 'sparkles', label: 'Destacado', Icon: Sparkles },
-  { id: 'flame', label: 'Remate', Icon: Flame },
-  { id: 'tag', label: 'Oferta', Icon: Tag },
-  { id: 'percent', label: 'Descuento', Icon: Percent },
-  { id: 'gift', label: 'Regalo', Icon: Gift },
-  { id: 'baby', label: 'Niños', Icon: Baby },
-  { id: 'star', label: 'Top', Icon: Star },
-  { id: 'heart', label: 'Favoritos', Icon: Heart },
+  { id: 'none', Icon: Ban },
+  { id: 'sparkles', Icon: Sparkles },
+  { id: 'flame', Icon: Flame },
+  { id: 'tag', Icon: Tag },
+  { id: 'percent', Icon: Percent },
+  { id: 'gift', Icon: Gift },
+  { id: 'baby', Icon: Baby },
+  { id: 'star', Icon: Star },
+  { id: 'heart', Icon: Heart },
 ];
 
-const FILTER_MODE_OPTIONS: Array<{
-  id: WebSectionFilterMode;
-  title: string;
-  description: string;
-}> = [
-  {
-    id: 'MANUAL',
-    title: 'Selección Manual',
-    description: 'Eliges exactamente qué productos entran en esta sección.',
-  },
-  {
-    id: 'CATEGORY',
-    title: 'Por Categoría',
-    description: 'Se llena automáticamente con los productos de una categoría.',
-  },
-  {
-    id: 'DISCOUNT',
-    title: 'En Oferta / Remate',
-    description: 'Agrupa todos los productos con Precio Especial Web menor al normal.',
-  },
-];
+const FILTER_MODE_IDS: WebSectionFilterMode[] = ['MANUAL', 'CATEGORY', 'DISCOUNT'];
 
 export const SectionFormFields: React.FC<SectionFormFieldsProps> = ({
   control,
 }) => {
+  const { t } = useTranslation('webCatalog');
+
   return (
     <div className="space-y-4">
       <ControlledInput
         control={control}
         name="title"
-        label="Nombre de la Sección *"
-        placeholder="Ej: Zona de Remates, Perfumes para Niños..."
+        label={t('sectionModal.fields.titleLabel')}
+        placeholder={t('sectionModal.fields.titlePlaceholder')}
         rules={{
-          required: 'El nombre de la sección es obligatorio',
-          minLength: { value: 2, message: 'Mínimo 2 caracteres' },
+          required: t('sectionModal.fields.titleRequired'),
+          minLength: { value: 2, message: t('sectionModal.fields.titleMinLength') },
         }}
       />
 
@@ -94,39 +76,39 @@ export const SectionFormFields: React.FC<SectionFormFieldsProps> = ({
           <ControlledInput
             control={control}
             name="kicker"
-            label="Etiqueta superior (Opcional)"
-            placeholder="Ej: LIQUIDACIÓN EXCLUSIVA"
+            label={t('sectionModal.fields.kickerLabel')}
+            placeholder={t('sectionModal.fields.kickerPlaceholder')}
           />
         </div>
         <ControlledInput
           control={control}
           name="displayOrder"
-          label="Orden"
+          label={t('sectionModal.fields.orderLabel')}
           type="number"
           min={0}
           placeholder="3"
-          helperText="1: Combos · 2: Individuales"
+          helperText={t('sectionModal.fields.orderHelper')}
         />
       </div>
 
       <ControlledInput
         control={control}
         name="subtitle"
-        label="Subtítulo / Descripción corta (Opcional)"
-        placeholder="Ej: Aprovecha precios especiales por tiempo limitado"
+        label={t('sectionModal.fields.subtitleLabel')}
+        placeholder={t('sectionModal.fields.subtitlePlaceholder')}
       />
 
       {/* Selector de Ícono */}
       <div>
         <label className="block text-xs font-semibold text-stone-700 mb-2">
-          Ícono de la Sección
+          {t('sectionModal.fields.iconLabel')}
         </label>
         <Controller
           control={control}
           name="icon"
           render={({ field }) => (
             <div className="grid grid-cols-3 sm:grid-cols-3 gap-2">
-              {ICON_OPTIONS.map(({ id, label, Icon }) => {
+              {ICON_OPTIONS.map(({ id, Icon }) => {
                 const selected = field.value === id;
                 return (
                   <button
@@ -144,7 +126,7 @@ export const SectionFormFields: React.FC<SectionFormFieldsProps> = ({
                         selected ? 'text-maribel-700' : 'text-stone-400'
                       }`}
                     />
-                    <span>{label}</span>
+                    <span>{t(`sectionModal.fields.icons.${id}`)}</span>
                   </button>
                 );
               })}
@@ -156,20 +138,20 @@ export const SectionFormFields: React.FC<SectionFormFieldsProps> = ({
       {/* Modo de productos */}
       <div>
         <label className="block text-xs font-semibold text-stone-700 mb-2">
-          ¿Cómo se llena esta sección?
+          {t('sectionModal.fields.filterModeLabel')}
         </label>
         <Controller
           control={control}
           name="filterMode"
           render={({ field }) => (
             <div className="grid grid-cols-1 gap-2">
-              {FILTER_MODE_OPTIONS.map((opt) => {
-                const selected = field.value === opt.id;
+              {FILTER_MODE_IDS.map((modeId) => {
+                const selected = field.value === modeId;
                 return (
                   <button
-                    key={opt.id}
+                    key={modeId}
                     type="button"
-                    onClick={() => field.onChange(opt.id)}
+                    onClick={() => field.onChange(modeId)}
                     className={`text-left p-3 rounded-xl border transition-all cursor-pointer ${
                       selected
                         ? 'border-maribel-700 bg-rose-50/70'
@@ -177,10 +159,10 @@ export const SectionFormFields: React.FC<SectionFormFieldsProps> = ({
                     }`}
                   >
                     <div className="text-xs font-bold text-stone-900">
-                      {opt.title}
+                      {t(`sectionModal.fields.filterModeOptions.${modeId}.title`)}
                     </div>
                     <div className="text-[11px] text-stone-500 mt-0.5">
-                      {opt.description}
+                      {t(`sectionModal.fields.filterModeOptions.${modeId}.description`)}
                     </div>
                   </button>
                 );
@@ -199,10 +181,10 @@ export const SectionFormFields: React.FC<SectionFormFieldsProps> = ({
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-bold text-stone-800">
-                  Mostrar botón en el Header
+                  {t('sectionModal.fields.showInHeaderTitle')}
                 </p>
                 <p className="text-[11px] text-stone-500">
-                  Aparece en la barra de navegación junto a Combos e Individuales (con desplazamiento automático si hay muchas).
+                  {t('sectionModal.fields.showInHeaderDesc')}
                 </p>
               </div>
               <ToggleSwitch
@@ -222,10 +204,10 @@ export const SectionFormFields: React.FC<SectionFormFieldsProps> = ({
             <div className="flex items-center justify-between gap-3 pt-2.5 border-t border-stone-200/70">
               <div>
                 <p className="text-xs font-bold text-stone-800">
-                  Mostrar bloque en la Portada (Home)
+                  {t('sectionModal.fields.showInHomeTitle')}
                 </p>
                 <p className="text-[11px] text-stone-500">
-                  Exhibe una grilla de productos de esta sección en la página principal.
+                  {t('sectionModal.fields.showInHomeDesc')}
                 </p>
               </div>
               <ToggleSwitch
@@ -245,10 +227,10 @@ export const SectionFormFields: React.FC<SectionFormFieldsProps> = ({
             <div className="flex items-center justify-between gap-3 pt-2.5 border-t border-stone-200/70">
               <div>
                 <p className="text-xs font-bold text-stone-800">
-                  Sección Activa
+                  {t('sectionModal.fields.isActiveTitle')}
                 </p>
                 <p className="text-[11px] text-stone-500">
-                  Puedes pausarla cuando termine una campaña sin borrarla.
+                  {t('sectionModal.fields.isActiveDesc')}
                 </p>
               </div>
               <ToggleSwitch

@@ -14,6 +14,7 @@ import { productsService } from '@/features/products/services/products.service';
 import { Product } from '@/features/products/types/product.types';
 import { resolveImageUrl } from '@/services/files.service';
 import { toast } from '@/store/useToastStore';
+import { t } from '@/locale';
 
 interface WebCatalogState {
   products: WebProduct[];
@@ -112,7 +113,7 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
       ]);
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'Error al sincronizar catálogo web.';
+        err instanceof Error ? err.message : t('webCatalog.toasts.syncErrorFallback');
       set({ error: message });
     } finally {
       set({ isLoading: false });
@@ -126,7 +127,7 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
       set({ products: webProducts });
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'Error al cargar productos.';
+        err instanceof Error ? err.message : t('webCatalog.toasts.loadProductsFallback');
       console.error(message);
     }
   },
@@ -137,9 +138,9 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
       set({ combos: items || [] });
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'Error al cargar combos promocionales.';
+        err instanceof Error ? err.message : t('webCatalog.toasts.loadCombosFallback');
       console.error(message);
-      toast.error('Error al cargar combos', message);
+      toast.error(t('webCatalog.toasts.loadCombosTitle'), message);
     }
   },
 
@@ -149,7 +150,7 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
       set({ sections: items || [] });
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'Error al cargar secciones web.';
+        err instanceof Error ? err.message : t('webCatalog.toasts.loadSectionsFallback');
       console.error(message);
     }
   },
@@ -164,14 +165,14 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         ),
       }));
       toast.success(
-        'Sección Creada',
-        `"${created.title}" se publicó correctamente.`
+        t('webCatalog.toasts.sectionCreatedTitle'),
+        t('webCatalog.toasts.sectionCreatedMessage', { title: created.title })
       );
       return created;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo crear la sección.';
-      toast.error('Error al crear sección', message);
+        err instanceof Error ? err.message : t('webCatalog.toasts.sectionCreateErrorFallback');
+      toast.error(t('webCatalog.toasts.sectionCreateErrorTitle'), message);
       return null;
     } finally {
       set({ isLoading: false });
@@ -188,14 +189,14 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
           .sort((a, b) => a.displayOrder - b.displayOrder),
       }));
       toast.success(
-        'Sección Actualizada',
-        `"${updated.title}" se guardó correctamente.`
+        t('webCatalog.toasts.sectionUpdatedTitle'),
+        t('webCatalog.toasts.sectionUpdatedMessage', { title: updated.title })
       );
       return updated;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo actualizar la sección.';
-      toast.error('Error al actualizar', message);
+        err instanceof Error ? err.message : t('webCatalog.toasts.sectionUpdateErrorFallback');
+      toast.error(t('webCatalog.toasts.sectionUpdateErrorTitle'), message);
       return null;
     } finally {
       set({ isLoading: false });
@@ -219,9 +220,15 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         sections: state.sections.map((s) => (s.id === id ? updated : s)),
       }));
       if (nextActive) {
-        toast.success('Sección Activada', `"${target.title}" ahora es visible.`);
+        toast.success(
+          t('webCatalog.toasts.sectionActivatedTitle'),
+          t('webCatalog.toasts.sectionActivatedMessage', { title: target.title })
+        );
       } else {
-        toast.info('Sección Pausada', `"${target.title}" se ocultó temporalmente.`);
+        toast.info(
+          t('webCatalog.toasts.sectionPausedTitle'),
+          t('webCatalog.toasts.sectionPausedMessage', { title: target.title })
+        );
       }
       return true;
     } catch (err: unknown) {
@@ -231,8 +238,8 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         ),
       }));
       const message =
-        err instanceof Error ? err.message : 'No se pudo cambiar el estado.';
-      toast.error('Error', message);
+        err instanceof Error ? err.message : t('webCatalog.toasts.sectionToggleErrorFallback');
+      toast.error(t('webCatalog.toasts.sectionToggleErrorTitle'), message);
       return false;
     }
   },
@@ -246,14 +253,16 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         sections: state.sections.filter((s) => s.id !== id),
       }));
       toast.success(
-        'Sección Eliminada',
-        target ? `"${target.title}" fue eliminada.` : 'Sección eliminada.'
+        t('webCatalog.toasts.sectionDeletedTitle'),
+        target
+          ? t('webCatalog.toasts.sectionDeletedMessage', { title: target.title })
+          : t('webCatalog.toasts.sectionDeletedFallback')
       );
       return true;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo eliminar la sección.';
-      toast.error('Error al eliminar', message);
+        err instanceof Error ? err.message : t('webCatalog.toasts.sectionDeleteErrorFallback');
+      toast.error(t('webCatalog.toasts.sectionDeleteErrorTitle'), message);
       return false;
     } finally {
       set({ isLoading: false });
@@ -277,13 +286,13 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
       await productsService.updateProduct(id, { isWebVisible: nextVisible });
       if (nextVisible) {
         toast.success(
-          'Producto Publicado',
-          `"${target.name}" ahora es visible en la tienda web.`
+          t('webCatalog.toasts.productPublishedTitle'),
+          t('webCatalog.toasts.productPublishedMessage', { name: target.name })
         );
       } else {
         toast.info(
-          'Producto Ocultado',
-          `"${target.name}" ya no se mostrará en la tienda web.`
+          t('webCatalog.toasts.productHiddenTitle'),
+          t('webCatalog.toasts.productHiddenMessage', { name: target.name })
         );
       }
       return true;
@@ -295,8 +304,8 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         ),
       }));
       const message =
-        err instanceof Error ? err.message : 'No se pudo actualizar visibilidad.';
-      toast.error('Error', message);
+        err instanceof Error ? err.message : t('webCatalog.toasts.productVisibilityErrorFallback');
+      toast.error(t('webCatalog.toasts.productVisibilityErrorTitle'), message);
       return false;
     }
   },
@@ -321,14 +330,14 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         ),
       }));
       toast.success(
-        'Producto Actualizado',
-        'Los cambios se guardaron en la ficha web.'
+        t('webCatalog.toasts.productUpdatedTitle'),
+        t('webCatalog.toasts.productUpdatedMessage')
       );
       return true;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo actualizar el producto.';
-      toast.error('Error', message);
+        err instanceof Error ? err.message : t('webCatalog.toasts.productUpdateErrorFallback');
+      toast.error(t('webCatalog.toasts.productUpdateErrorTitle'), message);
       return false;
     }
   },
@@ -349,9 +358,15 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
     try {
       await combosService.toggleComboActive(id);
       if (nextActive) {
-        toast.success('Combo Activado', `"${target.title}" publicado en la web.`);
+        toast.success(
+          t('webCatalog.toasts.comboActivatedTitle'),
+          t('webCatalog.toasts.comboActivatedMessage', { title: target.title })
+        );
       } else {
-        toast.info('Combo Pausado', `"${target.title}" fue pausado temporalmente.`);
+        toast.info(
+          t('webCatalog.toasts.comboPausedTitle'),
+          t('webCatalog.toasts.comboPausedMessage', { title: target.title })
+        );
       }
       return true;
     } catch (err: unknown) {
@@ -362,8 +377,8 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         ),
       }));
       const message =
-        err instanceof Error ? err.message : 'No se pudo cambiar el estado del combo.';
-      toast.error('Error', message);
+        err instanceof Error ? err.message : t('webCatalog.toasts.comboToggleErrorFallback');
+      toast.error(t('webCatalog.toasts.comboToggleErrorTitle'), message);
       return false;
     }
   },
@@ -391,14 +406,14 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
       }));
 
       toast.success(
-        'Combo Creado',
-        `"${created.title}" se guardó en la base de datos con éxito.`
+        t('webCatalog.toasts.comboCreatedTitle'),
+        t('webCatalog.toasts.comboCreatedMessage', { title: created.title })
       );
       return created;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo crear el combo.';
-      toast.error('Error al crear combo', message);
+        err instanceof Error ? err.message : t('webCatalog.toasts.comboCreateErrorFallback');
+      toast.error(t('webCatalog.toasts.comboCreateErrorTitle'), message);
       return null;
     } finally {
       set({ isLoading: false });
@@ -430,14 +445,14 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
       }));
 
       toast.success(
-        'Combo Actualizado',
-        `"${updated.title}" se guardó con éxito.`
+        t('webCatalog.toasts.comboUpdatedTitle'),
+        t('webCatalog.toasts.comboUpdatedMessage', { title: updated.title })
       );
       return updated;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo actualizar el combo.';
-      toast.error('Error al actualizar combo', message);
+        err instanceof Error ? err.message : t('webCatalog.toasts.comboUpdateErrorFallback');
+      toast.error(t('webCatalog.toasts.comboUpdateErrorTitle'), message);
       return null;
     } finally {
       set({ isLoading: false });
@@ -454,14 +469,16 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         combos: state.combos.filter((c) => c.id !== id),
       }));
       toast.success(
-        'Combo Eliminado',
-        target ? `"${target.title}" fue eliminado.` : 'Combo eliminado con éxito.'
+        t('webCatalog.toasts.comboDeletedTitle'),
+        target
+          ? t('webCatalog.toasts.comboDeletedMessage', { title: target.title })
+          : t('webCatalog.toasts.comboDeletedFallback')
       );
       return true;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo eliminar el combo.';
-      toast.error('Error al eliminar', message);
+        err instanceof Error ? err.message : t('webCatalog.toasts.comboDeleteErrorFallback');
+      toast.error(t('webCatalog.toasts.comboDeleteErrorTitle'), message);
       return false;
     } finally {
       set({ isLoading: false });

@@ -1,0 +1,90 @@
+{
+  "header": {
+    "title": "Product Categories",
+    "subtitle": "Organize your fragrances by families and collections visible in both inventory and the online store.",
+    "newButton": "New Category"
+  },
+  "metrics": {
+    "totalCategories": "Total Categories",
+    "activeOnWeb": "Active on Web",
+    "visible": "visible",
+    "classifiedProducts": "Classified Products"
+  },
+  "search": {
+    "placeholder": "Search by name, slug, or description...",
+    "syncing": "Syncing...",
+    "showing": "Showing",
+    "of": "of",
+    "categories": "categories"
+  },
+  "table": {
+    "order": "Order",
+    "category": "Category",
+    "webSlug": "Web Slug",
+    "products": "Products",
+    "visibleOnWeb": "Visible on Web",
+    "actions": "Actions",
+    "fragrancesCount": "{{count}} fragrances",
+    "activeTooltip": "Active in online store",
+    "hiddenTooltip": "Hidden in online store",
+    "statusAriaLabel": "Category web status",
+    "statusActive": "Active",
+    "statusOff": "Off",
+    "editTooltip": "Edit category",
+    "deleteTooltip": "Delete category",
+    "emptyTitle": "No categories registered",
+    "emptySubtitle": "Click \"New Category\" to create the first one."
+  },
+  "modal": {
+    "editTitle": "Edit Category",
+    "createTitle": "New Category",
+    "editSubtitle": "Update the name, slug, or status for the online store",
+    "createSubtitle": "Define a new category to organize your fragrances",
+    "closeAriaLabel": "Close modal",
+    "nameLabel": "Category Name *",
+    "namePlaceholder": "e.g. Women, Arabic, Decants, Kids",
+    "slugLabel": "URL Slug (Optional)",
+    "slugPlaceholder": "e.g. women, arabic-luxury",
+    "slugHint": "Automatically generated if left empty.",
+    "orderLabel": "Display Order",
+    "orderHint": "Position in the web menu (1 = first).",
+    "descriptionLabel": "Description (Optional)",
+    "descriptionPlaceholder": "Brief overview of the fragrance style covered by this category...",
+    "activeTitle": "Category Active on Web",
+    "activeVisibleDesc": "Visible to customers in the online store",
+    "activeHiddenDesc": "Hidden on the web",
+    "activeAriaLabel": "Enable category on web",
+    "cancelButton": "Cancel",
+    "saveChangesButton": "Save Changes",
+    "createButton": "Create Category"
+  },
+  "deleteConfirm": {
+    "title": "Delete category?",
+    "descriptionWithProducts": "This category has {{count}} associated products. If you delete it, those products will have no assigned category.",
+    "descriptionEmpty": "This action will permanently delete the category from the catalog and inventory.",
+    "confirmButton": "Yes, delete",
+    "cancelButton": "Cancel"
+  },
+  "toasts": {
+    "fetchErrorTitle": "Error loading categories",
+    "fetchErrorFallback": "Failed to load categories.",
+    "createSuccessTitle": "Category created",
+    "createSuccessMessage": "\"{{name}}\" was added successfully.",
+    "createErrorTitle": "Error creating category",
+    "createErrorFallback": "Could not create the category.",
+    "updateSuccessTitle": "Category updated",
+    "updateSuccessMessage": "Changes have been saved.",
+    "updateErrorTitle": "Error updating",
+    "updateErrorFallback": "Could not update the category.",
+    "activatedTitle": "Category enabled",
+    "pausedTitle": "Category paused",
+    "toggleMessageActive": "\"{{name}}\" is now active.",
+    "toggleMessageInactive": "\"{{name}}\" is now inactive.",
+    "toggleErrorTitle": "Error",
+    "toggleErrorFallback": "Could not change status.",
+    "deleteSuccessTitle": "Category deleted",
+    "deleteSuccessMessage": "\"{{name}}\" was deleted.",
+    "deleteErrorTitle": "Error deleting",
+    "deleteErrorFallback": "Could not delete the category."
+  }
+}

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { X, Check, Layers } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { useTranslation } from '@/locale';
 import {
   WebProduct,
   WebSection,
@@ -28,6 +29,7 @@ export const SectionModal: React.FC<SectionModalProps> = ({
   onClose,
   onSave,
 }) => {
+  const { t } = useTranslation('webCatalog');
   const [selectedProductIds, setSelectedProductIds] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -137,16 +139,17 @@ export const SectionModal: React.FC<SectionModalProps> = ({
             </div>
             <div>
               <h3 className="font-serif text-lg font-bold text-stone-900 leading-tight">
-                {section ? 'Editar Sección Web' : 'Crear Nueva Sección Web'}
+                {section ? t('sectionModal.editTitle') : t('sectionModal.createTitle')}
               </h3>
               <p className="text-xs text-stone-500">
-                Crea colecciones dinámicas como Remates, Niños, Novedades o campañas especiales.
+                {t('sectionModal.subtitle')}
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
+            aria-label={t('sectionModal.closeAriaLabel')}
             className="p-1.5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -186,7 +189,7 @@ export const SectionModal: React.FC<SectionModalProps> = ({
               onClick={onClose}
               disabled={isSubmitting}
             >
-              Cancelar
+              {t('sectionModal.cancelButton')}
             </Button>
             <Button
               type="submit"
@@ -196,7 +199,7 @@ export const SectionModal: React.FC<SectionModalProps> = ({
               isLoading={isSubmitting}
               leftIcon={<Check className="w-4 h-4" />}
             >
-              {section ? 'Guardar Cambios' : 'Crear Sección'}
+              {section ? t('sectionModal.saveButton') : t('sectionModal.createButton')}
             </Button>
           </div>
         </form>

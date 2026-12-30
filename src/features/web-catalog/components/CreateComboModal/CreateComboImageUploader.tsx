@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Upload, Loader2, X, Star, Plus } from 'lucide-react';
 import { resolveImageUrl, filesService } from '@/services/files.service';
 import { toast } from '@/store/useToastStore';
+import { useTranslation } from '@/locale';
 
 export interface CreateComboImageUploaderProps {
   images: string[];
@@ -18,6 +19,7 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
   onImageUrlChange,
   maxImages = 4,
 }) => {
+  const { t } = useTranslation('webCatalog');
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const [urlInput, setUrlInput] = useState<string>('');
 
@@ -42,7 +44,10 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
 
     const availableSlots = maxImages - effectiveImages.length;
     if (availableSlots <= 0) {
-      toast.warning('Límite alcanzado', `Máximo ${maxImages} imágenes por combo.`);
+      toast.warning(
+        t('toasts.imageLimitTitle'),
+        t('toasts.comboImageLimitMessage', { max: maxImages })
+      );
       return;
     }
 
@@ -62,14 +67,14 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
         const nextList = [...effectiveImages, ...uploadedUrls];
         updateImages(nextList);
         toast.success(
-          'Fotos subidas',
-          `Se cargaron ${uploadedUrls.length} imagen(es) con éxito.`
+          t('toasts.photosUploadedTitle'),
+          t('toasts.photosUploadedMessage', { count: uploadedUrls.length })
         );
       }
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'Error al subir una o más imágenes.';
-      toast.error('Error al subir', message);
+        err instanceof Error ? err.message : t('toasts.uploadErrorFallback');
+      toast.error(t('toasts.uploadErrorTitle'), message);
     } finally {
       setIsUploading(false);
       e.target.value = '';
@@ -82,7 +87,10 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
     if (!clean) return;
 
     if (effectiveImages.length >= maxImages) {
-      toast.warning('Límite alcanzado', `Máximo ${maxImages} imágenes por combo.`);
+      toast.warning(
+        t('toasts.imageLimitTitle'),
+        t('toasts.comboImageLimitMessage', { max: maxImages })
+      );
       return;
     }
 
@@ -110,14 +118,14 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
       <div className="flex flex-col gap-0.5">
         <div className="flex items-center justify-between">
           <label className="text-xs font-bold text-stone-700 uppercase tracking-wide">
-            Fotos del Estuche / Set
+            {t('comboModal.images.title')}
           </label>
           <span className="text-[11px] font-bold text-maribel-700 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-100">
-            {effectiveImages.length} de {maxImages}
+            {t('comboModal.images.counter', { current: effectiveImages.length, max: maxImages })}
           </span>
         </div>
         <span className="text-[10px] text-stone-400">
-          La primera foto seleccionada se mostrará como portada
+          {t('comboModal.images.subtitle')}
         </span>
       </div>
 
@@ -138,7 +146,7 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
             >
               <img
                 src={resolved}
-                alt={`Estuche combo ${index + 1}`}
+                alt={t('comboModal.images.altPrefix', { index: index + 1 })}
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   (e.currentTarget as HTMLImageElement).src =
@@ -150,7 +158,7 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
               {isPrimary && (
                 <div className="absolute top-1 left-1 bg-maribel-800 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md flex items-center gap-1 shadow-xs">
                   <Star className="w-2.5 h-2.5 fill-current" />
-                  <span>Portada</span>
+                  <span>{t('comboModal.images.coverBadge')}</span>
                 </div>
               )}
 
@@ -159,7 +167,7 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
                 <button
                   type="button"
                   onClick={() => handleSetPrimary(index)}
-                  title="Establecer como portada"
+                  title={t('comboModal.images.setCoverTooltip')}
                   className="absolute bottom-1 left-1 bg-black/60 hover:bg-maribel-700 text-white p-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                   <Star className="w-3 h-3" />
@@ -170,7 +178,7 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
               <button
                 type="button"
                 onClick={() => handleRemoveImage(index)}
-                title="Eliminar foto"
+                title={t('comboModal.images.removeTooltip')}
                 className="absolute top-1 right-1 bg-black/60 hover:bg-rose-600 text-white p-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity"
               >
                 <X className="w-3 h-3" />
@@ -192,10 +200,10 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
               <>
                 <Plus className="w-5 h-5 text-stone-400 mb-0.5" />
                 <span className="text-[10px] font-medium text-stone-500">
-                  + Foto
+                  {t('comboModal.images.addPhoto')}
                 </span>
                 <span className="text-[9px] text-stone-400">
-                  Foto {effectiveImages.length + 1}
+                  {t('comboModal.images.photoNumber', { number: effectiveImages.length + 1 })}
                 </span>
               </>
             )}
@@ -228,8 +236,8 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
           )}
           <span>
             {isUploading
-              ? 'Subiendo fotos...'
-              : 'Subir fotos desde el equipo (múltiples)'}
+              ? t('comboModal.images.uploading')
+              : t('comboModal.images.uploadMultiple')}
           </span>
           <input
             type="file"
@@ -253,7 +261,7 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
                 handleAddUrl(e);
               }
             }}
-            placeholder="O pegar URL de imagen..."
+            placeholder={t('comboModal.images.urlPlaceholder')}
             disabled={effectiveImages.length >= maxImages}
             className="flex-1 min-w-0 bg-white border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-800 placeholder:text-stone-400 outline-none focus:border-maribel-700 focus:ring-1 focus:ring-maribel-700/20 shadow-2xs disabled:bg-stone-100"
           />
@@ -263,13 +271,13 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
             disabled={!urlInput.trim() || effectiveImages.length >= maxImages}
             className="px-3.5 py-2 bg-stone-800 hover:bg-stone-900 disabled:bg-stone-200 disabled:text-stone-400 text-white rounded-xl text-xs font-semibold shadow-2xs transition-all shrink-0 cursor-pointer disabled:cursor-not-allowed"
           >
-            Agregar
+            {t('comboModal.images.addButton')}
           </button>
         </div>
       </div>
 
       <p className="text-[11px] text-stone-400">
-        Sube hasta {maxImages} fotografías del estuche, empaque de regalo y botellas para que los clientes puedan deslizar la galería en la tienda online.
+        {t('comboModal.images.hint', { max: maxImages })}
       </p>
     </div>
   );

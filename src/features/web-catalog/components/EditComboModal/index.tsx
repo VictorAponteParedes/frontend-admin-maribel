@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from '@/locale';
 import { WebCombo } from '../../types/webCatalog.types';
 import { useEditComboForm } from './useEditComboForm';
 import { EditComboModalHeader } from './EditComboModalHeader';
@@ -20,6 +21,7 @@ export const EditComboModal: React.FC<EditComboModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { t } = useTranslation('webCatalog');
   const { state, actions } = useEditComboForm(combo, onClose);
 
   if (!isOpen || !combo) return null;
@@ -85,7 +87,7 @@ export const EditComboModal: React.FC<EditComboModalProps> = ({
             onCancel={onClose}
             isSubmitDisabled={isSubmitDisabled}
             isLoading={state.isSubmitting}
-            submitText="Guardar Cambios del Combo"
+            submitText={t('comboModal.footer.editSubmit')}
           />
         </form>
       </div>

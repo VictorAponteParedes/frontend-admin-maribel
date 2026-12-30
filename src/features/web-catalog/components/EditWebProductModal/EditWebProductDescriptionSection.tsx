@@ -1,5 +1,6 @@
 import React from 'react';
 import { Sparkles } from 'lucide-react';
+import { useTranslation } from '@/locale';
 
 interface EditWebProductDescriptionSectionProps {
   descriptionTitle: string;
@@ -16,37 +17,39 @@ export const EditWebProductDescriptionSection: React.FC<
   onDescriptionTitleChange,
   onDescriptionChange,
 }) => {
+  const { t } = useTranslation('webCatalog');
+
   return (
     <div className="space-y-3 p-4 rounded-xl bg-stone-50/80 border border-stone-200/80">
       <div className="flex items-center gap-1.5">
         <Sparkles className="w-4 h-4 text-amber-500" />
         <h4 className="text-xs font-bold text-stone-800 uppercase tracking-wider">
-          Descripción en la Tienda Web
+          {t('editProductModal.description.sectionTitle')}
         </h4>
       </div>
 
       <div>
         <label className="block text-xs font-semibold text-stone-700 mb-1">
-          Título
+          {t('editProductModal.description.titleLabel')}
         </label>
         <input
           type="text"
           value={descriptionTitle}
           onChange={(e) => onDescriptionTitleChange(e.target.value)}
-          placeholder="Ej: Pirámide Olfativa & Fijación, Descripción, Notas..."
+          placeholder={t('editProductModal.description.titlePlaceholder')}
           className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-maribel-600/20 focus:border-maribel-700"
         />
       </div>
 
       <div>
         <label className="block text-xs font-semibold text-stone-700 mb-1">
-          Descripción
+          {t('editProductModal.description.bodyLabel')}
         </label>
         <textarea
           rows={6}
           value={description}
           onChange={(e) => onDescriptionChange(e.target.value)}
-          placeholder="Escribe libremente la descripción, notas olfativas, ocasión de uso o detalles del producto..."
+          placeholder={t('editProductModal.description.bodyPlaceholder')}
           className="w-full px-3 py-2 text-xs bg-white border border-stone-200 rounded-xl text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-maribel-600/20 focus:border-maribel-700 resize-y"
         />
       </div>

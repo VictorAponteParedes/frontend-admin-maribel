@@ -2,6 +2,7 @@ import React from 'react';
 import { Edit2, Trash2, Globe, Tag, Hash } from 'lucide-react';
 import { Category } from '../types/category.types';
 import { ToggleSwitch } from '@/componentes';
+import { useTranslation } from '@/locale';
 
 interface CategoriesTableProps {
   categories: Category[];
@@ -16,6 +17,8 @@ export const CategoriesTable: React.FC<CategoriesTableProps> = ({
   onToggleActive,
   onDelete,
 }) => {
+  const { t } = useTranslation('categories');
+
   return (
     <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs">
       <div className="overflow-x-auto">
@@ -25,14 +28,14 @@ export const CategoriesTable: React.FC<CategoriesTableProps> = ({
               <th className="py-3.5 px-4 w-16 text-center">
                 <span className="flex items-center justify-center gap-1">
                   <Hash className="w-3.5 h-3.5" />
-                  <span>Orden</span>
+                  <span>{t('table.order')}</span>
                 </span>
               </th>
-              <th className="py-3.5 px-4">Categoría</th>
-              <th className="py-3.5 px-4">Slug Web</th>
-              <th className="py-3.5 px-4 text-center">Productos</th>
-              <th className="py-3.5 px-4 text-center">Visible en Web</th>
-              <th className="py-3.5 px-4 text-right">Acciones</th>
+              <th className="py-3.5 px-4">{t('table.category')}</th>
+              <th className="py-3.5 px-4">{t('table.webSlug')}</th>
+              <th className="py-3.5 px-4 text-center">{t('table.products')}</th>
+              <th className="py-3.5 px-4 text-center">{t('table.visibleOnWeb')}</th>
+              <th className="py-3.5 px-4 text-right">{t('table.actions')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-stone-100">
@@ -75,21 +78,21 @@ export const CategoriesTable: React.FC<CategoriesTableProps> = ({
                 {/* Contador de Productos */}
                 <td className="py-3.5 px-4 text-center">
                   <span className="font-semibold text-stone-700 text-xs">
-                    {cat.productCount ?? 0} fragancias
+                    {t('table.fragrancesCount', { count: cat.productCount ?? 0 })}
                   </span>
                 </td>
 
                 {/* Toggle Switch */}
                 <td className="py-3.5 px-4 text-center">
-                  <div className="inline-flex items-center gap-1.5" title={cat.isActive ? 'Activa en tienda online' : 'Oculta en tienda online'}>
+                  <div className="inline-flex items-center gap-1.5" title={cat.isActive ? t('table.activeTooltip') : t('table.hiddenTooltip')}>
                     <ToggleSwitch
                       checked={cat.isActive}
                       onChange={() => onToggleActive(cat.id)}
                       size="sm"
-                      ariaLabel="Estado de categoría en web"
+                      ariaLabel={t('table.statusAriaLabel')}
                     />
                     <span className={`text-[10px] font-bold ${cat.isActive ? 'text-emerald-700' : 'text-stone-400'}`}>
-                      {cat.isActive ? 'Activa' : 'Off'}
+                      {cat.isActive ? t('table.statusActive') : t('table.statusOff')}
                     </span>
                   </div>
                 </td>
@@ -101,7 +104,7 @@ export const CategoriesTable: React.FC<CategoriesTableProps> = ({
                       type="button"
                       onClick={() => onEdit(cat)}
                       className="p-1.5 text-stone-400 hover:text-stone-700 rounded-lg hover:bg-stone-100 transition-colors cursor-pointer"
-                      title="Editar categoría"
+                      title={t('table.editTooltip')}
                     >
                       <Edit2 className="w-4 h-4" />
                     </button>
@@ -109,7 +112,7 @@ export const CategoriesTable: React.FC<CategoriesTableProps> = ({
                       type="button"
                       onClick={() => onDelete(cat)}
                       className="p-1.5 text-stone-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
-                      title="Eliminar categoría"
+                      title={t('table.deleteTooltip')}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -124,9 +127,9 @@ export const CategoriesTable: React.FC<CategoriesTableProps> = ({
       {categories.length === 0 && (
         <div className="py-12 text-center text-stone-400">
           <Tag className="w-8 h-8 text-stone-300 mx-auto mb-2" />
-          <p className="font-medium text-xs text-stone-600">No hay categorías registradas</p>
+          <p className="font-medium text-xs text-stone-600">{t('table.emptyTitle')}</p>
           <p className="text-[11px] text-stone-400 mt-0.5">
-            Haz clic en "Nueva Categoría" para crear la primera.
+            {t('table.emptySubtitle')}
           </p>
         </div>
       )}

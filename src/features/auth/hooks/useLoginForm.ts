@@ -1,13 +1,16 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import { useAuthStore } from '@/store/useAuthStore';
 import { toast } from '@/store/useToastStore';
 import { RoutesView } from '@/navigation/routes';
+import { useTranslation } from '@/locale';
 import { LoginFormData } from '../types/auth.types';
 import { authService } from '../services/auth.service';
 
 export const useLoginForm = () => {
+  const { t } = useTranslation('auth');
   const navigate = useNavigate();
   const login = useAuthStore((state) => state.login);
 
@@ -35,17 +38,11 @@ export const useLoginForm = () => {
   }, [reset]);
 
   const handleSupportClick = () => {
-    toast.info(
-      'Soporte Técnico',
-      'Comunícate con soporte@maribelregalos.com para la asignación de accesos.'
-    );
+    toast.info(t('toasts.supportTitle'), t('toasts.supportMessage'));
   };
 
   const handleForgotPassword = () => {
-    toast.info(
-      'Recuperación de Contraseña',
-      'Se ha enviado un enlace de restablecimiento a tu correo corporativo.'
-    );
+    toast.info(t('toasts.forgotPasswordTitle'), t('toasts.forgotPasswordMessage'));
   };
 
   const handleLoginSubmit = async (data: LoginFormData) => {
@@ -56,12 +53,14 @@ export const useLoginForm = () => {
 
       login(response.user, response.token, response.refreshToken);
 
-      toast.success('¡Bienvenido!', 'Sesión iniciada correctamente.');
+      toast.success(t('toasts.welcomeTitle'), t('toasts.welcomeMessage'));
       navigate(RoutesView.DASHBOARD);
-    } catch (error: any) {
+    } catch (error: unknown) {
       const serverMessage =
-        error?.response?.data?.message || 'Error de autenticación. Verifica tus credenciales.';
-      toast.error('Acceso denegado', serverMessage);
+        axios.isAxiosError<{ message?: string }>(error) && error.response?.data?.message
+          ? error.response.data.message
+          : t('toasts.authErrorFallback');
+      toast.error(t('toasts.accessDeniedTitle'), serverMessage);
     } finally {
       setIsLoading(false);
     }

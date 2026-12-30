@@ -5,10 +5,12 @@ import { WebCombo } from '../types/webCatalog.types';
 import { Button } from '@/components/ui';
 import { ToggleSwitch, ConfirmModal, Can } from '@/componentes';
 import { resolveImageUrl } from '@/services/files.service';
+import { useTranslation } from '@/locale';
 import { CreateComboModal } from './CreateComboModal/index';
 import { EditComboModal } from './EditComboModal/index';
 
 export const CombosCreatorTab: React.FC = () => {
+  const { t } = useTranslation('webCatalog');
   const combos = useWebCatalogStore((state) => state.combos);
   const isLoading = useWebCatalogStore((state) => state.isLoading);
   const toggleActive = useWebCatalogStore((state) => state.toggleComboActive);
@@ -27,9 +29,9 @@ export const CombosCreatorTab: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white rounded-2xl p-4 border border-stone-200/90 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs text-stone-500 font-medium">Combos Activos en Web</span>
+            <span className="text-xs text-stone-500 font-medium">{t('combos.metrics.activeOnWeb')}</span>
             <div className="font-serif font-bold text-2xl text-stone-900 mt-1">
-              {activeCombosCount} <span className="text-xs text-stone-400 font-sans font-normal">de {combos.length}</span>
+              {activeCombosCount} <span className="text-xs text-stone-400 font-sans font-normal">{t('combos.metrics.ofTotal', { total: combos.length })}</span>
             </div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-rose-50 text-maribel-700 flex items-center justify-center">
@@ -39,7 +41,7 @@ export const CombosCreatorTab: React.FC = () => {
 
         <div className="bg-white rounded-2xl p-4 border border-stone-200/90 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs text-stone-500 font-medium">Ahorro Promocional Promedio</span>
+            <span className="text-xs text-stone-500 font-medium">{t('combos.metrics.avgSavings')}</span>
             <div className="font-serif font-bold text-2xl text-emerald-700 mt-1">
               Gs. {combos.length > 0 ? new Intl.NumberFormat('es-PY').format(Math.round(totalSavings / combos.length)) : 0}
             </div>
@@ -51,11 +53,11 @@ export const CombosCreatorTab: React.FC = () => {
 
         <div className="bg-white rounded-2xl p-4 border border-stone-200/90 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs text-stone-500 font-medium">Descuento de Stock</span>
+            <span className="text-xs text-stone-500 font-medium">{t('combos.metrics.stockDeduction')}</span>
             <div className="font-bold text-sm text-stone-800 mt-1">
-              Atómico por producto
+              {t('combos.metrics.atomicPerProduct')}
             </div>
-            <span className="text-[11px] text-stone-400">Descuenta de inventario físico</span>
+            <span className="text-[11px] text-stone-400">{t('combos.metrics.deductsInventory')}</span>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
             <CheckCircle2 className="w-5 h-5" />
@@ -67,10 +69,10 @@ export const CombosCreatorTab: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-stone-200 shadow-xs">
         <div>
           <h3 className="font-serif font-bold text-base text-stone-900">
-            Listado de Combos & Sets de Regalo
+            {t('combos.header.title')}
           </h3>
           <p className="text-xs text-stone-500">
-            Los combos activos se publican directamente en la sección "Regalos" de la tienda online
+            {t('combos.header.subtitle')}
           </p>
         </div>
 
@@ -80,7 +82,7 @@ export const CombosCreatorTab: React.FC = () => {
           leftIcon={<Plus className="w-4 h-4" />}
           onClick={() => setIsCreateModalOpen(true)}
         >
-          Crear Nuevo Combo
+          {t('combos.header.createButton')}
         </Button>
       </div>
 
@@ -123,7 +125,7 @@ export const CombosCreatorTab: React.FC = () => {
               {/* Perfumes incluidos */}
               <div className="mt-3 pt-3 border-t border-stone-100 space-y-1">
                 <span className="text-[10.5px] font-bold text-stone-400 uppercase tracking-wider block">
-                  Contenido ({combo.items.length}):
+                  {t('combos.card.contents', { count: combo.items.length })}
                 </span>
                 <ul className="space-y-0.5">
                   {combo.items.map((i) => (
@@ -152,15 +154,15 @@ export const CombosCreatorTab: React.FC = () => {
 
                 <div className="flex items-center gap-3">
                   {/* Switch Activo en Web Tradicional */}
-                  <div className="flex items-center gap-1.5" title={combo.isActive ? 'Activo en web' : 'Pausado'}>
+                  <div className="flex items-center gap-1.5" title={combo.isActive ? t('combos.card.activeTooltip') : t('combos.card.pausedTooltip')}>
                     <ToggleSwitch
                       checked={combo.isActive}
                       onChange={() => toggleActive(combo.id)}
                       size="md"
-                      ariaLabel="Activar combo en web"
+                      ariaLabel={t('combos.card.toggleAriaLabel')}
                     />
                     <span className={`text-[11px] font-bold ${combo.isActive ? 'text-emerald-700' : 'text-stone-400'}`}>
-                      {combo.isActive ? 'Web' : 'Off'}
+                      {combo.isActive ? t('combos.card.statusWeb') : t('combos.card.statusOff')}
                     </span>
                   </div>
 
@@ -169,7 +171,7 @@ export const CombosCreatorTab: React.FC = () => {
                     type="button"
                     onClick={() => setComboToEdit(combo)}
                     className="p-1.5 text-stone-400 hover:text-maribel-700 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
-                    title="Editar combo"
+                    title={t('combos.card.editTooltip')}
                   >
                     <Edit3 className="w-4 h-4" />
                   </button>
@@ -179,7 +181,7 @@ export const CombosCreatorTab: React.FC = () => {
                       type="button"
                       onClick={() => setComboToDelete(combo)}
                       className="p-1.5 text-stone-400 hover:text-rose-600 rounded-lg hover:bg-stone-100 transition-colors cursor-pointer"
-                      title="Eliminar combo"
+                      title={t('combos.card.deleteTooltip')}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -194,15 +196,15 @@ export const CombosCreatorTab: React.FC = () => {
       {isLoading && combos.length === 0 && (
         <div className="py-16 text-center text-maribel-700 bg-white rounded-2xl border border-stone-200">
           <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2" />
-          <p className="font-serif text-sm font-semibold">Cargando combos promocionales...</p>
+          <p className="font-serif text-sm font-semibold">{t('combos.loading')}</p>
         </div>
       )}
 
       {!isLoading && combos.length === 0 && (
         <div className="py-16 text-center text-stone-400 bg-white rounded-2xl border border-dashed border-stone-200">
           <Gift className="w-10 h-10 text-stone-300 mx-auto mb-2" />
-          <p className="font-serif text-sm text-stone-700">Aún no tienes combos creados</p>
-          <p className="text-xs text-stone-400 mt-1">Haz clic en "Crear Nuevo Combo" para armar tu primer paquete.</p>
+          <p className="font-serif text-sm text-stone-700">{t('combos.emptyTitle')}</p>
+          <p className="text-xs text-stone-400 mt-1">{t('combos.emptySubtitle')}</p>
         </div>
       )}
 
@@ -228,11 +230,11 @@ export const CombosCreatorTab: React.FC = () => {
             setComboToDelete(null);
           }
         }}
-        title="¿Eliminar combo promocional?"
+        title={t('combos.deleteConfirm.title')}
         itemTitle={comboToDelete?.title}
-        description="Esta acción eliminará el combo y dejará de exhibirse en la tienda online. No afecta el inventario de las fragancias individuales."
-        confirmText="Sí, eliminar"
-        cancelText="Cancelar"
+        description={t('combos.deleteConfirm.description')}
+        confirmText={t('combos.deleteConfirm.confirmButton')}
+        cancelText={t('combos.deleteConfirm.cancelButton')}
         variant="danger"
       />
     </div>

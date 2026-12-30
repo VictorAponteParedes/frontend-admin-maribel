@@ -1,5 +1,6 @@
 import React from 'react';
 import { ToggleSwitch } from '@/componentes';
+import { useTranslation } from '@/locale';
 
 interface CreateComboPublishToggleProps {
   isActive: boolean;
@@ -10,16 +11,18 @@ export const CreateComboPublishToggle: React.FC<CreateComboPublishToggleProps> =
   isActive,
   onToggle,
 }) => {
+  const { t } = useTranslation('webCatalog');
+
   return (
     <div className="p-5 rounded-2xl border border-stone-200 bg-white flex items-center justify-between shadow-xs">
       <div>
         <span className="text-sm font-bold text-stone-900 block leading-tight">
-          Publicar Combo en la Web
+          {t('comboModal.publish.title')}
         </span>
         <span className="text-xs text-stone-500 mt-0.5 block">
           {isActive
-            ? 'Visible inmediatamente en la sección de Sets & Regalos'
-            : 'Permanecerá pausado hasta que lo actives'}
+            ? t('comboModal.publish.activeDesc')
+            : t('comboModal.publish.pausedDesc')}
         </span>
       </div>
 
@@ -28,10 +31,10 @@ export const CreateComboPublishToggle: React.FC<CreateComboPublishToggleProps> =
           checked={isActive}
           onChange={onToggle}
           size="md"
-          ariaLabel="Publicar combo en la web"
+          ariaLabel={t('comboModal.publish.ariaLabel')}
         />
         <span className={`text-xs font-bold ${isActive ? 'text-emerald-700' : 'text-stone-400'}`}>
-          {isActive ? 'Activo en Web' : 'Pausado'}
+          {isActive ? t('comboModal.publish.statusActive') : t('comboModal.publish.statusPaused')}
         </span>
       </div>
     </div>

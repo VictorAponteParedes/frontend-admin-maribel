@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { ToggleSwitch } from '@/componentes/ToggleSwitch';
+import { useTranslation } from '@/locale';
 import { useWebCatalogStore } from '../store/useWebCatalogStore';
 import {
   WebSection,
@@ -39,13 +40,8 @@ const ICON_MAP: Record<WebSectionIcon, React.FC<{ className?: string }>> = {
   heart: Heart,
 };
 
-const FILTER_MODE_LABELS: Record<WebSection['filterMode'], string> = {
-  MANUAL: 'Selección manual',
-  CATEGORY: 'Por categoría',
-  DISCOUNT: 'Ofertas / Remates',
-};
-
 export const SectionsManagerTab: React.FC = () => {
+  const { t } = useTranslation('webCatalog');
   const sections = useWebCatalogStore((state) => state.sections);
   const products = useWebCatalogStore((state) => state.products);
   const createSection = useWebCatalogStore((state) => state.createSection);
@@ -84,7 +80,7 @@ export const SectionsManagerTab: React.FC = () => {
 
   const handleDelete = async (section: WebSection) => {
     const confirmed = window.confirm(
-      `¿Seguro que deseas eliminar la sección "${section.title}"?`
+      t('sections.deleteConfirm', { title: section.title })
     );
     if (!confirmed) return;
     await deleteSection(section.id);
@@ -97,10 +93,10 @@ export const SectionsManagerTab: React.FC = () => {
         <div>
           <h2 className="font-serif text-lg font-bold text-stone-900 flex items-center gap-2">
             <Layers className="w-5 h-5 text-maribel-700" />
-            <span>Secciones Personalizadas de la Web</span>
+            <span>{t('sections.header.title')}</span>
           </h2>
           <p className="text-xs text-stone-500 mt-0.5">
-            Crea secciones como <strong>Remates</strong>, <strong>Niños</strong> o campañas especiales para mostrar en el Header y la Portada.
+            {t('sections.header.subtitle')}
           </p>
         </div>
 
@@ -111,7 +107,7 @@ export const SectionsManagerTab: React.FC = () => {
           onClick={handleOpenCreate}
           leftIcon={<Plus className="w-4 h-4" />}
         >
-          Crear Sección
+          {t('sections.header.createButton')}
         </Button>
       </div>
 
@@ -120,7 +116,7 @@ export const SectionsManagerTab: React.FC = () => {
         <div className="flex items-start gap-2.5 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900">
           <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <span>
-            Tienes <strong>{activeHeaderSectionsCount} secciones activas</strong> en el Header. Si superan el ancho de la pantalla, la barra activará desplazamiento suave automático y scroll táctil para que nunca se solapen.
+            {t('sections.overflowNotice', { count: activeHeaderSectionsCount })}
           </span>
         </div>
       )}
@@ -132,10 +128,10 @@ export const SectionsManagerTab: React.FC = () => {
             <Layers className="w-6 h-6" />
           </div>
           <h3 className="font-serif text-base font-bold text-stone-900">
-            Aún no has creado secciones personalizadas
+            {t('sections.emptyTitle')}
           </h3>
           <p className="text-xs text-stone-500 max-w-md mx-auto">
-            Puedes crear una sección de <strong>Remates</strong> para liquidar mercadería o una de <strong>Perfumes para Niños</strong> con un par de clics.
+            {t('sections.emptySubtitle')}
           </p>
           <div className="pt-2">
             <Button
@@ -145,7 +141,7 @@ export const SectionsManagerTab: React.FC = () => {
               onClick={handleOpenCreate}
               leftIcon={<Plus className="w-4 h-4" />}
             >
-              Crear mi primera sección
+              {t('sections.emptyButton')}
             </Button>
           </div>
         </div>
@@ -185,7 +181,7 @@ export const SectionsManagerTab: React.FC = () => {
                       onChange={() => toggleSectionActive(section.id)}
                       size="sm"
                       activeColor="bg-emerald-600"
-                      ariaLabel={`Activar o pausar ${section.title}`}
+                      ariaLabel={t('sections.card.toggleAriaLabel', { title: section.title })}
                     />
                   </div>
 
@@ -198,7 +194,7 @@ export const SectionsManagerTab: React.FC = () => {
                   {/* Metadata Badges */}
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">
                     <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700">
-                      {FILTER_MODE_LABELS[section.filterMode]}
+                      {t(`sections.filterModes.${section.filterMode}`)}
                       {section.filterMode === 'CATEGORY' && section.categoryName
                         ? `: ${section.categoryName}`
                         : ''}
@@ -206,20 +202,22 @@ export const SectionsManagerTab: React.FC = () => {
 
                     <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-maribel-800">
                       {section.productsCount}{' '}
-                      {section.productsCount === 1 ? 'producto' : 'productos'}
+                      {section.productsCount === 1
+                        ? t('sections.card.productSingular')
+                        : t('sections.card.productPlural')}
                     </span>
 
                     {section.showInHeader && (
                       <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
                         <Globe className="w-3 h-3" />
-                        Header
+                        {t('sections.card.badgeHeader')}
                       </span>
                     )}
 
                     {section.showInHome && (
                       <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">
                         <Home className="w-3 h-3" />
-                        Portada
+                        {t('sections.card.badgeHome')}
                       </span>
                     )}
                   </div>
@@ -238,14 +236,14 @@ export const SectionsManagerTab: React.FC = () => {
                       className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
                     >
                       <Pencil className="w-3.5 h-3.5" />
-                      <span>Editar</span>
+                      <span>{t('sections.card.editButton')}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleDelete(section)}
                       className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                      title="Eliminar sección"
+                      title={t('sections.card.deleteTooltip')}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

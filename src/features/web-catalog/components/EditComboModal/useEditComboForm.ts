@@ -4,11 +4,13 @@ import { WebCombo, ComboItemSelection } from '../../types/webCatalog.types';
 import { filesService } from '@/services/files.service';
 import { formatGuarani, parseGuarani } from '@/utils/formatters';
 import { toast } from '@/store/useToastStore';
+import { useTranslation } from '@/locale';
 
 export const useEditComboForm = (
   combo: WebCombo | null,
   onClose: () => void
 ) => {
+  const { t } = useTranslation('webCatalog');
   const products = useWebCatalogStore((state) => state.products);
   const fetchProducts = useWebCatalogStore((state) => state.fetchProducts);
   const updateCombo = useWebCatalogStore((state) => state.updateCombo);
@@ -137,11 +139,14 @@ export const useEditComboForm = (
       );
       setImageId(uploaded.id);
       setImageUrl(uploaded.url);
-      toast.success('Imagen subida', 'La foto del combo se cargó exitosamente.');
+      toast.success(
+        t('toasts.imageUploadedTitle'),
+        t('toasts.comboPhotoUploadedMessage')
+      );
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'Error al subir la imagen al servidor.';
-      toast.error('Error al subir imagen', message);
+        err instanceof Error ? err.message : t('toasts.imageUploadErrorFallback');
+      toast.error(t('toasts.imageUploadErrorTitle'), message);
     } finally {
       setIsUploadingImage(false);
     }

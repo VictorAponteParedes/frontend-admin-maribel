@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { useTranslation } from '@/locale';
 
 interface CategoryFormFooterProps {
   isEditing: boolean;
@@ -15,6 +16,8 @@ export const CategoryFormFooter: React.FC<CategoryFormFooterProps> = ({
   disabled,
   isLoading = false,
 }) => {
+  const { t } = useTranslation('categories');
+
   return (
     <div className="pt-4 border-t border-stone-100 flex items-center justify-end gap-2.5">
       <Button
@@ -24,7 +27,7 @@ export const CategoryFormFooter: React.FC<CategoryFormFooterProps> = ({
         onClick={onCancel}
         disabled={isLoading}
       >
-        Cancelar
+        {t('modal.cancelButton')}
       </Button>
       <Button
         type="submit"
@@ -34,7 +37,7 @@ export const CategoryFormFooter: React.FC<CategoryFormFooterProps> = ({
         isLoading={isLoading}
         leftIcon={<Check className="w-4 h-4" />}
       >
-        {isEditing ? 'Guardar Cambios' : 'Crear Categoría'}
+        {isEditing ? t('modal.saveChangesButton') : t('modal.createButton')}
       </Button>
     </div>
   );

@@ -8,6 +8,9 @@ import salesEs from './es/sales.json';
 import inventoryEs from './es/inventory.json';
 import customersEs from './es/customers.json';
 import ordersEs from './es/orders.json';
+import authEs from './es/auth.json';
+import categoriesEs from './es/categories.json';
+import webCatalogEs from './es/webCatalog.json';
 
 import commonEn from './en/common.json';
 import navEn from './en/nav.json';
@@ -16,6 +19,9 @@ import salesEn from './en/sales.json';
 import inventoryEn from './en/inventory.json';
 import customersEn from './en/customers.json';
 import ordersEn from './en/orders.json';
+import authEn from './en/auth.json';
+import categoriesEn from './en/categories.json';
+import webCatalogEn from './en/webCatalog.json';
 
 import { APP_STORAGE_KEYS } from '@/config/constants';
 
@@ -29,6 +35,9 @@ const esTranslation = {
   inventory: inventoryEs,
   customers: customersEs,
   orders: ordersEs,
+  auth: authEs,
+  categories: categoriesEs,
+  webCatalog: webCatalogEs,
 };
 
 const enTranslation = {
@@ -39,6 +48,9 @@ const enTranslation = {
   inventory: inventoryEn,
   customers: customersEn,
   orders: ordersEn,
+  auth: authEn,
+  categories: categoriesEn,
+  webCatalog: webCatalogEn,
 };
 
 export const resources = {
@@ -51,6 +63,9 @@ export const resources = {
     inventory: inventoryEs,
     customers: customersEs,
     orders: ordersEs,
+    auth: authEs,
+    categories: categoriesEs,
+    webCatalog: webCatalogEs,
   },
   en: {
     translation: enTranslation,
@@ -61,6 +76,9 @@ export const resources = {
     inventory: inventoryEn,
     customers: customersEn,
     orders: ordersEn,
+    auth: authEn,
+    categories: categoriesEn,
+    webCatalog: webCatalogEn,
   },
 } as const;
 
@@ -74,7 +92,7 @@ i18n.use(initReactI18next).init({
   lng: savedLanguage,
   fallbackLng: 'es',
   defaultNS: 'translation',
-  fallbackNS: ['translation', 'common', 'nav', 'dashboard', 'sales', 'inventory', 'customers', 'orders'],
+  fallbackNS: ['translation', 'common', 'nav', 'dashboard', 'sales', 'inventory', 'customers', 'orders', 'auth', 'categories', 'webCatalog'],
   interpolation: {
     escapeValue: false,
   },

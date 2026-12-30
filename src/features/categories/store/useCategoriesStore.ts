@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { Category, CreateCategoryInput, UpdateCategoryInput } from '../types/category.types';
 import { categoriesService } from '../services/categories.service';
 import { toast } from '@/store/useToastStore';
+import { t } from '@/locale';
 
 interface CategoriesState {
   categories: Category[];
@@ -26,9 +27,9 @@ export const useCategoriesStore = create<CategoriesState>((set, get) => ({
       set({ categories: items || [] });
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'Error al cargar las categorías.';
+        err instanceof Error ? err.message : t('categories.toasts.fetchErrorFallback');
       set({ error: message });
-      toast.error('Error al cargar categorías', message);
+      toast.error(t('categories.toasts.fetchErrorTitle'), message);
     } finally {
       set({ isLoading: false });
     }
@@ -40,13 +41,16 @@ export const useCategoriesStore = create<CategoriesState>((set, get) => ({
       const created = await categoriesService.createCategory(input);
       // Recargar lista para asegurar sincronización y orden
       await get().fetchCategories();
-      toast.success('Categoría creada', `"${created.name}" fue agregada exitosamente.`);
+      toast.success(
+        t('categories.toasts.createSuccessTitle'),
+        t('categories.toasts.createSuccessMessage', { name: created.name })
+      );
       return created;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo crear la categoría.';
+        err instanceof Error ? err.message : t('categories.toasts.createErrorFallback');
       set({ error: message });
-      toast.error('Error al crear categoría', message);
+      toast.error(t('categories.toasts.createErrorTitle'), message);
       return null;
     } finally {
       set({ isLoading: false });
@@ -58,13 +62,16 @@ export const useCategoriesStore = create<CategoriesState>((set, get) => ({
     try {
       await categoriesService.updateCategory(id, input);
       await get().fetchCategories();
-      toast.success('Categoría actualizada', 'Los cambios fueron guardados.');
+      toast.success(
+        t('categories.toasts.updateSuccessTitle'),
+        t('categories.toasts.updateSuccessMessage')
+      );
       return true;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo actualizar la categoría.';
+        err instanceof Error ? err.message : t('categories.toasts.updateErrorFallback');
       set({ error: message });
-      toast.error('Error al actualizar', message);
+      toast.error(t('categories.toasts.updateErrorTitle'), message);
       return false;
     } finally {
       set({ isLoading: false });
@@ -87,8 +94,12 @@ export const useCategoriesStore = create<CategoriesState>((set, get) => ({
     try {
       await categoriesService.updateCategory(id, { isActive: newActiveState });
       toast.success(
-        newActiveState ? 'Categoría activada' : 'Categoría pausada',
-        `"${current.name}" ahora está ${newActiveState ? 'activa' : 'inactiva'}.`
+        newActiveState
+          ? t('categories.toasts.activatedTitle')
+          : t('categories.toasts.pausedTitle'),
+        newActiveState
+          ? t('categories.toasts.toggleMessageActive', { name: current.name })
+          : t('categories.toasts.toggleMessageInactive', { name: current.name })
       );
       return true;
     } catch (err: unknown) {
@@ -99,8 +110,8 @@ export const useCategoriesStore = create<CategoriesState>((set, get) => ({
         ),
       }));
       const message =
-        err instanceof Error ? err.message : 'No se pudo cambiar el estado.';
-      toast.error('Error', message);
+        err instanceof Error ? err.message : t('categories.toasts.toggleErrorFallback');
+      toast.error(t('categories.toasts.toggleErrorTitle'), message);
       return false;
     }
   },
@@ -115,15 +126,15 @@ export const useCategoriesStore = create<CategoriesState>((set, get) => ({
         categories: state.categories.filter((c) => c.id !== id),
       }));
       toast.success(
-        'Categoría eliminada',
-        target ? `"${target.name}" fue eliminada.` : undefined
+        t('categories.toasts.deleteSuccessTitle'),
+        target ? t('categories.toasts.deleteSuccessMessage', { name: target.name }) : undefined
       );
       return true;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo eliminar la categoría.';
+        err instanceof Error ? err.message : t('categories.toasts.deleteErrorFallback');
       set({ error: message });
-      toast.error('Error al eliminar', message);
+      toast.error(t('categories.toasts.deleteErrorTitle'), message);
       return false;
     } finally {
       set({ isLoading: false });

@@ -1,0 +1,374 @@
+{
+  "header": {
+    "title": "Catálogo Web & Combos",
+    "subtitle": "Administra qué perfumes de tu inventario se exhiben en la tienda web y crea sets de regalo irresistibles.",
+    "syncing": "Sincronizando...",
+    "viewStore": "Ver Tienda Online"
+  },
+  "tabs": {
+    "individual": "🧴 Fragancias Individuales",
+    "individualCount": "{{count}} en web",
+    "combos": "🎁 Creador de Combos & Sets",
+    "combosCount": "{{count}} activos",
+    "sections": "Secciones Web",
+    "sectionsCount": "{{count}} activas"
+  },
+  "individual": {
+    "searchPlaceholder": "Buscar por nombre, marca o código...",
+    "allCategories": "Todas las categorías",
+    "filterByCategoryPlaceholder": "Filtrar por categoría",
+    "visibility": {
+      "all": "Todos",
+      "published": "Publicados",
+      "hidden": "Ocultos"
+    },
+    "visibleCount": "{{published}} de {{total}} visibles en la web",
+    "filteringByCategory": "Filtrando por categoría:",
+    "clearFilterTooltip": "Quitar filtro",
+    "table": {
+      "product": "Producto & Frasco",
+      "stock": "Stock Físico",
+      "price": "Precio Tienda / Web",
+      "category": "Categoría Web",
+      "badge": "Etiqueta",
+      "published": "Publicado en Web",
+      "action": "Acción",
+      "changePhotoTooltip": "Clic para cambiar foto",
+      "units": "{{count}} un.",
+      "publishedTooltip": "Publicado en la web",
+      "physicalOnlyTooltip": "Solo en inventario físico",
+      "publishAriaLabel": "Publicar en tienda online",
+      "statusWeb": "Web",
+      "statusOff": "Off",
+      "editTooltip": "Editar ficha web",
+      "empty": "No se encontraron productos con ese filtro."
+    }
+  },
+  "combos": {
+    "metrics": {
+      "activeOnWeb": "Combos Activos en Web",
+      "ofTotal": "de {{total}}",
+      "avgSavings": "Ahorro Promocional Promedio",
+      "stockDeduction": "Descuento de Stock",
+      "atomicPerProduct": "Atómico por producto",
+      "deductsInventory": "Descuenta de inventario físico"
+    },
+    "header": {
+      "title": "Listado de Combos & Sets de Regalo",
+      "subtitle": "Los combos activos se publican directamente en la sección \"Regalos\" de la tienda online",
+      "createButton": "Crear Nuevo Combo"
+    },
+    "card": {
+      "contents": "Contenido ({{count}}):",
+      "activeTooltip": "Activo en web",
+      "pausedTooltip": "Pausado",
+      "toggleAriaLabel": "Activar combo en web",
+      "statusWeb": "Web",
+      "statusOff": "Off",
+      "editTooltip": "Editar combo",
+      "deleteTooltip": "Eliminar combo"
+    },
+    "loading": "Cargando combos promocionales...",
+    "emptyTitle": "Aún no tienes combos creados",
+    "emptySubtitle": "Haz clic en \"Crear Nuevo Combo\" para armar tu primer paquete.",
+    "deleteConfirm": {
+      "title": "¿Eliminar combo promocional?",
+      "description": "Esta acción eliminará el combo y dejará de exhibirse en la tienda online. No afecta el inventario de las fragancias individuales.",
+      "confirmButton": "Sí, eliminar",
+      "cancelButton": "Cancelar"
+    }
+  },
+  "comboModal": {
+    "createTitle": "Creador de Combos & Sets de Regalo",
+    "createSubtitle": "Arma paquetes promocionales con cálculo automático de existencias físicas y ahorro al cliente.",
+    "editTitle": "Editar Combo Promocional",
+    "editSubtitleWithTitle": "Modificando: \"{{title}}\"",
+    "editSubtitleFallback": "Ajusta los productos, el precio o la visibilidad del set.",
+    "closeAriaLabel": "Cerrar modal",
+    "basicInfo": {
+      "nameLabel": "Nombre del Combo *",
+      "namePlaceholder": "Ej. Duo Sensualité, Trio Árabe Imperial",
+      "kickerLabel": "Etiqueta / Kicker Superior",
+      "kickerPlaceholder": "Ej. ★ FAVORITO BOUTIQUE",
+      "descriptionLabel": "Descripción del Set (Opcional)",
+      "descriptionPlaceholder": "Ej. Incluye caja rígida de lujo con lazo satinado y tarjeta de dedicatoria de obsequio.",
+      "suggestions": {
+        "boutique": "★ FAVORITO BOUTIQUE",
+        "special": "🌸 EDICIÓN ESPECIAL",
+        "luxe": "✨ TENDENCIA LUXE"
+      }
+    },
+    "images": {
+      "title": "Fotos del Estuche / Set",
+      "counter": "{{current}} de {{max}}",
+      "subtitle": "La primera foto seleccionada se mostrará como portada",
+      "altPrefix": "Estuche combo {{index}}",
+      "coverBadge": "Portada",
+      "setCoverTooltip": "Establecer como portada",
+      "removeTooltip": "Eliminar foto",
+      "addPhoto": "+ Foto",
+      "photoNumber": "Foto {{number}}",
+      "uploading": "Subiendo fotos...",
+      "uploadMultiple": "Subir fotos desde el equipo (múltiples)",
+      "urlPlaceholder": "O pegar URL de imagen...",
+      "addButton": "Agregar",
+      "hint": "Sube hasta {{max}} fotografías del estuche, empaque de regalo y botellas para que los clientes puedan deslizar la galería en la tienda online."
+    },
+    "productSelector": {
+      "title": "Seleccionar Perfumes del Inventario *",
+      "subtitle": "El stock físico se descontará automáticamente de cada fragancia al registrarse la venta.",
+      "totalUnits": "{{count}} unidades en total",
+      "searchPlaceholder": "Buscar por fragancia, marca o referencia para añadir al combo...",
+      "stockLabel": "Stock:",
+      "units": "{{count}} un.",
+      "addButton": "Añadir",
+      "includedTitle": "Perfumes incluidos en este combo:",
+      "decreaseTooltip": "Disminuir",
+      "increaseTooltip": "Aumentar",
+      "removeTooltip": "Quitar del combo"
+    },
+    "pricing": {
+      "normalSumLabel": "Suma normal de los perfumes individuales:",
+      "promoPriceLabel": "Precio Promocional que decides *",
+      "promoPriceHint": "El precio final que verá la clienta en la tienda web",
+      "promoPricePlaceholder": "Ej. 305.000",
+      "savingsLabel": "Beneficio del combo (Ahorro para la clienta):",
+      "discountBadge": "-{{percent}}% OFF"
+    },
+    "publish": {
+      "title": "Publicar Combo en la Web",
+      "activeDesc": "Visible inmediatamente en la sección de Sets & Regalos",
+      "pausedDesc": "Permanecerá pausado hasta que lo actives",
+      "ariaLabel": "Publicar combo en la web",
+      "statusActive": "Activo en Web",
+      "statusPaused": "Pausado"
+    },
+    "footer": {
+      "cancelButton": "Cancelar",
+      "createSubmit": "Guardar Combo en Catálogo",
+      "editSubmit": "Guardar Cambios del Combo"
+    },
+    "defaultDescription": "Incluye: {{items}} en estuche rígido con dedicatoria."
+  },
+  "editProductModal": {
+    "title": "Ficha Web del Producto",
+    "closeAriaLabel": "Cerrar modal",
+    "gallery": {
+      "title": "Galería de Fotos del Perfume ({{current}}/{{max}})",
+      "subtitle": "La primera foto es la principal",
+      "photoAlt": "Foto {{index}}",
+      "coverBadge": "Portada",
+      "setPrimaryTooltip": "Establecer como foto principal",
+      "primaryButton": "Principal",
+      "removeTooltip": "Quitar foto",
+      "uploadingShort": "Subiendo...",
+      "addPhoto": "+ Foto",
+      "photoNumber": "Foto {{number}}",
+      "uploadingLong": "Cargando fotos...",
+      "uploadMultiple": "Subir fotos desde equipo (múltiples)",
+      "urlPlaceholder": "O pegar URL de imagen...",
+      "addButton": "Agregar"
+    },
+    "pricing": {
+      "inventoryPriceLabel": "Precio de Inventario (Fijo)",
+      "webPriceLabel": "Precio Especial Web (Opcional)",
+      "webPricePlaceholder": "Ej. {{price}}",
+      "webPriceHint": "Si lo dejas vacío, usará el precio de tienda."
+    },
+    "category": {
+      "label": "Categoría Web",
+      "placeholder": "Seleccionar categoría de la base de datos"
+    },
+    "badge": {
+      "label": "Etiqueta Destacada (Opcional)",
+      "options": {
+        "Ninguno": "Ninguno",
+        "Más Vendido": "Más Vendido",
+        "Tendencia": "Tendencia",
+        "Exclusivo": "Exclusivo",
+        "Favorito": "Favorito"
+      }
+    },
+    "description": {
+      "sectionTitle": "Descripción en la Tienda Web",
+      "titleLabel": "Título",
+      "titlePlaceholder": "Ej: Pirámide Olfativa & Fijación, Descripción, Notas...",
+      "bodyLabel": "Descripción",
+      "bodyPlaceholder": "Escribe libremente la descripción, notas olfativas, ocasión de uso o detalles del producto..."
+    },
+    "visibility": {
+      "title": "Publicar en Tienda Online",
+      "visibleDesc": "Visible para los clientes en la web",
+      "hiddenDesc": "Solo visible en caja / tienda física",
+      "ariaLabel": "Publicar en tienda online"
+    },
+    "footer": {
+      "cancelButton": "Cancelar",
+      "saveButton": "Guardar Ficha Web"
+    }
+  },
+  "sections": {
+    "header": {
+      "title": "Secciones Personalizadas de la Web",
+      "subtitle": "Crea secciones como Remates, Niños o campañas especiales para mostrar en el Header y la Portada.",
+      "createButton": "Crear Sección"
+    },
+    "overflowNotice": "Tienes {{count}} secciones activas en el Header. Si superan el ancho de la pantalla, la barra activará desplazamiento suave automático y scroll táctil para que nunca se solapen.",
+    "emptyTitle": "Aún no has creado secciones personalizadas",
+    "emptySubtitle": "Puedes crear una sección de Remates para liquidar mercadería o una de Perfumes para Niños con un par de clics.",
+    "emptyButton": "Crear mi primera sección",
+    "filterModes": {
+      "MANUAL": "Selección manual",
+      "CATEGORY": "Por categoría",
+      "DISCOUNT": "Ofertas / Remates"
+    },
+    "card": {
+      "toggleAriaLabel": "Activar o pausar {{title}}",
+      "productSingular": "producto",
+      "productPlural": "productos",
+      "badgeHeader": "Header",
+      "badgeHome": "Portada",
+      "editButton": "Editar",
+      "deleteTooltip": "Eliminar sección"
+    },
+    "deleteConfirm": "¿Seguro que deseas eliminar la sección \"{{title}}\"?"
+  },
+  "sectionModal": {
+    "editTitle": "Editar Sección Web",
+    "createTitle": "Crear Nueva Sección Web",
+    "subtitle": "Crea colecciones dinámicas como Remates, Niños, Novedades o campañas especiales.",
+    "closeAriaLabel": "Cerrar modal",
+    "cancelButton": "Cancelar",
+    "saveButton": "Guardar Cambios",
+    "createButton": "Crear Sección",
+    "fields": {
+      "titleLabel": "Nombre de la Sección *",
+      "titlePlaceholder": "Ej: Zona de Remates, Perfumes para Niños...",
+      "titleRequired": "El nombre de la sección es obligatorio",
+      "titleMinLength": "Mínimo 2 caracteres",
+      "kickerLabel": "Etiqueta superior (Opcional)",
+      "kickerPlaceholder": "Ej: LIQUIDACIÓN EXCLUSIVA",
+      "orderLabel": "Orden",
+      "orderHelper": "1: Combos · 2: Individuales",
+      "subtitleLabel": "Subtítulo / Descripción corta (Opcional)",
+      "subtitlePlaceholder": "Ej: Aprovecha precios especiales por tiempo limitado",
+      "iconLabel": "Ícono de la Sección",
+      "icons": {
+        "none": "Ninguno",
+        "sparkles": "Destacado",
+        "flame": "Remate",
+        "tag": "Oferta",
+        "percent": "Descuento",
+        "gift": "Regalo",
+        "baby": "Niños",
+        "star": "Top",
+        "heart": "Favoritos"
+      },
+      "filterModeLabel": "¿Cómo se llena esta sección?",
+      "filterModeOptions": {
+        "MANUAL": {
+          "title": "Selección Manual",
+          "description": "Eliges exactamente qué productos entran en esta sección."
+        },
+        "CATEGORY": {
+          "title": "Por Categoría",
+          "description": "Se llena automáticamente con los productos de una categoría."
+        },
+        "DISCOUNT": {
+          "title": "En Oferta / Remate",
+          "description": "Agrupa todos los productos con Precio Especial Web menor al normal."
+        }
+      },
+      "showInHeaderTitle": "Mostrar botón en el Header",
+      "showInHeaderDesc": "Aparece en la barra de navegación junto a Combos e Individuales (con desplazamiento automático si hay muchas).",
+      "showInHomeTitle": "Mostrar bloque en la Portada (Home)",
+      "showInHomeDesc": "Exhibe una grilla de productos de esta sección en la página principal.",
+      "isActiveTitle": "Sección Activa",
+      "isActiveDesc": "Puedes pausarla cuando termine una campaña sin borrarla."
+    },
+    "picker": {
+      "categoryTitle": "Categoría Vinculada",
+      "categorySelectLabel": "Selecciona la categoría que alimentará esta sección",
+      "categoryPlaceholder": "Ej: Niños, Femenino, Árabe...",
+      "categorySummary": "Actualmente hay {{count}} productos publicados en la categoría {{category}}. Cualquier nuevo perfume que asignes a esta categoría aparecerá automáticamente.",
+      "categoryEmptyHint": "Elige una categoría para cargar automáticamente todos sus productos visibles en la web.",
+      "discountTitle": "Modo Automático de Remates / Ofertas",
+      "discountDesc": "Esta sección reunirá automáticamente todos los productos publicados cuyo Precio Especial Web sea menor al Precio de Inventario.",
+      "discountCount": "{{count}} productos en oferta coinciden actualmente.",
+      "manualTitle": "Productos de la Sección",
+      "selectedCount": "{{count}} seleccionados",
+      "searchPlaceholder": "Buscar perfume por nombre, marca o código...",
+      "hiddenOnWebTag": "(Oculto en web)",
+      "emptySearch": "No se encontraron productos con esa búsqueda."
+    }
+  },
+  "toasts": {
+    "syncErrorFallback": "Error al sincronizar catálogo web.",
+    "loadProductsFallback": "Error al cargar productos.",
+    "loadCombosTitle": "Error al cargar combos",
+    "loadCombosFallback": "Error al cargar combos promocionales.",
+    "loadSectionsFallback": "Error al cargar secciones web.",
+    "sectionCreatedTitle": "Sección Creada",
+    "sectionCreatedMessage": "\"{{title}}\" se publicó correctamente.",
+    "sectionCreateErrorTitle": "Error al crear sección",
+    "sectionCreateErrorFallback": "No se pudo crear la sección.",
+    "sectionUpdatedTitle": "Sección Actualizada",
+    "sectionUpdatedMessage": "\"{{title}}\" se guardó correctamente.",
+    "sectionUpdateErrorTitle": "Error al actualizar",
+    "sectionUpdateErrorFallback": "No se pudo actualizar la sección.",
+    "sectionActivatedTitle": "Sección Activada",
+    "sectionActivatedMessage": "\"{{title}}\" ahora es visible.",
+    "sectionPausedTitle": "Sección Pausada",
+    "sectionPausedMessage": "\"{{title}}\" se ocultó temporalmente.",
+    "sectionToggleErrorTitle": "Error",
+    "sectionToggleErrorFallback": "No se pudo cambiar el estado.",
+    "sectionDeletedTitle": "Sección Eliminada",
+    "sectionDeletedMessage": "\"{{title}}\" fue eliminada.",
+    "sectionDeletedFallback": "Sección eliminada.",
+    "sectionDeleteErrorTitle": "Error al eliminar",
+    "sectionDeleteErrorFallback": "No se pudo eliminar la sección.",
+    "productPublishedTitle": "Producto Publicado",
+    "productPublishedMessage": "\"{{name}}\" ahora es visible en la tienda web.",
+    "productHiddenTitle": "Producto Ocultado",
+    "productHiddenMessage": "\"{{name}}\" ya no se mostrará en la tienda web.",
+    "productVisibilityErrorTitle": "Error",
+    "productVisibilityErrorFallback": "No se pudo actualizar visibilidad.",
+    "productUpdatedTitle": "Producto Actualizado",
+    "productUpdatedMessage": "Los cambios se guardaron en la ficha web.",
+    "productUpdateErrorTitle": "Error",
+    "productUpdateErrorFallback": "No se pudo actualizar el producto.",
+    "comboActivatedTitle": "Combo Activado",
+    "comboActivatedMessage": "\"{{title}}\" publicado en la web.",
+    "comboPausedTitle": "Combo Pausado",
+    "comboPausedMessage": "\"{{title}}\" fue pausado temporalmente.",
+    "comboToggleErrorTitle": "Error",
+    "comboToggleErrorFallback": "No se pudo cambiar el estado del combo.",
+    "comboCreatedTitle": "Combo Creado",
+    "comboCreatedMessage": "\"{{title}}\" se guardó en la base de datos con éxito.",
+    "comboCreateErrorTitle": "Error al crear combo",
+    "comboCreateErrorFallback": "No se pudo crear el combo.",
+    "comboUpdatedTitle": "Combo Actualizado",
+    "comboUpdatedMessage": "\"{{title}}\" se guardó con éxito.",
+    "comboUpdateErrorTitle": "Error al actualizar combo",
+    "comboUpdateErrorFallback": "No se pudo actualizar el combo.",
+    "comboDeletedTitle": "Combo Eliminado",
+    "comboDeletedMessage": "\"{{title}}\" fue eliminado.",
+    "comboDeletedFallback": "Combo eliminado con éxito.",
+    "comboDeleteErrorTitle": "Error al eliminar",
+    "comboDeleteErrorFallback": "No se pudo eliminar el combo.",
+    "imageLimitTitle": "Límite alcanzado",
+    "comboImageLimitMessage": "Máximo {{max}} imágenes por combo.",
+    "productImageLimitMessage": "Máximo {{max}} imágenes por producto.",
+    "photosUploadedTitle": "Fotos subidas",
+    "photosUploadedMessage": "Se cargaron {{count}} imagen(es) con éxito.",
+    "uploadErrorTitle": "Error al subir",
+    "uploadErrorFallback": "Error al subir una o más imágenes.",
+    "primaryPhotoUpdatedTitle": "Foto principal actualizada",
+    "primaryPhotoUpdatedMessage": "La imagen seleccionada ahora es la portada.",
+    "imageUploadedTitle": "Imagen subida",
+    "comboCaseUploadedMessage": "La foto del estuche se cargó exitosamente.",
+    "comboPhotoUploadedMessage": "La foto del combo se cargó exitosamente.",
+    "imageUploadErrorTitle": "Error al subir imagen",
+    "imageUploadErrorFallback": "Error al subir la imagen al servidor."
+  }
+}

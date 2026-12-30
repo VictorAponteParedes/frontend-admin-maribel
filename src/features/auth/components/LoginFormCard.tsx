@@ -2,6 +2,8 @@ import React from 'react';
 import { Control } from 'react-hook-form';
 import { User, Lock, Eye, EyeOff, ArrowRight, Globe } from 'lucide-react';
 import { Button, ControlledInput } from '@/components/ui';
+import { useTranslation } from '@/locale';
+import { useAppConfigStore } from '@/store/useAppConfigStore';
 import { LoginFormData } from '../types/auth.types';
 
 export interface LoginFormCardProps {
@@ -27,28 +29,35 @@ export const LoginFormCard: React.FC<LoginFormCardProps> = ({
   onForgotPassword,
   onSubmit,
 }) => {
+  const { t } = useTranslation('auth');
+  const { language, changeLanguage } = useAppConfigStore();
+
+  const toggleLanguage = () => {
+    changeLanguage(language === 'es' ? 'en' : 'es');
+  };
+
   return (
     <div className="md:col-span-7 bg-white p-8 lg:p-12 flex flex-col justify-between">
       <div>
         {/* Fila Superior: Acceso Seguro & Badge Sistema Activo */}
         <div className="flex items-center justify-between gap-3">
           <span className="text-[10px] font-bold tracking-[0.18em] text-stone-400 uppercase select-none">
-            ACCESO SEGURO
+            {t('form.secureAccess')}
           </span>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-[11px] font-medium shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Sistema Activo</span>
+            <span>{t('form.systemActive')}</span>
           </div>
         </div>
 
         {/* Encabezado del Formulario */}
         <div className="mt-6 mb-6">
           <h2 className="text-3xl font-serif font-bold text-stone-900 tracking-tight">
-            Iniciar Sesión
+            {t('form.title')}
           </h2>
           <div className="text-xs text-stone-500 mt-2 flex flex-wrap items-center gap-1.5">
-            <span>¿Aún no tienes acceso?</span>
+            <span>{t('form.noAccessYet')}</span>
             <Button
               type="button"
               variant="ghost"
@@ -56,7 +65,7 @@ export const LoginFormCard: React.FC<LoginFormCardProps> = ({
               onClick={onSupportClick}
               className="font-semibold text-maribel-700 hover:text-maribel-800 p-0 h-auto"
             >
-              Solicitar credenciales a soporte
+              {t('form.requestCredentials')}
             </Button>
           </div>
         </div>
@@ -68,16 +77,16 @@ export const LoginFormCard: React.FC<LoginFormCardProps> = ({
             control={control}
             name="email"
             type="email"
-            label="USUARIO O CORREO ELECTRÓNICO"
+            label={t('form.emailLabel')}
             labelClassName="text-[10px] font-bold text-stone-600 tracking-wider uppercase"
-            placeholder="ej: usuario@maribelregalos.com"
+            placeholder={t('form.emailPlaceholder')}
             autoComplete="off"
             leftIcon={<User className="w-4 h-4 text-stone-400" />}
             rules={{
-              required: 'El correo electrónico es obligatorio',
+              required: t('validation.emailRequired'),
               pattern: {
                 value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: 'Ingresa un correo electrónico válido',
+                message: t('validation.emailInvalid'),
               },
             }}
           />
@@ -87,9 +96,9 @@ export const LoginFormCard: React.FC<LoginFormCardProps> = ({
             control={control}
             name="password"
             type={showPassword ? 'text' : 'password'}
-            label="CONTRASEÑA"
+            label={t('form.passwordLabel')}
             labelClassName="text-[10px] font-bold text-stone-600 tracking-wider uppercase"
-            placeholder="Ingresa tu contraseña..."
+            placeholder={t('form.passwordPlaceholder')}
             autoComplete="new-password"
             leftIcon={<Lock className="w-4 h-4 text-stone-400" />}
             rightIcon={
@@ -101,10 +110,10 @@ export const LoginFormCard: React.FC<LoginFormCardProps> = ({
             }
             onRightIconClick={onToggleShowPassword}
             rules={{
-              required: 'La contraseña es obligatoria',
+              required: t('validation.passwordRequired'),
               minLength: {
                 value: 6,
-                message: 'Mínimo 6 caracteres',
+                message: t('validation.passwordMinLength'),
               },
             }}
           />
@@ -118,7 +127,7 @@ export const LoginFormCard: React.FC<LoginFormCardProps> = ({
                 onChange={(e) => onToggleRememberMe(e.target.checked)}
                 className="w-4 h-4 rounded text-maribel-700 accent-maribel-700 focus:ring-maribel-600 border-stone-300 cursor-pointer"
               />
-              <span className="font-medium text-stone-700">Recordar sesión</span>
+              <span className="font-medium text-stone-700">{t('form.rememberMe')}</span>
             </label>
 
             <Button
@@ -128,7 +137,7 @@ export const LoginFormCard: React.FC<LoginFormCardProps> = ({
               onClick={onForgotPassword}
               className="text-stone-500 hover:text-stone-800 p-0 h-auto font-medium"
             >
-              ¿Olvidaste tu contraseña?
+              {t('form.forgotPassword')}
             </Button>
           </div>
 
@@ -141,7 +150,7 @@ export const LoginFormCard: React.FC<LoginFormCardProps> = ({
               isLoading={isLoading}
               className="w-full justify-center bg-maribel-900 hover:bg-maribel-950 text-white rounded-xl py-3.5 shadow-md shadow-maribel-950/20 active:scale-[0.99] transition-all"
             >
-              <span>Ingresar al Sistema</span>
+              <span>{t('form.submitButton')}</span>
               <ArrowRight className="w-4 h-4 ml-1.5" />
             </Button>
           </div>
@@ -153,10 +162,12 @@ export const LoginFormCard: React.FC<LoginFormCardProps> = ({
         <div className="flex items-center gap-4">
           <button
             type="button"
-            className="flex items-center gap-1.5 hover:text-stone-600 transition-colors"
+            onClick={toggleLanguage}
+            title={t('form.switchLanguageTitle')}
+            className="flex items-center gap-1.5 hover:text-stone-600 transition-colors cursor-pointer"
           >
             <Globe className="w-3.5 h-3.5" />
-            <span>Español (ES)</span>
+            <span>{t('form.languageLabel')}</span>
           </button>
           <span>•</span>
           <button
@@ -164,11 +175,11 @@ export const LoginFormCard: React.FC<LoginFormCardProps> = ({
             onClick={onSupportClick}
             className="hover:text-stone-600 transition-colors"
           >
-            Centro de Ayuda
+            {t('form.helpCenter')}
           </button>
         </div>
 
-        <span className="font-mono text-stone-400">Maribel Backoffice v2.4</span>
+        <span className="font-mono text-stone-400">{t('form.version')}</span>
       </div>
     </div>
   );

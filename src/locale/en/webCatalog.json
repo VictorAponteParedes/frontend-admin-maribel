@@ -1,0 +1,374 @@
+{
+  "header": {
+    "title": "Web Catalog & Combos",
+    "subtitle": "Manage which perfumes from your inventory appear in the online store and create irresistible gift sets.",
+    "syncing": "Syncing...",
+    "viewStore": "View Online Store"
+  },
+  "tabs": {
+    "individual": "🧴 Individual Fragrances",
+    "individualCount": "{{count}} on web",
+    "combos": "🎁 Combos & Gift Sets",
+    "combosCount": "{{count}} active",
+    "sections": "Web Sections",
+    "sectionsCount": "{{count}} active"
+  },
+  "individual": {
+    "searchPlaceholder": "Search by name, brand, or code...",
+    "allCategories": "All categories",
+    "filterByCategoryPlaceholder": "Filter by category",
+    "visibility": {
+      "all": "All",
+      "published": "Published",
+      "hidden": "Hidden"
+    },
+    "visibleCount": "{{published}} of {{total}} visible on web",
+    "filteringByCategory": "Filtering by category:",
+    "clearFilterTooltip": "Clear filter",
+    "table": {
+      "product": "Product & Bottle",
+      "stock": "Physical Stock",
+      "price": "Store / Web Price",
+      "category": "Web Category",
+      "badge": "Badge",
+      "published": "Published on Web",
+      "action": "Action",
+      "changePhotoTooltip": "Click to change photo",
+      "units": "{{count}} pcs",
+      "publishedTooltip": "Published on web",
+      "physicalOnlyTooltip": "Physical inventory only",
+      "publishAriaLabel": "Publish to online store",
+      "statusWeb": "Web",
+      "statusOff": "Off",
+      "editTooltip": "Edit web listing",
+      "empty": "No products found matching this filter."
+    }
+  },
+  "combos": {
+    "metrics": {
+      "activeOnWeb": "Active Combos on Web",
+      "ofTotal": "of {{total}}",
+      "avgSavings": "Average Promo Savings",
+      "stockDeduction": "Stock Deduction",
+      "atomicPerProduct": "Atomic per product",
+      "deductsInventory": "Deducts from physical inventory"
+    },
+    "header": {
+      "title": "Combos & Gift Sets List",
+      "subtitle": "Active combos are published directly in the \"Gifts\" section of the online store",
+      "createButton": "Create New Combo"
+    },
+    "card": {
+      "contents": "Contents ({{count}}):",
+      "activeTooltip": "Active on web",
+      "pausedTooltip": "Paused",
+      "toggleAriaLabel": "Toggle combo on web",
+      "statusWeb": "Web",
+      "statusOff": "Off",
+      "editTooltip": "Edit combo",
+      "deleteTooltip": "Delete combo"
+    },
+    "loading": "Loading promotional combos...",
+    "emptyTitle": "You haven't created any combos yet",
+    "emptySubtitle": "Click \"Create New Combo\" to build your first gift set.",
+    "deleteConfirm": {
+      "title": "Delete promotional combo?",
+      "description": "This action will delete the combo and remove it from the online store. Individual fragrance inventory will not be affected.",
+      "confirmButton": "Yes, delete",
+      "cancelButton": "Cancel"
+    }
+  },
+  "comboModal": {
+    "createTitle": "Combos & Gift Sets Builder",
+    "createSubtitle": "Build promotional bundles with automatic physical stock calculation and customer savings.",
+    "editTitle": "Edit Promotional Combo",
+    "editSubtitleWithTitle": "Editing: \"{{title}}\"",
+    "editSubtitleFallback": "Adjust the products, price, or visibility of the set.",
+    "closeAriaLabel": "Close modal",
+    "basicInfo": {
+      "nameLabel": "Combo Name *",
+      "namePlaceholder": "e.g. Duo Sensualité, Imperial Arabic Trio",
+      "kickerLabel": "Top Tag / Kicker",
+      "kickerPlaceholder": "e.g. ★ BOUTIQUE FAVORITE",
+      "descriptionLabel": "Set Description (Optional)",
+      "descriptionPlaceholder": "e.g. Includes luxury rigid box with satin ribbon and complimentary gift card.",
+      "suggestions": {
+        "boutique": "★ BOUTIQUE FAVORITE",
+        "special": "🌸 SPECIAL EDITION",
+        "luxe": "✨ LUXE TRENDING"
+      }
+    },
+    "images": {
+      "title": "Gift Box / Set Photos",
+      "counter": "{{current}} of {{max}}",
+      "subtitle": "The first selected photo will be shown as the cover",
+      "altPrefix": "Combo box {{index}}",
+      "coverBadge": "Cover",
+      "setCoverTooltip": "Set as cover",
+      "removeTooltip": "Remove photo",
+      "addPhoto": "+ Photo",
+      "photoNumber": "Photo {{number}}",
+      "uploading": "Uploading photos...",
+      "uploadMultiple": "Upload photos from device (multiple)",
+      "urlPlaceholder": "Or paste image URL...",
+      "addButton": "Add",
+      "hint": "Upload up to {{max}} photos of the box, gift wrapping, and bottles so customers can browse the gallery in the online store."
+    },
+    "productSelector": {
+      "title": "Select Perfumes from Inventory *",
+      "subtitle": "Physical stock will be automatically deducted from each fragrance when a sale is recorded.",
+      "totalUnits": "{{count}} total units",
+      "searchPlaceholder": "Search by fragrance, brand, or code to add to combo...",
+      "stockLabel": "Stock:",
+      "units": "{{count}} pcs",
+      "addButton": "Add",
+      "includedTitle": "Perfumes included in this combo:",
+      "decreaseTooltip": "Decrease",
+      "increaseTooltip": "Increase",
+      "removeTooltip": "Remove from combo"
+    },
+    "pricing": {
+      "normalSumLabel": "Regular sum of individual perfumes:",
+      "promoPriceLabel": "Promotional Price You Set *",
+      "promoPriceHint": "The final price customers will see in the online store",
+      "promoPricePlaceholder": "e.g. 305.000",
+      "savingsLabel": "Combo benefit (Customer savings):",
+      "discountBadge": "-{{percent}}% OFF"
+    },
+    "publish": {
+      "title": "Publish Combo on Web",
+      "activeDesc": "Immediately visible in the Sets & Gifts section",
+      "pausedDesc": "Will remain paused until you enable it",
+      "ariaLabel": "Publish combo on web",
+      "statusActive": "Active on Web",
+      "statusPaused": "Paused"
+    },
+    "footer": {
+      "cancelButton": "Cancel",
+      "createSubmit": "Save Combo to Catalog",
+      "editSubmit": "Save Combo Changes"
+    },
+    "defaultDescription": "Includes: {{items}} in a luxury gift box with card."
+  },
+  "editProductModal": {
+    "title": "Product Web Listing",
+    "closeAriaLabel": "Close modal",
+    "gallery": {
+      "title": "Perfume Photo Gallery ({{current}}/{{max}})",
+      "subtitle": "The first photo is the main cover",
+      "photoAlt": "Photo {{index}}",
+      "coverBadge": "Cover",
+      "setPrimaryTooltip": "Set as main photo",
+      "primaryButton": "Main",
+      "removeTooltip": "Remove photo",
+      "uploadingShort": "Uploading...",
+      "addPhoto": "+ Photo",
+      "photoNumber": "Photo {{number}}",
+      "uploadingLong": "Uploading photos...",
+      "uploadMultiple": "Upload photos from device (multiple)",
+      "urlPlaceholder": "Or paste image URL...",
+      "addButton": "Add"
+    },
+    "pricing": {
+      "inventoryPriceLabel": "Inventory Price (Fixed)",
+      "webPriceLabel": "Special Web Price (Optional)",
+      "webPricePlaceholder": "e.g. {{price}}",
+      "webPriceHint": "If left empty, the regular store price will be used."
+    },
+    "category": {
+      "label": "Web Category",
+      "placeholder": "Select category from database"
+    },
+    "badge": {
+      "label": "Featured Badge (Optional)",
+      "options": {
+        "Ninguno": "None",
+        "Más Vendido": "Best Seller",
+        "Tendencia": "Trending",
+        "Exclusivo": "Exclusive",
+        "Favorito": "Favorite"
+      }
+    },
+    "description": {
+      "sectionTitle": "Online Store Description",
+      "titleLabel": "Title",
+      "titlePlaceholder": "e.g. Olfactory Pyramid & Longevity, Description, Notes...",
+      "bodyLabel": "Description",
+      "bodyPlaceholder": "Write the product description, olfactory notes, occasion, or details..."
+    },
+    "visibility": {
+      "title": "Publish to Online Store",
+      "visibleDesc": "Visible to customers on the website",
+      "hiddenDesc": "Only visible at POS / physical store",
+      "ariaLabel": "Publish to online store"
+    },
+    "footer": {
+      "cancelButton": "Cancel",
+      "saveButton": "Save Web Listing"
+    }
+  },
+  "sections": {
+    "header": {
+      "title": "Custom Web Sections",
+      "subtitle": "Create sections like Clearance, Kids, or special campaigns to display in the Header and Home page.",
+      "createButton": "Create Section"
+    },
+    "overflowNotice": "You have {{count}} active sections in the Header. If they exceed the screen width, the bar will automatically enable smooth touch scrolling so they never overlap.",
+    "emptyTitle": "You haven't created any custom sections yet",
+    "emptySubtitle": "You can create a Clearance section to move stock or a Kids Perfumes section in just a couple of clicks.",
+    "emptyButton": "Create my first section",
+    "filterModes": {
+      "MANUAL": "Manual selection",
+      "CATEGORY": "By category",
+      "DISCOUNT": "Offers / Clearance"
+    },
+    "card": {
+      "toggleAriaLabel": "Enable or pause {{title}}",
+      "productSingular": "product",
+      "productPlural": "products",
+      "badgeHeader": "Header",
+      "badgeHome": "Home",
+      "editButton": "Edit",
+      "deleteTooltip": "Delete section"
+    },
+    "deleteConfirm": "Are you sure you want to delete the section \"{{title}}\"?"
+  },
+  "sectionModal": {
+    "editTitle": "Edit Web Section",
+    "createTitle": "Create New Web Section",
+    "subtitle": "Create dynamic collections like Clearance, Kids, New Arrivals, or special campaigns.",
+    "closeAriaLabel": "Close modal",
+    "cancelButton": "Cancel",
+    "saveButton": "Save Changes",
+    "createButton": "Create Section",
+    "fields": {
+      "titleLabel": "Section Name *",
+      "titlePlaceholder": "e.g. Clearance Zone, Kids Perfumes...",
+      "titleRequired": "Section name is required",
+      "titleMinLength": "Minimum 2 characters",
+      "kickerLabel": "Top Label (Optional)",
+      "kickerPlaceholder": "e.g. EXCLUSIVE CLEARANCE",
+      "orderLabel": "Order",
+      "orderHelper": "1: Combos · 2: Individuals",
+      "subtitleLabel": "Subtitle / Short Description (Optional)",
+      "subtitlePlaceholder": "e.g. Enjoy special prices for a limited time",
+      "iconLabel": "Section Icon",
+      "icons": {
+        "none": "None",
+        "sparkles": "Featured",
+        "flame": "Clearance",
+        "tag": "Offer",
+        "percent": "Discount",
+        "gift": "Gift",
+        "baby": "Kids",
+        "star": "Top",
+        "heart": "Favorites"
+      },
+      "filterModeLabel": "How is this section populated?",
+      "filterModeOptions": {
+        "MANUAL": {
+          "title": "Manual Selection",
+          "description": "Choose exactly which products belong to this section."
+        },
+        "CATEGORY": {
+          "title": "By Category",
+          "description": "Automatically populated with products from a category."
+        },
+        "DISCOUNT": {
+          "title": "On Sale / Clearance",
+          "description": "Groups all products with a Special Web Price lower than regular price."
+        }
+      },
+      "showInHeaderTitle": "Show button in Header",
+      "showInHeaderDesc": "Appears in the navigation bar next to Combos and Individuals (auto-scrolls if there are many).",
+      "showInHomeTitle": "Show block on Home page",
+      "showInHomeDesc": "Displays a product grid for this section on the main page.",
+      "isActiveTitle": "Active Section",
+      "isActiveDesc": "You can pause it when a campaign ends without deleting it."
+    },
+    "picker": {
+      "categoryTitle": "Linked Category",
+      "categorySelectLabel": "Select the category that will feed this section",
+      "categoryPlaceholder": "e.g. Kids, Women, Arabic...",
+      "categorySummary": "There are currently {{count}} published products in the {{category}} category. Any new perfume assigned to this category will appear automatically.",
+      "categoryEmptyHint": "Choose a category to automatically load all its web-visible products.",
+      "discountTitle": "Automatic Clearance / Offers Mode",
+      "discountDesc": "This section will automatically gather all published products whose Special Web Price is lower than the Inventory Price.",
+      "discountCount": "{{count}} discounted products currently match.",
+      "manualTitle": "Section Products",
+      "selectedCount": "{{count}} selected",
+      "searchPlaceholder": "Search perfume by name, brand, or code...",
+      "hiddenOnWebTag": "(Hidden on web)",
+      "emptySearch": "No products found matching that search."
+    }
+  },
+  "toasts": {
+    "syncErrorFallback": "Error syncing web catalog.",
+    "loadProductsFallback": "Error loading products.",
+    "loadCombosTitle": "Error loading combos",
+    "loadCombosFallback": "Error loading promotional combos.",
+    "loadSectionsFallback": "Error loading web sections.",
+    "sectionCreatedTitle": "Section Created",
+    "sectionCreatedMessage": "\"{{title}}\" was published successfully.",
+    "sectionCreateErrorTitle": "Error creating section",
+    "sectionCreateErrorFallback": "Could not create the section.",
+    "sectionUpdatedTitle": "Section Updated",
+    "sectionUpdatedMessage": "\"{{title}}\" was saved successfully.",
+    "sectionUpdateErrorTitle": "Error updating",
+    "sectionUpdateErrorFallback": "Could not update the section.",
+    "sectionActivatedTitle": "Section Enabled",
+    "sectionActivatedMessage": "\"{{title}}\" is now visible.",
+    "sectionPausedTitle": "Section Paused",
+    "sectionPausedMessage": "\"{{title}}\" was temporarily hidden.",
+    "sectionToggleErrorTitle": "Error",
+    "sectionToggleErrorFallback": "Could not change status.",
+    "sectionDeletedTitle": "Section Deleted",
+    "sectionDeletedMessage": "\"{{title}}\" was deleted.",
+    "sectionDeletedFallback": "Section deleted.",
+    "sectionDeleteErrorTitle": "Error deleting",
+    "sectionDeleteErrorFallback": "Could not delete the section.",
+    "productPublishedTitle": "Product Published",
+    "productPublishedMessage": "\"{{name}}\" is now visible in the online store.",
+    "productHiddenTitle": "Product Hidden",
+    "productHiddenMessage": "\"{{name}}\" will no longer be shown in the online store.",
+    "productVisibilityErrorTitle": "Error",
+    "productVisibilityErrorFallback": "Could not update visibility.",
+    "productUpdatedTitle": "Product Updated",
+    "productUpdatedMessage": "Changes were saved to the web listing.",
+    "productUpdateErrorTitle": "Error",
+    "productUpdateErrorFallback": "Could not update the product.",
+    "comboActivatedTitle": "Combo Enabled",
+    "comboActivatedMessage": "\"{{title}}\" published on web.",
+    "comboPausedTitle": "Combo Paused",
+    "comboPausedMessage": "\"{{title}}\" was temporarily paused.",
+    "comboToggleErrorTitle": "Error",
+    "comboToggleErrorFallback": "Could not change combo status.",
+    "comboCreatedTitle": "Combo Created",
+    "comboCreatedMessage": "\"{{title}}\" was saved successfully.",
+    "comboCreateErrorTitle": "Error creating combo",
+    "comboCreateErrorFallback": "Could not create the combo.",
+    "comboUpdatedTitle": "Combo Updated",
+    "comboUpdatedMessage": "\"{{title}}\" was saved successfully.",
+    "comboUpdateErrorTitle": "Error updating combo",
+    "comboUpdateErrorFallback": "Could not update the combo.",
+    "comboDeletedTitle": "Combo Deleted",
+    "comboDeletedMessage": "\"{{title}}\" was deleted.",
+    "comboDeletedFallback": "Combo deleted successfully.",
+    "comboDeleteErrorTitle": "Error deleting",
+    "comboDeleteErrorFallback": "Could not delete the combo.",
+    "imageLimitTitle": "Limit reached",
+    "comboImageLimitMessage": "Maximum {{max}} images per combo.",
+    "productImageLimitMessage": "Maximum {{max}} images per product.",
+    "photosUploadedTitle": "Photos uploaded",
+    "photosUploadedMessage": "{{count}} image(s) uploaded successfully.",
+    "uploadErrorTitle": "Upload error",
+    "uploadErrorFallback": "Error uploading one or more images.",
+    "primaryPhotoUpdatedTitle": "Main photo updated",
+    "primaryPhotoUpdatedMessage": "The selected image is now the cover.",
+    "imageUploadedTitle": "Image uploaded",
+    "comboCaseUploadedMessage": "The gift box photo was uploaded successfully.",
+    "comboPhotoUploadedMessage": "The combo photo was uploaded successfully.",
+    "imageUploadErrorTitle": "Error uploading image",
+    "imageUploadErrorFallback": "Error uploading image to the server."
+  }
+}

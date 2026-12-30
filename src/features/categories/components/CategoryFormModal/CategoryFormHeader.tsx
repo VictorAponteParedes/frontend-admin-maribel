@@ -1,6 +1,7 @@
 import React from 'react';
 import { Tags, X } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { useTranslation } from '@/locale';
 
 interface CategoryFormHeaderProps {
   isEditing: boolean;
@@ -11,6 +12,8 @@ export const CategoryFormHeader: React.FC<CategoryFormHeaderProps> = ({
   isEditing,
   onClose,
 }) => {
+  const { t } = useTranslation('categories');
+
   return (
     <div className="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
       <div className="flex items-center space-x-2.5">
@@ -19,12 +22,10 @@ export const CategoryFormHeader: React.FC<CategoryFormHeaderProps> = ({
         </div>
         <div>
           <h3 className="font-serif font-bold text-stone-900 text-base leading-tight">
-            {isEditing ? 'Editar Categoría' : 'Nueva Categoría'}
+            {isEditing ? t('modal.editTitle') : t('modal.createTitle')}
           </h3>
           <p className="text-[11px] text-stone-500">
-            {isEditing
-              ? 'Actualiza el nombre, slug o estado para la tienda online'
-              : 'Define una nueva categoría para organizar tus fragancias'}
+            {isEditing ? t('modal.editSubtitle') : t('modal.createSubtitle')}
           </p>
         </div>
       </div>
@@ -34,7 +35,7 @@ export const CategoryFormHeader: React.FC<CategoryFormHeaderProps> = ({
         size="xs"
         onClick={onClose}
         className="p-1.5 text-stone-400 hover:text-stone-700 rounded-lg"
-        aria-label="Cerrar modal"
+        aria-label={t('modal.closeAriaLabel')}
       >
         <X className="w-4 h-4" />
       </Button>

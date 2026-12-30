@@ -1,0 +1,90 @@
+{
+  "header": {
+    "title": "Categorías de Productos",
+    "subtitle": "Organiza tus fragancias por familias y colecciones visibles tanto en inventario como en la tienda web.",
+    "newButton": "Nueva Categoría"
+  },
+  "metrics": {
+    "totalCategories": "Total Categorías",
+    "activeOnWeb": "Activas en la Web",
+    "visible": "visibles",
+    "classifiedProducts": "Productos Clasificados"
+  },
+  "search": {
+    "placeholder": "Buscar por nombre, slug o descripción...",
+    "syncing": "Sincronizando...",
+    "showing": "Mostrando",
+    "of": "de",
+    "categories": "categorías"
+  },
+  "table": {
+    "order": "Orden",
+    "category": "Categoría",
+    "webSlug": "Slug Web",
+    "products": "Productos",
+    "visibleOnWeb": "Visible en Web",
+    "actions": "Acciones",
+    "fragrancesCount": "{{count}} fragancias",
+    "activeTooltip": "Activa en tienda online",
+    "hiddenTooltip": "Oculta en tienda online",
+    "statusAriaLabel": "Estado de categoría en web",
+    "statusActive": "Activa",
+    "statusOff": "Off",
+    "editTooltip": "Editar categoría",
+    "deleteTooltip": "Eliminar categoría",
+    "emptyTitle": "No hay categorías registradas",
+    "emptySubtitle": "Haz clic en \"Nueva Categoría\" para crear la primera."
+  },
+  "modal": {
+    "editTitle": "Editar Categoría",
+    "createTitle": "Nueva Categoría",
+    "editSubtitle": "Actualiza el nombre, slug o estado para la tienda online",
+    "createSubtitle": "Define una nueva categoría para organizar tus fragancias",
+    "closeAriaLabel": "Cerrar modal",
+    "nameLabel": "Nombre de la Categoría *",
+    "namePlaceholder": "Ej. Femenino, Árabe, Decants, Infantil",
+    "slugLabel": "Slug URL (Opcional)",
+    "slugPlaceholder": "ej. femenino, arabe-lujo",
+    "slugHint": "Se genera automáticamente si lo dejas vacío.",
+    "orderLabel": "Orden de Visualización",
+    "orderHint": "Posición en el menú web (1 = primero).",
+    "descriptionLabel": "Descripción (Opcional)",
+    "descriptionPlaceholder": "Breve reseña del estilo de fragancias que abarca esta categoría...",
+    "activeTitle": "Categoría Activa en la Web",
+    "activeVisibleDesc": "Visible para los clientes en la tienda online",
+    "activeHiddenDesc": "Oculta en la web",
+    "activeAriaLabel": "Activar categoría en web",
+    "cancelButton": "Cancelar",
+    "saveChangesButton": "Guardar Cambios",
+    "createButton": "Crear Categoría"
+  },
+  "deleteConfirm": {
+    "title": "¿Eliminar categoría?",
+    "descriptionWithProducts": "Esta categoría tiene {{count}} productos asociados. Si la eliminas, dichos productos quedarán sin categoría asignada.",
+    "descriptionEmpty": "Esta acción eliminará permanentemente la categoría del catálogo y de inventario.",
+    "confirmButton": "Sí, eliminar",
+    "cancelButton": "Cancelar"
+  },
+  "toasts": {
+    "fetchErrorTitle": "Error al cargar categorías",
+    "fetchErrorFallback": "Error al cargar las categorías.",
+    "createSuccessTitle": "Categoría creada",
+    "createSuccessMessage": "\"{{name}}\" fue agregada exitosamente.",
+    "createErrorTitle": "Error al crear categoría",
+    "createErrorFallback": "No se pudo crear la categoría.",
+    "updateSuccessTitle": "Categoría actualizada",
+    "updateSuccessMessage": "Los cambios fueron guardados.",
+    "updateErrorTitle": "Error al actualizar",
+    "updateErrorFallback": "No se pudo actualizar la categoría.",
+    "activatedTitle": "Categoría activada",
+    "pausedTitle": "Categoría pausada",
+    "toggleMessageActive": "\"{{name}}\" ahora está activa.",
+    "toggleMessageInactive": "\"{{name}}\" ahora está inactiva.",
+    "toggleErrorTitle": "Error",
+    "toggleErrorFallback": "No se pudo cambiar el estado.",
+    "deleteSuccessTitle": "Categoría eliminada",
+    "deleteSuccessMessage": "\"{{name}}\" fue eliminada.",
+    "deleteErrorTitle": "Error al eliminar",
+    "deleteErrorFallback": "No se pudo eliminar la categoría."
+  }
+}

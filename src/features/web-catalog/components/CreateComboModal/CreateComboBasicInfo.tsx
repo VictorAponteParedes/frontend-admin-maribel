@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from '@/locale';
 
 interface CreateComboBasicInfoProps {
   title: string;
@@ -17,33 +18,38 @@ export const CreateComboBasicInfo: React.FC<CreateComboBasicInfoProps> = ({
   description,
   onDescriptionChange,
 }) => {
-  const suggestions = ['★ FAVORITO BOUTIQUE', '🌸 EDICIÓN ESPECIAL', '✨ TENDENCIA LUXE'];
+  const { t } = useTranslation('webCatalog');
+  const suggestions = [
+    t('comboModal.basicInfo.suggestions.boutique'),
+    t('comboModal.basicInfo.suggestions.special'),
+    t('comboModal.basicInfo.suggestions.luxe'),
+  ];
 
   return (
     <div className="space-y-4">
       <div>
         <label className="block text-xs font-bold text-stone-700 mb-1.5 uppercase tracking-wide">
-          Nombre del Combo *
+          {t('comboModal.basicInfo.nameLabel')}
         </label>
         <input
           type="text"
           required
           value={title}
           onChange={(e) => onTitleChange(e.target.value)}
-          placeholder="Ej. Duo Sensualité, Trio Árabe Imperial"
+          placeholder={t('comboModal.basicInfo.namePlaceholder')}
           className="w-full bg-stone-50/80 border border-stone-200 rounded-xl px-4 py-2.5 text-sm text-stone-900 outline-none focus:bg-white focus:border-maribel-700 focus:ring-2 focus:ring-maribel-700/10 transition-all shadow-xs"
         />
       </div>
 
       <div>
         <label className="block text-xs font-bold text-stone-700 mb-1.5 uppercase tracking-wide">
-          Etiqueta / Kicker Superior
+          {t('comboModal.basicInfo.kickerLabel')}
         </label>
         <input
           type="text"
           value={kicker}
           onChange={(e) => onKickerChange(e.target.value)}
-          placeholder="Ej. ★ FAVORITO BOUTIQUE"
+          placeholder={t('comboModal.basicInfo.kickerPlaceholder')}
           className="w-full bg-stone-50/80 border border-stone-200 rounded-xl px-4 py-2.5 text-sm text-stone-900 outline-none focus:bg-white focus:border-maribel-700 focus:ring-2 focus:ring-maribel-700/10 transition-all shadow-xs"
         />
         <div className="flex flex-wrap gap-1.5 mt-2">
@@ -62,13 +68,13 @@ export const CreateComboBasicInfo: React.FC<CreateComboBasicInfoProps> = ({
 
       <div>
         <label className="block text-xs font-bold text-stone-700 mb-1.5 uppercase tracking-wide">
-          Descripción del Set (Opcional)
+          {t('comboModal.basicInfo.descriptionLabel')}
         </label>
         <textarea
           rows={2}
           value={description}
           onChange={(e) => onDescriptionChange(e.target.value)}
-          placeholder="Ej. Incluye caja rígida de lujo con lazo satinado y tarjeta de dedicatoria de obsequio."
+          placeholder={t('comboModal.basicInfo.descriptionPlaceholder')}
           className="w-full bg-stone-50/80 border border-stone-200 rounded-xl px-4 py-2 text-xs sm:text-sm text-stone-900 outline-none focus:bg-white focus:border-maribel-700 focus:ring-2 focus:ring-maribel-700/10 transition-all shadow-xs resize-none"
         />
       </div>

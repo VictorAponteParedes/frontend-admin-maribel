@@ -1,5 +1,6 @@
 import React from 'react';
 import { CategorySelect } from '@/componentes';
+import { useTranslation } from '@/locale';
 import { WebCategory } from '../../types/webCatalog.types';
 
 export interface EditWebProductCategorySelectorProps {
@@ -11,12 +12,14 @@ export const EditWebProductCategorySelector: React.FC<EditWebProductCategorySele
   webCategory,
   onCategoryChange,
 }) => {
+  const { t } = useTranslation('webCatalog');
+
   return (
     <CategorySelect
-      label="Categoría Web"
+      label={t('editProductModal.category.label')}
       value={webCategory}
       onChange={onCategoryChange}
-      placeholder="Seleccionar categoría de la base de datos"
+      placeholder={t('editProductModal.category.placeholder')}
       size="md"
     />
   );
