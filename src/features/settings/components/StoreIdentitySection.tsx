@@ -1,6 +1,6 @@
 import React from 'react';
 import { Control } from 'react-hook-form';
-import { Store, Building2, FileBadge, Sparkles } from 'lucide-react';
+import { Store, Building2, FileBadge, Sparkles, Gift } from 'lucide-react';
 import { ControlledInput } from '@/components/ui';
 import { useTranslation } from '@/locale';
 import { StoreGeneralSettings } from '../types/settings.types';
@@ -43,6 +43,15 @@ export const StoreIdentitySection: React.FC<StoreIdentitySectionProps> = ({ cont
         />
 
         <ControlledInput
+          name="tagline"
+          control={control}
+          label="Subtítulo / Eslogan de marca"
+          placeholder="Ej: Alta Perfumería & Regalos"
+          leftIcon={<Sparkles className="w-4 h-4 text-amber-500" />}
+          helperText="Texto corto visible debajo del nombre en el encabezado y pie de página de la web."
+        />
+
+        <ControlledInput
           name="storeBio"
           control={control}
           label={t('store.identity.storeBioLabel')}
@@ -52,6 +61,15 @@ export const StoreIdentitySection: React.FC<StoreIdentitySectionProps> = ({ cont
             required: t('store.identity.storeBioRequired'),
           }}
           helperText={t('store.identity.storeBioHelper')}
+        />
+
+        <ControlledInput
+          name="giftWrapText"
+          control={control}
+          label="Texto de cortesía / Empaque de regalo"
+          placeholder="Ej: Incluye empaque de regalo y lazo artesanal de cortesía."
+          leftIcon={<Gift className="w-4 h-4 text-rose-500" />}
+          helperText="Se muestra en el carrito y resumen de compra. Si se deja vacío, no se muestra."
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

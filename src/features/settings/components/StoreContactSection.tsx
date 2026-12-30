@@ -1,6 +1,6 @@
 import React from 'react';
 import { Control } from 'react-hook-form';
-import { MessageCircle, Phone } from 'lucide-react';
+import { MessageCircle, Phone, Globe } from 'lucide-react';
 import { ControlledInput } from '@/components/ui';
 import { useTranslation } from '@/locale';
 import { StoreGeneralSettings } from '../types/settings.types';
@@ -28,7 +28,16 @@ export const StoreContactSection: React.FC<StoreContactSectionProps> = ({ contro
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <ControlledInput
+          name="phoneCountryCode"
+          control={control}
+          label="Código de país"
+          placeholder="595"
+          leftIcon={<Globe className="w-4 h-4 text-stone-400" />}
+          helperText="Prefijo internacional (ej: 595 para Paraguay)."
+        />
+
         <ControlledInput
           name="whatsappNumber"
           control={control}
