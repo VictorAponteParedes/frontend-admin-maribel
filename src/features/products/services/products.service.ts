@@ -17,6 +17,70 @@ export interface ProductsResponseData {
   };
 }
 
+export type ProfitabilitySortBy =
+  | 'marginPercent'
+  | 'profit'
+  | 'price'
+  | 'costPrice'
+  | 'stock'
+  | 'name';
+
+export type ProfitabilitySortOrder = 'ASC' | 'DESC';
+export type ProfitabilityStockStatus = 'in_stock' | 'low_stock' | 'out_of_stock';
+export type ProfitabilityMarginLevel = 'high' | 'medium' | 'low';
+
+export interface ProfitabilityReportItem {
+  id: string;
+  barcode: string;
+  name: string;
+  size: string;
+  brand: string;
+  category: string;
+  stock: number;
+  costPrice: number;
+  price: number;
+  profit: number;
+  marginPercent: number;
+  totalInventoryCost: number;
+  totalInventorySale: number;
+  projectedProfit: number;
+}
+
+export interface ProfitabilityReportParams {
+  search?: string;
+  brand?: string;
+  stockStatus?: ProfitabilityStockStatus;
+  lowStockThreshold?: number;
+  marginLevel?: ProfitabilityMarginLevel;
+  minCost?: number;
+  maxCost?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  minProfit?: number;
+  maxProfit?: number;
+  minMargin?: number;
+  maxMargin?: number;
+  sortBy?: ProfitabilitySortBy;
+  sortOrder?: ProfitabilitySortOrder;
+  page?: number;
+  limit?: number;
+}
+
+export interface ProfitabilityReportResponse {
+  items: ProfitabilityReportItem[];
+  meta: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
+}
+
+export interface BrandOption {
+  id: string;
+  name: string;
+}
+
 function normalizeToIsoDate(dateStr?: string): string | undefined {
   if (!dateStr) return undefined;
   const trimmed = dateStr.trim();
@@ -136,8 +200,35 @@ export const productsService = {
     return response.data.data || [];
   },
 
-  fetchProfitabilityReport: async () => {
-    const response = await httpClient.get('/products/reports/profitability');
+  fetchBrands: async (): Promise<BrandOption[]> => {
+    const response = await httpClient.get('/products/brands');
     return response.data.data || [];
+  },
+
+  fetchProfitabilityReport: async (
+    params?: ProfitabilityReportParams,
+  ): Promise<ProfitabilityReportResponse> => {
+    const cleanParams: Record<string, string | number> = {};
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined && value !== null && value !== '') {
+          cleanParams[key] = value;
+        }
+      });
+    }
+
+    const response = await httpClient.get('/products/reports/profitability', {
+      params: cleanParams,
+    });
+    const data: ProfitabilityReportResponse = response.data.data;
+    return {
+      items: data?.items || [],
+      meta: data?.meta || {
+        total: 0,
+        page: params?.page ?? 1,
+        limit: params?.limit ?? 15,
+        totalPages: 1,
+      },
+    };
   },
 };
