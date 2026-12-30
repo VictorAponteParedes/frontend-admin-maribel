@@ -41,7 +41,10 @@ export const WebCatalogScreen: React.FC = () => {
               </div>
             )}
             <a
-              href="https://web-maribel-perfum.onrender.com/"
+              href={
+                import.meta.env.VITE_WEB_STORE_URL ||
+                ''
+              }
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-maribel-700 text-white hover:bg-maribel-800 transition-colors shadow-xs"

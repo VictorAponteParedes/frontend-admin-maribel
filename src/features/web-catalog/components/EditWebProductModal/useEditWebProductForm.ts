@@ -12,7 +12,7 @@ export const useEditWebProductForm = (
   const [imageId, setImageId] = useState<string | undefined>(undefined);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isWebVisible, setIsWebVisible] = useState(false);
-  const [webCategory, setWebCategory] = useState<WebCategory>('Femenino');
+  const [webCategory, setWebCategory] = useState<WebCategory>('');
   const [webBadge, setWebBadge] = useState<WebBadge>('Ninguno');
   const [webPrice, setWebPrice] = useState<string>('');
   const [descriptionTitle, setDescriptionTitle] = useState<string>('');
@@ -31,7 +31,7 @@ export const useEditWebProductForm = (
       setImageUrl(resolvedImages[0] || product.imageUrl || '');
       setImageId(product.imageId || undefined);
       setIsWebVisible(product.isWebVisible);
-      setWebCategory(product.webCategory || 'Femenino');
+      setWebCategory(product.webCategory || '');
       setWebBadge(product.webBadge || 'Ninguno');
       setWebPrice(product.webPrice ? formatGuarani(product.webPrice) : '');
       setDescriptionTitle(product.descriptionTitle || '');

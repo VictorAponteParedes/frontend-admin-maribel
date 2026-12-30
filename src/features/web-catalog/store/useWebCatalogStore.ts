@@ -65,22 +65,23 @@ interface WebCatalogState {
 }
 
 function mapProductToWebProduct(prod: Product): WebProduct {
-  const categoryName: WebCategory = prod.category?.trim() || 'Unisex';
+  const categoryName: WebCategory = prod.category?.trim() || '';
 
-  const resolvedImage = prod.imageUrl
-    ? resolveImageUrl(prod.imageUrl)
-    : 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80';
+  const resolvedImage = prod.imageUrl ? resolveImageUrl(prod.imageUrl) : '';
 
-  const images = Array.isArray(prod.images) && prod.images.length > 0
-    ? prod.images.map(resolveImageUrl)
-    : [resolvedImage];
+  const images =
+    Array.isArray(prod.images) && prod.images.length > 0
+      ? prod.images.map(resolveImageUrl).filter(Boolean)
+      : resolvedImage
+      ? [resolvedImage]
+      : [];
 
   return {
     id: prod.id,
     barcode: prod.barcode,
     name: prod.name,
     brand: prod.brand,
-    size: prod.size || '100 ml',
+    size: prod.size || '',
     costPrice: prod.costPrice,
     sellingPrice: prod.price,
     webPrice: prod.webPrice ?? prod.price,

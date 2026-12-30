@@ -149,8 +149,7 @@ export const CreateComboImageUploader: React.FC<CreateComboImageUploaderProps> =
                 alt={t('comboModal.images.altPrefix', { index: index + 1 })}
                 className="w-full h-full object-cover"
                 onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src =
-                    'https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=600&q=80';
+                  (e.currentTarget as HTMLImageElement).style.display = 'none';
                 }}
               />
 

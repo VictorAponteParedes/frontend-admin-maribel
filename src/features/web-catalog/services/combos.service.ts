@@ -70,7 +70,7 @@ export function mapBackendComboToWebCombo(raw: BackendCombo): WebCombo {
   const originalPrice = Number(raw.originalPrice || 0);
   const savingsAmount = Number(raw.savingsAmount || 0);
   const items = (raw.items || []).map((item): ComboItemSelection => {
-    let brandName = 'Maribel Perfum';
+    let brandName = '';
     if (typeof item.product?.brand === 'object' && item.product?.brand !== null) {
       brandName = item.product.brand.name;
     } else if (typeof item.product?.brand === 'string') {
@@ -79,7 +79,7 @@ export function mapBackendComboToWebCombo(raw: BackendCombo): WebCombo {
 
     return {
       productId: item.productId,
-      productName: item.product?.name || 'Fragancia',
+      productName: item.product?.name || '',
       brand: brandName,
       quantity: Number(item.quantity || 1),
       originalPrice: Number(item.unitPrice || 0),
@@ -92,30 +92,37 @@ export function mapBackendComboToWebCombo(raw: BackendCombo): WebCombo {
       ? Math.round((savingsAmount / originalPrice) * 100)
       : 0;
 
+  const filteredRawImages =
+    Array.isArray(raw.images) && raw.images.length > 0
+      ? raw.images.filter((img) => Boolean(img?.trim()))
+      : [];
+
   const resolvedImage =
-    raw.image?.url ||
-    raw.imageUrl ||
-    'https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=600&q=80';
+    filteredRawImages[0] || raw.image?.url || raw.imageUrl || '';
 
   const images =
-    Array.isArray(raw.images) && raw.images.length > 0
-      ? raw.images
-      : [resolvedImage];
+    filteredRawImages.length > 0
+      ? filteredRawImages
+      : resolvedImage
+      ? [resolvedImage]
+      : [];
 
   return {
     id: raw.id,
     title: raw.title,
-    kicker: raw.kicker || '★ FAVORITO BOUTIQUE',
+    kicker: raw.kicker || '',
     description: raw.description || '',
     fragranceCountLabel:
       totalFragrances === 1
-        ? '1 fragancia de lujo'
-        : `${totalFragrances} fragancias de lujo`,
+        ? '1 fragancia'
+        : totalFragrances > 1
+        ? `${totalFragrances} fragancias`
+        : '',
     items,
     originalPrice,
     price,
     savingsAmount,
-    discountBadge: discountPercent > 0 ? `-${discountPercent}%` : 'PROMO',
+    discountBadge: discountPercent > 0 ? `-${discountPercent}%` : '',
     imageUrl: resolvedImage,
     images,
     isActive: raw.isActive,

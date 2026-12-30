@@ -10,6 +10,7 @@ import {
 import { ToggleSwitch, CategorySelect } from '@/componentes';
 import { resolveImageUrl } from '@/services/files.service';
 import { useTranslation } from '@/locale';
+import { useSettingsStore } from '@/features/settings/store/useSettingsStore';
 import { useWebCatalogStore } from '../store/useWebCatalogStore';
 import { WebProduct } from '../types/webCatalog.types';
 import { EditWebProductModal } from './EditWebProductModal/index';
@@ -18,6 +19,9 @@ type VisibilityFilter = 'Todos' | 'Publicados' | 'Ocultos';
 
 export const IndividualProductsTab: React.FC = () => {
   const { t } = useTranslation('webCatalog');
+  const lowStockThreshold = useSettingsStore(
+    (state) => state.settings.lowStockThreshold
+  );
   const products = useWebCatalogStore((state) => state.products);
   const toggleVisibility = useWebCatalogStore((state) => state.toggleProductVisibility);
   const updateProduct = useWebCatalogStore((state) => state.updateProduct);
@@ -157,15 +161,20 @@ export const IndividualProductsTab: React.FC = () => {
                         className="w-12 h-12 rounded-xl bg-stone-100 border border-stone-200 overflow-hidden flex-shrink-0 cursor-pointer relative group"
                         title={t('individual.table.changePhotoTooltip')}
                       >
-                        <img
-                          src={resolveImageUrl(prod.imageUrl)}
-                          alt={prod.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src =
-                              'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80';
-                          }}
-                        />
+                        {prod.imageUrl ? (
+                          <img
+                            src={resolveImageUrl(prod.imageUrl)}
+                            alt={prod.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                            onError={(e) => {
+                              (e.currentTarget as HTMLImageElement).style.display = 'none';
+                            }}
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-stone-300">
+                            <Sparkles className="w-4 h-4" />
+                          </div>
+                        )}
                       </div>
                       <div className="min-w-0">
                         <span className="font-bold text-stone-900 block truncate max-w-xs">
@@ -182,7 +191,7 @@ export const IndividualProductsTab: React.FC = () => {
                   <td className="py-3 px-3">
                     <span
                       className={`inline-flex items-center px-2 py-0.5 rounded-md font-bold text-[11px] ${
-                        prod.stockQuantity > 5
+                        prod.stockQuantity > lowStockThreshold
                           ? 'bg-emerald-50 text-emerald-700'
                           : 'bg-amber-50 text-amber-700'
                       }`}
