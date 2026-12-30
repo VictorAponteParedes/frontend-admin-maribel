@@ -34,10 +34,10 @@ export const SidebarUserProfile: React.FC<SidebarUserProfileProps> = ({
           }`}
         >
           <p className="text-xs font-semibold text-stone-200 truncate">
-            {user?.fullName || 'Administrator'}
+            {user?.fullName || ''}
           </p>
           <p className="text-[11px] text-stone-500 truncate">
-            {user?.email || 'admin@maribel.com'}
+            {user?.email || ''}
           </p>
         </div>
 

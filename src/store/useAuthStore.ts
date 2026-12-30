@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { APP_STORAGE_KEYS } from "@/config/constants";
+import { authService } from "@/features/auth/services/auth.service";
 
 export type UserRole = "ADMIN" | "MANAGER" | "STAFF";
 
@@ -11,11 +12,23 @@ export interface AuthUser {
   permissions: string[];
 }
 
+const AUTH_USER_STORAGE_KEY = "maribel_admin_auth_user";
+
+const loadStoredUser = (): AuthUser | null => {
+  try {
+    const raw = localStorage.getItem(AUTH_USER_STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as AuthUser;
+  } catch {
+    return null;
+  }
+};
+
 interface AuthState {
   user: AuthUser | null;
   token: string | null;
   isAuthenticated: boolean;
-  initAuth: () => void;
+  initAuth: () => Promise<void>;
   login: (user: AuthUser, token: string, refreshToken?: string) => void;
   logout: () => void;
   hasRole: (role: UserRole | UserRole[]) => boolean;
@@ -24,24 +37,34 @@ interface AuthState {
   hasAllPermissions: (permissions: string[]) => boolean;
 }
 
+const initialToken = localStorage.getItem(APP_STORAGE_KEYS.AUTH_TOKEN);
+
 export const useAuthStore = create<AuthState>((set, get) => ({
-  user: {
-    id: "admin-01",
-    email: "admin@maribelregalos.com",
-    fullName: "Maribel Admin",
-    role: "ADMIN",
-    permissions: ["*"], // Super Admin wildcard
-  },
-  token: localStorage.getItem(APP_STORAGE_KEYS.AUTH_TOKEN),
-  isAuthenticated: Boolean(localStorage.getItem(APP_STORAGE_KEYS.AUTH_TOKEN)),
-  initAuth: () => {
+  user: initialToken ? loadStoredUser() : null,
+  token: initialToken,
+  isAuthenticated: Boolean(initialToken),
+  initAuth: async () => {
     const token = localStorage.getItem(APP_STORAGE_KEYS.AUTH_TOKEN);
     if (!token) {
+      localStorage.removeItem(AUTH_USER_STORAGE_KEY);
       set({ isAuthenticated: false, user: null, token: null });
+      return;
+    }
+
+    try {
+      const profile = await authService.getProfile();
+      localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(profile));
+      set({ user: profile, token, isAuthenticated: true });
+    } catch {
+      localStorage.removeItem(APP_STORAGE_KEYS.AUTH_TOKEN);
+      localStorage.removeItem(APP_STORAGE_KEYS.AUTH_REFRESH_TOKEN);
+      localStorage.removeItem(AUTH_USER_STORAGE_KEY);
+      set({ user: null, token: null, isAuthenticated: false });
     }
   },
   login: (user: AuthUser, token: string, refreshToken?: string) => {
     localStorage.setItem(APP_STORAGE_KEYS.AUTH_TOKEN, token);
+    localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(user));
     if (refreshToken) {
       localStorage.setItem(APP_STORAGE_KEYS.AUTH_REFRESH_TOKEN, refreshToken);
     }
@@ -50,6 +73,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   logout: () => {
     localStorage.removeItem(APP_STORAGE_KEYS.AUTH_TOKEN);
     localStorage.removeItem(APP_STORAGE_KEYS.AUTH_REFRESH_TOKEN);
+    localStorage.removeItem(AUTH_USER_STORAGE_KEY);
     set({ user: null, token: null, isAuthenticated: false });
   },
   hasRole: (roles: UserRole | UserRole[]) => {
