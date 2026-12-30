@@ -58,20 +58,20 @@ export const WebCatalogScreen: React.FC = () => {
       />
 
       {/* Tabs navigation */}
-      <div className="flex border-b border-stone-200">
+      <div className="flex items-center gap-1 border-b border-stone-200 overflow-x-auto no-scrollbar scroll-smooth -mx-1 px-1">
         <button
           type="button"
           onClick={() => setActiveTab('individual')}
-          className={`relative pb-3.5 px-4 font-medium text-sm flex items-center gap-2.5 transition-colors ${
+          className={`relative shrink-0 whitespace-nowrap pb-3 px-3 sm:px-4 font-medium text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'individual'
               ? 'text-maribel-900 border-b-2 border-maribel-700 font-semibold'
               : 'text-stone-500 hover:text-stone-800'
           }`}
         >
-          <Sparkles className="w-4 h-4 text-maribel-700" />
+          <Sparkles className="w-4 h-4 shrink-0 text-maribel-700" />
           <span>{t('tabs.individual')}</span>
           <span
-            className={`text-xs px-2 py-0.5 rounded-full ${
+            className={`shrink-0 whitespace-nowrap text-[11px] sm:text-xs px-2 py-0.5 rounded-full ${
               activeTab === 'individual'
                 ? 'bg-maribel-100 text-maribel-800 font-semibold'
                 : 'bg-stone-100 text-stone-600'
@@ -84,16 +84,16 @@ export const WebCatalogScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('combos')}
-          className={`relative pb-3.5 px-4 font-medium text-sm flex items-center gap-2.5 transition-colors ${
+          className={`relative shrink-0 whitespace-nowrap pb-3 px-3 sm:px-4 font-medium text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'combos'
               ? 'text-maribel-900 border-b-2 border-maribel-700 font-semibold'
               : 'text-stone-500 hover:text-stone-800'
           }`}
         >
-          <Gift className="w-4 h-4 text-maribel-700" />
+          <Gift className="w-4 h-4 shrink-0 text-maribel-700" />
           <span>{t('tabs.combos')}</span>
           <span
-            className={`text-xs px-2 py-0.5 rounded-full ${
+            className={`shrink-0 whitespace-nowrap text-[11px] sm:text-xs px-2 py-0.5 rounded-full ${
               activeTab === 'combos'
                 ? 'bg-rose-100 text-maribel-800 font-semibold'
                 : 'bg-stone-100 text-stone-600'
@@ -106,16 +106,16 @@ export const WebCatalogScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('sections')}
-          className={`relative pb-3.5 px-4 font-medium text-sm flex items-center gap-2.5 transition-colors ${
+          className={`relative shrink-0 whitespace-nowrap pb-3 px-3 sm:px-4 font-medium text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'sections'
               ? 'text-maribel-900 border-b-2 border-maribel-700 font-semibold'
               : 'text-stone-500 hover:text-stone-800'
           }`}
         >
-          <Layers className="w-4 h-4 text-maribel-700" />
+          <Layers className="w-4 h-4 shrink-0 text-maribel-700" />
           <span>{t('tabs.sections')}</span>
           <span
-            className={`text-xs px-2 py-0.5 rounded-full ${
+            className={`shrink-0 whitespace-nowrap text-[11px] sm:text-xs px-2 py-0.5 rounded-full ${
               activeTab === 'sections'
                 ? 'bg-rose-100 text-maribel-800 font-semibold'
                 : 'bg-stone-100 text-stone-600'
