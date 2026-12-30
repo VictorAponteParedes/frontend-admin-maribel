@@ -1,6 +1,6 @@
 export type WebCategory = string;
 
-export type WebBadge = 'Más Vendido' | 'Tendencia' | 'Exclusivo' | 'Favorito' | 'Ninguno';
+export type WebBadge = string;
 
 export interface WebProduct {
   id: string;
