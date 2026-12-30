@@ -1,18 +1,26 @@
 import { httpClient } from '@/lib/httpClient';
-import { StoreGeneralSettings } from '../types/settings.types';
+import {
+  BankDetail,
+  PaymentMethodConfig,
+  StoreGeneralSettings,
+} from '../types/settings.types';
 
 export interface BackendWebSettings {
   id: number;
   tradeName?: string;
+  tagline?: string | null;
   storeBio?: string;
   legalName?: string;
   taxId?: string;
   whatsappNumber?: string;
+  phoneCountryCode?: string | null;
   businessPhone?: string;
   storeAddress?: string;
   city?: string;
   country?: string;
   mapsUrl?: string;
+  storeLatitude?: number | null;
+  storeLongitude?: number | null;
   openingHours?: string;
   instagramUrl?: string;
   facebookUrl?: string;
@@ -22,36 +30,51 @@ export interface BackendWebSettings {
   announcementText?: string;
   announcementActive?: boolean;
   freeShippingThreshold?: number;
+  giftWrapText?: string | null;
   showStockInWeb?: boolean;
   lowStockThreshold?: number;
   blockOutOfStockOrders?: boolean;
-  bankDetails?: Array<{
-    bank: string;
-    accountType: string;
-    accountNumber: string;
-    holder: string;
-    ruc: string;
-  }>;
+  bankDetails?: BankDetail[] | null;
+  paymentMethods?: PaymentMethodConfig[] | null;
   deliveryRates?: Array<{
     city: string;
     cost: number;
   }>;
 }
 
+const parseOptionalCoord = (
+  val: number | string | null | undefined
+): number | null | undefined => {
+  if (val === undefined) return undefined;
+  if (val === null || val === '') return null;
+  const parsed = Number(val);
+  return Number.isNaN(parsed) ? null : parsed;
+};
+
 export const mapBackendSettingsToStoreSettings = (
   raw: BackendWebSettings
 ): StoreGeneralSettings => {
   return {
     tradeName: raw.tradeName ?? '',
+    tagline: raw.tagline ?? '',
     storeBio: raw.storeBio ?? '',
     legalName: raw.legalName ?? '',
     taxId: raw.taxId ?? '',
     whatsappNumber: raw.whatsappNumber ?? '',
+    phoneCountryCode: raw.phoneCountryCode ?? '',
     businessPhone: raw.businessPhone ?? '',
     address: raw.storeAddress ?? '',
     city: raw.city ?? '',
     country: raw.country ?? '',
     mapsUrl: raw.mapsUrl ?? '',
+    storeLatitude:
+      raw.storeLatitude !== undefined && raw.storeLatitude !== null
+        ? Number(raw.storeLatitude)
+        : null,
+    storeLongitude:
+      raw.storeLongitude !== undefined && raw.storeLongitude !== null
+        ? Number(raw.storeLongitude)
+        : null,
     openingHours: raw.openingHours ?? '',
     instagramUrl: raw.instagramUrl ?? '',
     facebookUrl: raw.facebookUrl ?? '',
@@ -64,6 +87,7 @@ export const mapBackendSettingsToStoreSettings = (
       raw.freeShippingThreshold !== undefined && raw.freeShippingThreshold !== null
         ? Number(raw.freeShippingThreshold)
         : 0,
+    giftWrapText: raw.giftWrapText ?? '',
     showStockInWeb:
       raw.showStockInWeb !== undefined ? Boolean(raw.showStockInWeb) : true,
     lowStockThreshold:
@@ -74,6 +98,8 @@ export const mapBackendSettingsToStoreSettings = (
       raw.blockOutOfStockOrders !== undefined
         ? Boolean(raw.blockOutOfStockOrders)
         : true,
+    bankDetails: Array.isArray(raw.bankDetails) ? raw.bankDetails : [],
+    paymentMethods: Array.isArray(raw.paymentMethods) ? raw.paymentMethods : [],
   };
 };
 
@@ -90,15 +116,19 @@ export const settingsService = {
   ): Promise<StoreGeneralSettings> => {
     const payload: Partial<BackendWebSettings> = {
       tradeName: data.tradeName,
+      tagline: data.tagline,
       storeBio: data.storeBio,
       legalName: data.legalName,
       taxId: data.taxId,
       whatsappNumber: data.whatsappNumber,
+      phoneCountryCode: data.phoneCountryCode,
       businessPhone: data.businessPhone,
       storeAddress: data.address,
       city: data.city,
       country: data.country,
       mapsUrl: data.mapsUrl,
+      storeLatitude: parseOptionalCoord(data.storeLatitude),
+      storeLongitude: parseOptionalCoord(data.storeLongitude),
       openingHours: data.openingHours,
       instagramUrl: data.instagramUrl,
       facebookUrl: data.facebookUrl,
@@ -107,10 +137,19 @@ export const settingsService = {
       footerCopyright: data.footerCopyright,
       announcementText: data.announcementText,
       announcementActive: data.announcementActive,
-      freeShippingThreshold: data.freeShippingThreshold,
+      freeShippingThreshold:
+        data.freeShippingThreshold !== undefined
+          ? Number(data.freeShippingThreshold)
+          : undefined,
+      giftWrapText: data.giftWrapText,
       showStockInWeb: data.showStockInWeb,
-      lowStockThreshold: data.lowStockThreshold,
+      lowStockThreshold:
+        data.lowStockThreshold !== undefined
+          ? Number(data.lowStockThreshold)
+          : undefined,
       blockOutOfStockOrders: data.blockOutOfStockOrders,
+      bankDetails: data.bankDetails,
+      paymentMethods: data.paymentMethods,
     };
 
     const response = await httpClient.patch('/web-settings', payload);

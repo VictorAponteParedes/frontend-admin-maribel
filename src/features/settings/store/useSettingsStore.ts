@@ -6,15 +6,19 @@ const STORAGE_KEY = 'maribel_store_general_settings';
 
 export const DEFAULT_STORE_SETTINGS: StoreGeneralSettings = {
   tradeName: '',
+  tagline: '',
   storeBio: '',
   legalName: '',
   taxId: '',
   whatsappNumber: '',
+  phoneCountryCode: '',
   businessPhone: '',
   address: '',
   city: '',
   country: '',
   mapsUrl: '',
+  storeLatitude: null,
+  storeLongitude: null,
   openingHours: '',
   instagramUrl: '',
   facebookUrl: '',
@@ -24,9 +28,12 @@ export const DEFAULT_STORE_SETTINGS: StoreGeneralSettings = {
   announcementText: '',
   announcementActive: false,
   freeShippingThreshold: 0,
+  giftWrapText: '',
   showStockInWeb: true,
   lowStockThreshold: 5,
   blockOutOfStockOrders: true,
+  bankDetails: [],
+  paymentMethods: [],
 };
 
 const loadInitialSettings = (): StoreGeneralSettings => {
