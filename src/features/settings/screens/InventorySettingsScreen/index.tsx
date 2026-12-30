@@ -17,8 +17,10 @@ import { RoutesView } from '@/navigation/routes';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { useInventoryStore } from '@/store/useInventoryStore';
 import { toast } from '@/store/useToastStore';
+import { useTranslation } from '@/locale';
 
 export const InventorySettingsScreen: React.FC = () => {
+  const { t } = useTranslation('settings');
   const navigate = useNavigate();
   const { settings, isLoading, fetchSettings, saveSettings } = useSettingsStore();
   const { products, fetchProducts } = useInventoryStore();
@@ -65,16 +67,16 @@ export const InventorySettingsScreen: React.FC = () => {
     try {
       await saveSettings({ showStockInWeb: nextValue });
       toast.success(
-        nextValue ? 'Stock visible en la web' : 'Stock oculto en la web',
+        nextValue ? t('toasts.stockVisibleTitle') : t('toasts.stockHiddenTitle'),
         nextValue
-          ? 'Los clientes ahora verán la cantidad disponible en cada producto.'
-          : 'La cantidad exacta de stock se ocultó en la tienda web.'
+          ? t('toasts.stockVisibleMessage')
+          : t('toasts.stockHiddenMessage')
       );
     } catch {
       setShowStockInWeb(previousValue);
       toast.error(
-        'Error al guardar',
-        'No se pudo actualizar la visibilidad de stock en la web.'
+        t('toasts.saveErrorTitle'),
+        t('toasts.stockVisibilityErrorMessage')
       );
     } finally {
       setIsSaving(false);
@@ -88,16 +90,16 @@ export const InventorySettingsScreen: React.FC = () => {
     try {
       await saveSettings({ blockOutOfStockOrders: nextValue });
       toast.success(
-        'Configuración guardada',
+        t('toasts.inventorySavedTitle'),
         nextValue
-          ? 'Se activó el bloqueo de pedidos sin stock suficiente.'
-          : 'Se desactivó el bloqueo de pedidos sin stock suficiente.'
+          ? t('toasts.blockEnabledMessage')
+          : t('toasts.blockDisabledMessage')
       );
     } catch {
       setBlockOutOfStockOrders(previousValue);
       toast.error(
-        'Error al guardar',
-        'No se pudo actualizar la regla de bloqueo por stock.'
+        t('toasts.saveErrorTitle'),
+        t('toasts.blockRuleErrorMessage')
       );
     } finally {
       setIsSaving(false);
@@ -114,13 +116,13 @@ export const InventorySettingsScreen: React.FC = () => {
         blockOutOfStockOrders,
       });
       toast.success(
-        'Configuración guardada',
-        'Las reglas de inventario y visibilidad de stock en la web se actualizaron correctamente.'
+        t('toasts.inventorySavedTitle'),
+        t('toasts.inventoryRulesSavedMessage')
       );
     } catch {
       toast.error(
-        'Error al guardar',
-        'No se pudo actualizar la configuración de inventario.'
+        t('toasts.saveErrorTitle'),
+        t('toasts.inventoryRulesErrorMessage')
       );
     } finally {
       setIsSaving(false);
@@ -133,20 +135,20 @@ export const InventorySettingsScreen: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-stone-500 mb-1">
-            <span>Sistema</span>
+            <span>{t('breadcrumb.system')}</span>
             <span>/</span>
-            <span>Configuración</span>
+            <span>{t('breadcrumb.settings')}</span>
             <span>/</span>
             <span className="text-maribel-700 font-semibold">
-              Inventario & Alertas
+              {t('breadcrumb.inventory')}
             </span>
           </div>
           <h1 className="text-2xl font-bold font-serif text-stone-900 tracking-tight flex items-center gap-2">
             <Boxes className="w-6 h-6 text-maribel-700" />
-            <span>Inventario & Alertas</span>
+            <span>{t('inventory.title')}</span>
           </h1>
           <p className="text-xs text-stone-500 mt-1">
-            Control de visibilidad de stock en la tienda web, umbrales críticos y protección contra sobreventa.
+            {t('inventory.subtitle')}
           </p>
         </div>
 
@@ -158,7 +160,7 @@ export const InventorySettingsScreen: React.FC = () => {
             onClick={() => navigate(RoutesView.SETTINGS_STORE)}
             leftIcon={<ArrowLeft className="w-3.5 h-3.5" />}
           >
-            <span>Ir a Datos de la Tienda</span>
+            <span>{t('common.goToStoreSettings')}</span>
           </Button>
           <Button
             type="button"
@@ -169,7 +171,7 @@ export const InventorySettingsScreen: React.FC = () => {
             isLoading={isSaving}
             leftIcon={<Save className="w-3.5 h-3.5" />}
           >
-            <span>Guardar Cambios</span>
+            <span>{t('common.saveChanges')}</span>
           </Button>
         </div>
       </div>
@@ -190,10 +192,10 @@ export const InventorySettingsScreen: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-base font-bold font-serif text-stone-900">
-                    Mostrar cantidad de stock en la Tienda Web
+                    {t('inventory.showStockTitle')}
                   </h3>
                   <p className="text-xs text-stone-500 mt-1 leading-relaxed">
-                    Si está activo, las tarjetas de productos y la vista de detalle en la web mostrarán a los clientes la cantidad exacta de unidades disponibles (ej: <strong>Stock: 10 uds</strong>).
+                    {t('inventory.showStockDesc')}
                   </p>
                 </div>
               </div>
@@ -204,7 +206,7 @@ export const InventorySettingsScreen: React.FC = () => {
                 disabled={isSaving}
                 size="md"
                 activeColor="bg-maribel-700"
-                ariaLabel="Mostrar stock en la tienda web"
+                ariaLabel={t('inventory.showStockAriaLabel')}
               />
             </div>
 
@@ -212,8 +214,8 @@ export const InventorySettingsScreen: React.FC = () => {
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
               <span>
                 {showStockInWeb
-                  ? 'Modo Transparente Activo: Los clientes verán cuántas unidades quedan en cada perfume antes de agregar al carrito.'
-                  : 'Modo Boutique Activo: El número exacto de stock se oculta en el catálogo público, pero el carrito igualmente impedirá que pidan más de lo disponible.'}
+                  ? t('inventory.transparentMode')
+                  : t('inventory.boutiqueMode')}
               </span>
             </div>
           </div>
@@ -227,10 +229,10 @@ export const InventorySettingsScreen: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-base font-bold font-serif text-stone-900">
-                    Bloquear pedidos y ventas sin stock suficiente
+                    {t('inventory.blockTitle')}
                   </h3>
                   <p className="text-xs text-stone-500 mt-1 leading-relaxed">
-                    Impide que un cliente en la web pida más unidades de las que existen en inventario (ej: pedir 15 cuando hay 10) y bloquea la facturación si el saldo físico no alcanza.
+                    {t('inventory.blockDesc')}
                   </p>
                 </div>
               </div>
@@ -241,7 +243,7 @@ export const InventorySettingsScreen: React.FC = () => {
                 disabled={isSaving}
                 size="md"
                 activeColor="bg-emerald-600"
-                ariaLabel="Bloquear pedidos sin stock"
+                ariaLabel={t('inventory.blockAriaLabel')}
               />
             </div>
 
@@ -252,10 +254,10 @@ export const InventorySettingsScreen: React.FC = () => {
                   className="text-xs font-bold text-stone-800 flex items-center gap-1.5"
                 >
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-                  <span>Umbral de Stock Crítico / Bajo (unidades)</span>
+                  <span>{t('inventory.thresholdLabel')}</span>
                 </label>
                 <p className="text-[11px] text-stone-500 mt-0.5">
-                  Cuando el saldo sea menor o igual a este valor, se marcará como crítico en Inventario y como &ldquo;Últimas unidades&rdquo; en la web.
+                  {t('inventory.thresholdDesc')}
                 </p>
               </div>
 
@@ -271,7 +273,7 @@ export const InventorySettingsScreen: React.FC = () => {
                   }
                   className="w-20 px-3 py-2 rounded-xl border border-stone-300 text-center text-sm font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-maribel-600/20 focus:border-maribel-700"
                 />
-                <span className="text-xs font-semibold text-stone-500">uds</span>
+                <span className="text-xs font-semibold text-stone-500">{t('inventory.unitsShort')}</span>
               </div>
             </div>
 
@@ -279,7 +281,7 @@ export const InventorySettingsScreen: React.FC = () => {
             <div className="pt-4 border-t border-stone-100 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-stone-800">
-                  Productos en alerta con umbral ≤ {lowStockThreshold} uds ({affectedProducts.length})
+                  {t('inventory.alertListTitle', { threshold: lowStockThreshold, count: affectedProducts.length })}
                 </span>
                 {affectedProducts.length > 0 && (
                   <button
@@ -287,14 +289,14 @@ export const InventorySettingsScreen: React.FC = () => {
                     onClick={() => navigate(RoutesView.STOCK_ENTRY)}
                     className="text-[11px] font-bold text-maribel-700 hover:underline cursor-pointer"
                   >
-                    + Ir a Registrar Ingreso
+                    {t('inventory.goToStockEntry')}
                   </button>
                 )}
               </div>
 
               {affectedProducts.length === 0 ? (
                 <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
-                  Todo tu catálogo supera las {lowStockThreshold} unidades actualmente.
+                  {t('inventory.allAboveThreshold', { threshold: lowStockThreshold })}
                 </p>
               ) : (
                 <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
@@ -321,7 +323,9 @@ export const InventorySettingsScreen: React.FC = () => {
                               : 'bg-amber-200/80 text-amber-900'
                           }`}
                         >
-                          {prod.stock <= 0 ? 'AGOTADO · 0 uds' : `${prod.stock} uds`}
+                          {prod.stock <= 0
+                            ? t('inventory.outOfStockBadge')
+                            : t('inventory.unitsBadge', { count: prod.stock })}
                         </span>
                         <button
                           type="button"
@@ -334,7 +338,7 @@ export const InventorySettingsScreen: React.FC = () => {
                           }
                           className="px-2 py-0.5 rounded-lg bg-maribel-700 hover:bg-maribel-800 text-white text-[10px] font-bold transition-colors cursor-pointer"
                         >
-                          Reponer
+                          {t('inventory.restockButton')}
                         </button>
                       </div>
                     </div>
@@ -351,10 +355,10 @@ export const InventorySettingsScreen: React.FC = () => {
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-maribel-700">
-                  Vista Previa en Tiempo Real
+                  {t('inventory.preview.kicker')}
                 </span>
                 <h4 className="text-sm font-bold font-serif text-stone-900">
-                  Card de Producto en la Web
+                  {t('inventory.preview.title')}
                 </h4>
               </div>
               <span
@@ -364,7 +368,7 @@ export const InventorySettingsScreen: React.FC = () => {
                     : 'bg-stone-100 text-stone-600 border-stone-200'
                 }`}
               >
-                {showStockInWeb ? 'Stock visible' : 'Stock oculto'}
+                {showStockInWeb ? t('inventory.preview.visibleBadge') : t('inventory.preview.hiddenBadge')}
               </span>
             </div>
 
@@ -383,26 +387,26 @@ export const InventorySettingsScreen: React.FC = () => {
                   </span>
                   {showStockInWeb && (
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      Stock: 10 uds
+                      {t('inventory.preview.sampleStock')}
                     </span>
                   )}
                 </div>
                 <p className="font-serif font-bold text-sm text-stone-900 truncate">
-                  Descripcion del producto
+                  {t('inventory.preview.sampleProduct')}
                 </p>
                 <div className="pt-2 flex items-center justify-between">
                   <span className="font-bold text-sm text-[#5a061a]">
                     Gs. 160.000
                   </span>
                   <span className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-rose-50 text-[#5a061a]">
-                    + Agregar
+                    {t('inventory.preview.addButton')}
                   </span>
                 </div>
               </div>
             </div>
 
             <p className="text-[11px] text-stone-500 text-center leading-relaxed">
-              En ambos modos, el cliente tendrá un tope máximo igual al stock disponible en su bolsa de compras.
+              {t('inventory.preview.footerNote')}
             </p>
           </div>
         </div>

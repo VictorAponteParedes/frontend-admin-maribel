@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { Plus } from 'lucide-react';
 import { Button, ControlledInput } from '@/components/ui';
 import { parseGuarani } from '@/utils/formatters';
+import { useTranslation } from '@/locale';
 
 interface AddCityFormValues {
   name: string;
@@ -24,6 +25,7 @@ export const AddCityForm: React.FC<AddCityFormProps> = ({
   departmentName,
   onAddCity,
 }) => {
+  const { t } = useTranslation('settings');
   const [isAdding, setIsAdding] = useState(false);
 
   const { control, handleSubmit, reset } = useForm<AddCityFormValues>({
@@ -59,9 +61,9 @@ export const AddCityForm: React.FC<AddCityFormProps> = ({
         <ControlledInput
           control={control}
           name="name"
-          label={`Agregar ciudad a ${departmentName}`}
-          placeholder="Ej: Barrio Obrero, Costa Sosa..."
-          rules={{ required: 'Ingresa el nombre de la ciudad' }}
+          label={t('shipping.addCity.label', { department: departmentName })}
+          placeholder={t('shipping.addCity.placeholder')}
+          rules={{ required: t('shipping.addCity.required') }}
         />
       </div>
 
@@ -69,8 +71,8 @@ export const AddCityForm: React.FC<AddCityFormProps> = ({
         <ControlledInput
           control={control}
           name="deliveryFee"
-          label="Tarifa propia (Opcional)"
-          placeholder="Hereda del depto."
+          label={t('shipping.addCity.feeLabel')}
+          placeholder={t('shipping.addCity.feePlaceholder')}
         />
       </div>
 
@@ -84,7 +86,7 @@ export const AddCityForm: React.FC<AddCityFormProps> = ({
           leftIcon={<Plus className="w-4 h-4" />}
           className="w-full"
         >
-          Agregar
+          {t('shipping.addCity.addButton')}
         </Button>
       </div>
     </form>

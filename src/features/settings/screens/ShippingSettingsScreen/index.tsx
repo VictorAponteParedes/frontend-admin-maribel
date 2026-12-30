@@ -13,11 +13,13 @@ import { Button } from '@/components/ui';
 import { ToggleSwitch } from '@/componentes/ToggleSwitch';
 import { RoutesView } from '@/navigation/routes';
 import { formatGuarani, parseGuarani } from '@/utils/formatters';
+import { useTranslation } from '@/locale';
 import { useLocationsStore } from '../../store/useLocationsStore';
 import { CityRow } from './CityRow';
 import { AddCityForm } from './AddCityForm';
 
 export const ShippingSettingsScreen: React.FC = () => {
+  const { t } = useTranslation('settings');
   const navigate = useNavigate();
   const {
     departments,
@@ -96,20 +98,20 @@ export const ShippingSettingsScreen: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-stone-500 mb-1">
-            <span>Sistema</span>
+            <span>{t('breadcrumb.system')}</span>
             <span>/</span>
-            <span>Configuración</span>
+            <span>{t('breadcrumb.settings')}</span>
             <span>/</span>
             <span className="text-maribel-700 font-semibold">
-              Envíos & Tarifas
+              {t('breadcrumb.shipping')}
             </span>
           </div>
           <h1 className="text-2xl font-bold font-serif text-stone-900 tracking-tight flex items-center gap-2">
             <Truck className="w-6 h-6 text-maribel-700" />
-            <span>Envíos & Tarifas por Departamento y Ciudad</span>
+            <span>{t('shipping.title')}</span>
           </h1>
           <p className="text-xs text-stone-500 mt-1">
-            Define la tarifa base de cada departamento y personaliza precios específicos por ciudad para el checkout web.
+            {t('shipping.subtitle')}
           </p>
         </div>
 
@@ -120,7 +122,7 @@ export const ShippingSettingsScreen: React.FC = () => {
           onClick={() => navigate(RoutesView.SETTINGS_STORE)}
           leftIcon={<ArrowLeft className="w-3.5 h-3.5" />}
         >
-          Ir a Datos de la Tienda
+          {t('common.goToStoreSettings')}
         </Button>
       </div>
 
@@ -128,7 +130,7 @@ export const ShippingSettingsScreen: React.FC = () => {
         <div className="bg-white rounded-2xl border border-stone-200 py-16 flex flex-col items-center justify-center gap-3 text-stone-500">
           <Loader2 className="w-6 h-6 animate-spin text-maribel-700" />
           <span className="text-xs font-medium">
-            Cargando departamentos y ciudades de Paraguay...
+            {t('shipping.loading')}
           </span>
         </div>
       ) : (
@@ -138,7 +140,7 @@ export const ShippingSettingsScreen: React.FC = () => {
             <div className="flex items-center justify-between">
               <h2 className="text-xs font-bold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-maribel-700" />
-                <span>Departamentos ({departments.length})</span>
+                <span>{t('shipping.departmentsTitle', { count: departments.length })}</span>
               </h2>
             </div>
 
@@ -148,7 +150,7 @@ export const ShippingSettingsScreen: React.FC = () => {
                 type="text"
                 value={deptSearch}
                 onChange={(e) => setDeptSearch(e.target.value)}
-                placeholder="Buscar departamento..."
+                placeholder={t('shipping.searchDepartmentPlaceholder')}
                 className="w-full pl-8 pr-3 py-2 text-xs bg-stone-50 border border-stone-200 rounded-xl text-stone-800 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-maribel-700"
               />
             </div>
@@ -174,7 +176,7 @@ export const ShippingSettingsScreen: React.FC = () => {
                         {dept.name}
                       </p>
                       <p className="text-[11px] text-stone-500 mt-0.5">
-                        {activeCitiesCount}/{dept.cities.length} ciudades · Base:{' '}
+                        {t('shipping.citiesCount', { active: activeCitiesCount, total: dept.cities.length })}{' '}
                         <strong className="text-stone-700">
                           Gs. {formatGuarani(dept.defaultDeliveryFee)}
                         </strong>
@@ -188,7 +190,7 @@ export const ShippingSettingsScreen: React.FC = () => {
                           : 'bg-stone-100 text-stone-500'
                       }`}
                     >
-                      {dept.isActive ? 'Activo' : 'Inactivo'}
+                      {dept.isActive ? t('shipping.statusActive') : t('shipping.statusInactive')}
                     </span>
                   </button>
                 );
@@ -214,8 +216,8 @@ export const ShippingSettingsScreen: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <span className="text-xs font-semibold text-stone-600">
                       {selectedDept.isActive
-                        ? 'Envíos habilitados'
-                        : 'Departamento desactivado'}
+                        ? t('shipping.shippingEnabled')
+                        : t('shipping.departmentDisabled')}
                     </span>
                     <ToggleSwitch
                       checked={selectedDept.isActive}
@@ -224,7 +226,7 @@ export const ShippingSettingsScreen: React.FC = () => {
                       }
                       size="md"
                       activeColor="bg-emerald-600"
-                      ariaLabel={`Habilitar envíos en ${selectedDept.name}`}
+                      ariaLabel={t('shipping.toggleDeptAriaLabel', { name: selectedDept.name })}
                     />
                   </div>
                 </div>
@@ -233,11 +235,10 @@ export const ShippingSettingsScreen: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div className="flex-1">
                     <label className="block text-xs font-bold text-stone-800 mb-1">
-                      Tarifa Base del Departamento (Gs.)
+                      {t('shipping.baseFeeLabel')}
                     </label>
                     <p className="text-[11px] text-stone-500">
-                      Se aplica automáticamente a todas las ciudades de{' '}
-                      <strong>{selectedDept.name}</strong> que no tengan una tarifa propia.
+                      {t('shipping.baseFeeDesc', { name: selectedDept.name })}
                     </p>
                   </div>
 
@@ -273,7 +274,7 @@ export const ShippingSettingsScreen: React.FC = () => {
                       isLoading={isSavingDept}
                       leftIcon={<Save className="w-4 h-4" />}
                     >
-                      Guardar
+                      {t('common.save')}
                     </Button>
                   </div>
                 </div>
@@ -285,8 +286,10 @@ export const ShippingSettingsScreen: React.FC = () => {
                   <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
                     <Building2 className="w-4 h-4 text-maribel-700" />
                     <span>
-                      Ciudades / Distritos de {selectedDept.name} (
-                      {selectedDept.cities.length})
+                      {t('shipping.citiesTitle', {
+                        name: selectedDept.name,
+                        count: selectedDept.cities.length,
+                      })}
                     </span>
                   </h3>
 
@@ -296,7 +299,7 @@ export const ShippingSettingsScreen: React.FC = () => {
                       type="text"
                       value={citySearch}
                       onChange={(e) => setCitySearch(e.target.value)}
-                      placeholder="Filtrar ciudad..."
+                      placeholder={t('shipping.filterCityPlaceholder')}
                       className="w-full pl-8 pr-3 py-1.5 text-xs bg-stone-50 border border-stone-200 rounded-xl text-stone-800 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-maribel-700"
                     />
                   </div>
@@ -327,7 +330,7 @@ export const ShippingSettingsScreen: React.FC = () => {
 
                   {filteredCities.length === 0 && (
                     <div className="py-8 text-center text-xs text-stone-400">
-                      No se encontraron ciudades con esa búsqueda.
+                      {t('shipping.emptyCities')}
                     </div>
                   )}
                 </div>

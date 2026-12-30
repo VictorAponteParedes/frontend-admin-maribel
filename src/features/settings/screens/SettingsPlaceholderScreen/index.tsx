@@ -3,6 +3,7 @@ import { ArrowLeft, Clock, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui';
 import { RoutesView } from '@/navigation/routes';
+import { useTranslation } from '@/locale';
 
 export interface SettingsPlaceholderScreenProps {
   title: string;
@@ -16,9 +17,10 @@ export const SettingsPlaceholderScreen: React.FC<SettingsPlaceholderScreenProps>
   title,
   description,
   icon: Icon,
-  badge = 'En desarrollo',
+  badge,
   bulletPoints = [],
 }) => {
+  const { t } = useTranslation('settings');
   const navigate = useNavigate();
 
   return (
@@ -27,9 +29,9 @@ export const SettingsPlaceholderScreen: React.FC<SettingsPlaceholderScreenProps>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-stone-500 mb-1">
-            <span>Sistema</span>
+            <span>{t('breadcrumb.system')}</span>
             <span>/</span>
-            <span>Configuración</span>
+            <span>{t('breadcrumb.settings')}</span>
             <span>/</span>
             <span className="text-maribel-700 font-semibold">{title}</span>
           </div>
@@ -46,7 +48,7 @@ export const SettingsPlaceholderScreen: React.FC<SettingsPlaceholderScreenProps>
           onClick={() => navigate(RoutesView.SETTINGS_STORE)}
           leftIcon={<ArrowLeft className="w-3.5 h-3.5" />}
         >
-          <span>Ir a Datos de la Tienda</span>
+          <span>{t('common.goToStoreSettings')}</span>
         </Button>
       </div>
 
@@ -59,13 +61,13 @@ export const SettingsPlaceholderScreen: React.FC<SettingsPlaceholderScreenProps>
         <div className="max-w-md mx-auto space-y-2">
           <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
             <Clock className="w-3.5 h-3.5" />
-            <span>{badge}</span>
+            <span>{badge || t('placeholder.defaultBadge')}</span>
           </div>
           <h3 className="text-lg font-bold text-stone-900 font-serif">
-            Módulo {title}
+            {t('placeholder.moduleHeading', { title })}
           </h3>
           <p className="text-xs text-stone-500 leading-relaxed">
-            Esta vista independiente está preparada para su configuración detallada en las siguientes fases del sistema.
+            {t('placeholder.description')}
           </p>
         </div>
 
@@ -73,7 +75,7 @@ export const SettingsPlaceholderScreen: React.FC<SettingsPlaceholderScreenProps>
           <div className="max-w-md mx-auto bg-stone-50 border border-stone-200/70 rounded-xl p-4 text-left space-y-2">
             <span className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-maribel-700" />
-              Características planificadas:
+              {t('placeholder.plannedFeatures')}
             </span>
             <ul className="space-y-1.5 text-xs text-stone-600">
               {bulletPoints.map((point, index) => (

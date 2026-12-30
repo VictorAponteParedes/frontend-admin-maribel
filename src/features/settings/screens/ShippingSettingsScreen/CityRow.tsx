@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, RotateCcw, Trash2 } from 'lucide-react';
 import { ToggleSwitch } from '@/componentes/ToggleSwitch';
 import { formatGuarani, parseGuarani } from '@/utils/formatters';
+import { useTranslation } from '@/locale';
 import { CityLocation } from '../../services/locations.service';
 
 interface CityRowProps {
@@ -20,6 +21,7 @@ export const CityRow: React.FC<CityRowProps> = ({
   onUpdateCity,
   onDeleteCity,
 }) => {
+  const { t } = useTranslation('settings');
   const [feeInput, setFeeInput] = useState<string>(
     city.deliveryFee !== null ? formatGuarani(city.deliveryFee) : ''
   );
@@ -70,7 +72,7 @@ export const CityRow: React.FC<CityRowProps> = ({
 
   const handleDelete = async () => {
     const confirmed = window.confirm(
-      `¿Eliminar la ciudad "${city.name}"?`
+      t('shipping.cityRow.deleteConfirm', { name: city.name })
     );
     if (!confirmed) return;
     await onDeleteCity(city.id);
@@ -91,18 +93,18 @@ export const CityRow: React.FC<CityRowProps> = ({
           disabled={isSaving}
           size="sm"
           activeColor="bg-emerald-600"
-          ariaLabel={`Activar o desactivar ${city.name}`}
+          ariaLabel={t('shipping.cityRow.toggleAriaLabel', { name: city.name })}
         />
         <div className="min-w-0">
           <p className="text-xs font-bold text-stone-900 truncate">{city.name}</p>
           <p className="text-[11px] text-stone-500">
             {city.deliveryFee !== null ? (
               <span className="text-maribel-700 font-semibold">
-                Tarifa personalizada: Gs. {formatGuarani(city.deliveryFee)}
+                {t('shipping.cityRow.customFee', { fee: formatGuarani(city.deliveryFee) })}
               </span>
             ) : (
               <span>
-                Hereda del departamento: Gs. {formatGuarani(departmentDefaultFee)}
+                {t('shipping.cityRow.inheritedFee', { fee: formatGuarani(departmentDefaultFee) })}
               </span>
             )}
           </p>
@@ -133,7 +135,7 @@ export const CityRow: React.FC<CityRowProps> = ({
           type="button"
           onClick={handleSaveFee}
           disabled={!hasChanged || isSaving}
-          title="Guardar tarifa"
+          title={t('shipping.cityRow.saveFeeTooltip')}
           className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
             hasChanged
               ? 'bg-maribel-700 border-maribel-700 text-white hover:bg-maribel-800'
@@ -148,7 +150,7 @@ export const CityRow: React.FC<CityRowProps> = ({
             type="button"
             onClick={handleResetToDepartment}
             disabled={isSaving}
-            title="Usar tarifa base del departamento"
+            title={t('shipping.cityRow.resetFeeTooltip')}
             className="p-1.5 rounded-lg border border-stone-200 text-stone-500 hover:text-maribel-700 hover:bg-rose-50 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -159,7 +161,7 @@ export const CityRow: React.FC<CityRowProps> = ({
           type="button"
           onClick={handleDelete}
           disabled={isSaving}
-          title="Eliminar ciudad"
+          title={t('shipping.cityRow.deleteTooltip')}
           className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
         >
           <Trash2 className="w-3.5 h-3.5" />

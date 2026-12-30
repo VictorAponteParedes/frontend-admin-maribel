@@ -5,6 +5,7 @@ import {
   locationsService,
 } from '../services/locations.service';
 import { toast } from '@/store/useToastStore';
+import { t } from '@/locale';
 
 interface LocationsState {
   departments: DepartmentLocation[];
@@ -51,9 +52,9 @@ export const useLocationsStore = create<LocationsState>((set) => ({
       const message =
         err instanceof Error
           ? err.message
-          : 'Error al cargar departamentos y ciudades.';
+          : t('settings.toasts.locationsFetchErrorFallback');
       set({ error: message, isLoading: false });
-      toast.error('Error', message);
+      toast.error(t('settings.toasts.locationsErrorTitle'), message);
     }
   },
 
@@ -64,14 +65,16 @@ export const useLocationsStore = create<LocationsState>((set) => ({
         departments: state.departments.map((d) => (d.id === id ? updated : d)),
       }));
       toast.success(
-        'Departamento actualizado',
-        `Se guardaron los cambios de ${updated.name}.`
+        t('settings.toasts.deptUpdatedTitle'),
+        t('settings.toasts.deptUpdatedMessage', { name: updated.name })
       );
       return true;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo actualizar el departamento.';
-      toast.error('Error', message);
+        err instanceof Error
+          ? err.message
+          : t('settings.toasts.deptUpdateErrorFallback');
+      toast.error(t('settings.toasts.locationsErrorTitle'), message);
       return false;
     }
   },
@@ -91,12 +94,17 @@ export const useLocationsStore = create<LocationsState>((set) => ({
             : d
         ),
       }));
-      toast.success('Ciudad agregada', `"${created.name}" fue creada con éxito.`);
+      toast.success(
+        t('settings.toasts.cityCreatedTitle'),
+        t('settings.toasts.cityCreatedMessage', { name: created.name })
+      );
       return created;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo agregar la ciudad.';
-      toast.error('Error', message);
+        err instanceof Error
+          ? err.message
+          : t('settings.toasts.cityCreateErrorFallback');
+      toast.error(t('settings.toasts.locationsErrorTitle'), message);
       return null;
     }
   },
@@ -114,12 +122,17 @@ export const useLocationsStore = create<LocationsState>((set) => ({
             : d
         ),
       }));
-      toast.success('Ciudad actualizada', `Se actualizó "${updated.name}".`);
+      toast.success(
+        t('settings.toasts.cityUpdatedTitle'),
+        t('settings.toasts.cityUpdatedMessage', { name: updated.name })
+      );
       return true;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo actualizar la ciudad.';
-      toast.error('Error', message);
+        err instanceof Error
+          ? err.message
+          : t('settings.toasts.cityUpdateErrorFallback');
+      toast.error(t('settings.toasts.locationsErrorTitle'), message);
       return false;
     }
   },
@@ -134,12 +147,17 @@ export const useLocationsStore = create<LocationsState>((set) => ({
             : d
         ),
       }));
-      toast.success('Ciudad eliminada', 'La ciudad se eliminó correctamente.');
+      toast.success(
+        t('settings.toasts.cityDeletedTitle'),
+        t('settings.toasts.cityDeletedMessage')
+      );
       return true;
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'No se pudo eliminar la ciudad.';
-      toast.error('Error', message);
+        err instanceof Error
+          ? err.message
+          : t('settings.toasts.cityDeleteErrorFallback');
+      toast.error(t('settings.toasts.locationsErrorTitle'), message);
       return false;
     }
   },

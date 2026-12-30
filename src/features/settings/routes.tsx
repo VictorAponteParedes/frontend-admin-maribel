@@ -6,6 +6,7 @@ import { PrivateLayout } from '../../navigation/PrivateLayout';
 import { RoutesView } from '../../navigation/routes';
 import type { RouteConfig } from '../../navigation/types';
 import { LoadingSpinner } from '@/components/ui';
+import { useTranslation } from '@/locale';
 import { SettingsPlaceholderScreen } from './screens/SettingsPlaceholderScreen';
 
 const StoreSettingsScreen = lazyLoad(() =>
@@ -26,6 +27,29 @@ const ShippingSettingsScreen = lazyLoad(() =>
   }))
 );
 
+const SettingsRouteLoader: React.FC<{ messageKey: 'store' | 'inventory' | 'shipping' }> = ({
+  messageKey,
+}) => {
+  const { t } = useTranslation('settings');
+  return <LoadingSpinner fullScreen message={t(`loading.${messageKey}`)} />;
+};
+
+const WhatsAppSettingsPlaceholder: React.FC = () => {
+  const { t } = useTranslation('settings');
+  return (
+    <SettingsPlaceholderScreen
+      title={t('whatsapp.title')}
+      description={t('whatsapp.description')}
+      icon={MessageSquare}
+      bulletPoints={[
+        t('whatsapp.bullets.welcome'),
+        t('whatsapp.bullets.maps'),
+        t('whatsapp.bullets.directLink'),
+      ]}
+    />
+  );
+};
+
 export const SETTINGS_ROUTES: RouteConfig[] = [
   {
     path: RoutesView.SETTINGS,
@@ -37,7 +61,7 @@ export const SETTINGS_ROUTES: RouteConfig[] = [
     path: RoutesView.SETTINGS_STORE,
     element: (
       <PrivateLayout>
-        <Suspense fallback={<LoadingSpinner fullScreen message="Cargando datos de la tienda..." />}>
+        <Suspense fallback={<SettingsRouteLoader messageKey="store" />}>
           <StoreSettingsScreen />
         </Suspense>
       </PrivateLayout>
@@ -49,7 +73,7 @@ export const SETTINGS_ROUTES: RouteConfig[] = [
     path: RoutesView.SETTINGS_INVENTORY,
     element: (
       <PrivateLayout>
-        <Suspense fallback={<LoadingSpinner fullScreen message="Cargando ajustes de inventario..." />}>
+        <Suspense fallback={<SettingsRouteLoader messageKey="inventory" />}>
           <InventorySettingsScreen />
         </Suspense>
       </PrivateLayout>
@@ -61,7 +85,7 @@ export const SETTINGS_ROUTES: RouteConfig[] = [
     path: RoutesView.SETTINGS_SHIPPING,
     element: (
       <PrivateLayout>
-        <Suspense fallback={<LoadingSpinner fullScreen message="Cargando tarifas de envío..." />}>
+        <Suspense fallback={<SettingsRouteLoader messageKey="shipping" />}>
           <ShippingSettingsScreen />
         </Suspense>
       </PrivateLayout>
@@ -73,16 +97,7 @@ export const SETTINGS_ROUTES: RouteConfig[] = [
     path: RoutesView.SETTINGS_WHATSAPP,
     element: (
       <PrivateLayout>
-        <SettingsPlaceholderScreen
-          title="Integración WhatsApp"
-          description="Plantillas de mensajes automáticos y enlace flotante para clientes."
-          icon={MessageSquare}
-          bulletPoints={[
-            'Plantilla personalizada de bienvenida y confirmación de pedidos.',
-            'Mensaje automático con enlace de Google Maps para retiro en local.',
-            'Enlace directo para canal de ventas y atención por WhatsApp.',
-          ]}
-        />
+        <WhatsAppSettingsPlaceholder />
       </PrivateLayout>
     ),
     isProtected: true,
