@@ -42,22 +42,22 @@ export const StoreFooterPreviewCard: React.FC<StoreFooterPreviewCardProps> = ({
 }) => {
   const { t } = useTranslation('settings');
   const {
-    tradeName = 'Maribel Tienda de Regalos',
-    storeBio = 'Perfumería fina, fragancias exclusivas y detalles especiales con atención cálida en Pedro Juan Caballero y envíos a todo Paraguay.',
-    legalName = 'Maribel Escriva',
-    taxId = '4815234-7',
-    whatsappNumber = '0986 314 630',
-    businessPhone = '0986 314 630',
-    address = 'Avda. Dr. Francia e/ Tte. Herrero',
-    city = 'Pedro Juan Caballero',
-    country = 'Paraguay',
-    mapsUrl = 'https://maps.google.com/?q=Pedro+Juan+Caballero',
-    openingHours = 'Lunes a Sábados: 07:30 a 19:30 hs',
+    tradeName = '',
+    storeBio = '',
+    legalName = '',
+    taxId = '',
+    whatsappNumber = '',
+    businessPhone = '',
+    address = '',
+    city = '',
+    country = '',
+    mapsUrl = '',
+    openingHours = '',
     instagramUrl = '',
     facebookUrl = '',
     tiktokUrl = '',
-    logoUrl = '/logo-maribel.png',
-    footerCopyright = '© 2026 Maribel Tienda de Regalos. Todos los derechos reservados.',
+    logoUrl = '',
+    footerCopyright = '',
   } = settings;
 
   const whatsappClean = whatsappNumber.replace(/\D/g, '');

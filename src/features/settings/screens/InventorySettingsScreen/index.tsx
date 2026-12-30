@@ -18,6 +18,8 @@ import { useSettingsStore } from '../../store/useSettingsStore';
 import { useInventoryStore } from '@/store/useInventoryStore';
 import { toast } from '@/store/useToastStore';
 import { useTranslation } from '@/locale';
+import { formatCurrency } from '@/utils/formatters';
+import { resolveImageUrl } from '@/services/files.service';
 
 export const InventorySettingsScreen: React.FC = () => {
   const { t } = useTranslation('settings');
@@ -44,6 +46,8 @@ export const InventorySettingsScreen: React.FC = () => {
   }, [fetchSettings, fetchProducts, products.length]);
 
   const affectedProducts = products.filter((p) => p.stock <= lowStockThreshold);
+  const previewProduct =
+    products.find((p) => p.isWebVisible) || products[0] || null;
 
   useEffect(() => {
     setShowStockInWeb(settings.showStockInWeb ?? true);
@@ -372,38 +376,64 @@ export const InventorySettingsScreen: React.FC = () => {
               </span>
             </div>
 
-            {/* Simulación del ProductCard de la Web */}
-            <div className="max-w-[260px] mx-auto bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden">
-              <div className="relative bg-stone-100 h-36 flex items-center justify-center">
-                <Package className="w-10 h-10 text-stone-300" />
-                <span className="absolute bottom-2 right-2 bg-white/95 text-stone-700 text-[10px] font-semibold px-2 py-0.5 rounded shadow-2xs">
-                  85ml
-                </span>
-              </div>
-              <div className="p-3.5 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#9b7036]">
-                    PUMA
-                  </span>
-                  {showStockInWeb && (
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      {t('inventory.preview.sampleStock')}
+            {/* Simulación del ProductCard de la Web usando un producto real de BD */}
+            {previewProduct ? (
+              <div className="max-w-[260px] mx-auto bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden">
+                <div className="relative bg-stone-100 h-36 flex items-center justify-center overflow-hidden">
+                  {previewProduct.imageUrl ? (
+                    <img
+                      src={resolveImageUrl(previewProduct.imageUrl)}
+                      alt={previewProduct.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <Package className="w-10 h-10 text-stone-300" />
+                  )}
+                  {previewProduct.size && (
+                    <span className="absolute bottom-2 right-2 bg-white/95 text-stone-700 text-[10px] font-semibold px-2 py-0.5 rounded shadow-2xs">
+                      {previewProduct.size}
                     </span>
                   )}
                 </div>
-                <p className="font-serif font-bold text-sm text-stone-900 truncate">
-                  {t('inventory.preview.sampleProduct')}
-                </p>
-                <div className="pt-2 flex items-center justify-between">
-                  <span className="font-bold text-sm text-[#5a061a]">
-                    Gs. 160.000
-                  </span>
-                  <span className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-rose-50 text-[#5a061a]">
-                    {t('inventory.preview.addButton')}
-                  </span>
+                <div className="p-3.5 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#9b7036] truncate">
+                      {previewProduct.brand}
+                    </span>
+                    {showStockInWeb && (
+                      <span
+                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${
+                          previewProduct.stock <= 0
+                            ? 'bg-rose-50 text-rose-700 border-rose-200'
+                            : previewProduct.stock <= lowStockThreshold
+                            ? 'bg-amber-50 text-amber-800 border-amber-200'
+                            : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        }`}
+                      >
+                        {previewProduct.stock <= 0
+                          ? 'Agotado'
+                          : `Stock: ${previewProduct.stock} uds`}
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-serif font-bold text-sm text-stone-900 truncate">
+                    {previewProduct.name}
+                  </p>
+                  <div className="pt-2 flex items-center justify-between">
+                    <span className="font-bold text-sm text-[#5a061a]">
+                      {formatCurrency(previewProduct.price)}
+                    </span>
+                    <span className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-rose-50 text-[#5a061a]">
+                      {t('inventory.preview.addButton')}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
+            ) : (
+              <div className="max-w-[260px] mx-auto bg-stone-50 rounded-2xl border border-dashed border-stone-200 p-6 text-center text-xs text-stone-400">
+                Aún no hay productos cargados en el inventario para previsualizar.
+              </div>
+            )}
 
             <p className="text-[11px] text-stone-500 text-center leading-relaxed">
               {t('inventory.preview.footerNote')}

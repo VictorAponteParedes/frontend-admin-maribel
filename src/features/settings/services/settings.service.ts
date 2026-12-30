@@ -42,40 +42,38 @@ export const mapBackendSettingsToStoreSettings = (
   raw: BackendWebSettings
 ): StoreGeneralSettings => {
   return {
-    tradeName: raw.tradeName || 'Maribel Tienda de Regalos',
-    storeBio:
-      raw.storeBio ||
-      'Perfumería fina, fragancias exclusivas y detalles especiales con atención cálida en Pedro Juan Caballero y envíos a todo Paraguay.',
-    legalName: raw.legalName || 'Maribel Escriva',
-    taxId: raw.taxId || '4815234-7',
-    whatsappNumber: raw.whatsappNumber || '0986 314 630',
-    businessPhone: raw.businessPhone || '0986 314 630',
-    address: raw.storeAddress || 'Avda. Dr. Francia e/ Tte. Herrero',
-    city: raw.city || 'Pedro Juan Caballero',
-    country: raw.country || 'Paraguay',
-    mapsUrl: raw.mapsUrl || 'https://maps.google.com/?q=Pedro+Juan+Caballero',
-    openingHours: raw.openingHours || 'Lunes a Sábados: 07:30 a 19:30 hs',
-    instagramUrl:
-      raw.instagramUrl || 'https://instagram.com/maribel_tiendaderegalos',
-    facebookUrl: raw.facebookUrl || '',
-    tiktokUrl: raw.tiktokUrl || '',
-    logoUrl: raw.logoUrl || '/logo-maribel.png',
-    footerCopyright:
-      raw.footerCopyright ||
-      '© 2026 Maribel Tienda de Regalos. Todos los derechos reservados.',
-    announcementText:
-      raw.announcementText ??
-      'Envíos a todo el país · Caja de lujo de obsequio con tarjeta dedicatoria en compras desde Gs. 250.000',
-    announcementActive:
-      raw.announcementActive !== undefined ? raw.announcementActive : true,
+    tradeName: raw.tradeName ?? '',
+    storeBio: raw.storeBio ?? '',
+    legalName: raw.legalName ?? '',
+    taxId: raw.taxId ?? '',
+    whatsappNumber: raw.whatsappNumber ?? '',
+    businessPhone: raw.businessPhone ?? '',
+    address: raw.storeAddress ?? '',
+    city: raw.city ?? '',
+    country: raw.country ?? '',
+    mapsUrl: raw.mapsUrl ?? '',
+    openingHours: raw.openingHours ?? '',
+    instagramUrl: raw.instagramUrl ?? '',
+    facebookUrl: raw.facebookUrl ?? '',
+    tiktokUrl: raw.tiktokUrl ?? '',
+    logoUrl: raw.logoUrl ?? '',
+    footerCopyright: raw.footerCopyright ?? '',
+    announcementText: raw.announcementText ?? '',
+    announcementActive: Boolean(raw.announcementActive ?? false),
     freeShippingThreshold:
-      raw.freeShippingThreshold !== undefined ? Number(raw.freeShippingThreshold) : 250000,
+      raw.freeShippingThreshold !== undefined && raw.freeShippingThreshold !== null
+        ? Number(raw.freeShippingThreshold)
+        : 0,
     showStockInWeb:
-      raw.showStockInWeb !== undefined ? raw.showStockInWeb : true,
+      raw.showStockInWeb !== undefined ? Boolean(raw.showStockInWeb) : true,
     lowStockThreshold:
-      raw.lowStockThreshold !== undefined ? Number(raw.lowStockThreshold) : 5,
+      raw.lowStockThreshold !== undefined && raw.lowStockThreshold !== null
+        ? Number(raw.lowStockThreshold)
+        : 5,
     blockOutOfStockOrders:
-      raw.blockOutOfStockOrders !== undefined ? raw.blockOutOfStockOrders : true,
+      raw.blockOutOfStockOrders !== undefined
+        ? Boolean(raw.blockOutOfStockOrders)
+        : true,
   };
 };
 
