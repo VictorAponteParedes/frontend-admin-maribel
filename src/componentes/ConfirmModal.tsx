@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { AlertTriangle, HelpCircle, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { useTranslation } from '@/locale';
 
 export type ConfirmVariant = 'danger' | 'warning' | 'primary';
 
@@ -21,14 +22,19 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
   isOpen,
   onClose,
   onConfirm,
-  title = '¿Estás seguro?',
-  description = 'Esta acción no se puede deshacer.',
+  title,
+  description,
   itemTitle,
-  confirmText = 'Eliminar',
-  cancelText = 'Cancelar',
+  confirmText,
+  cancelText,
   variant = 'danger',
   isLoading = false,
 }) => {
+  const { t } = useTranslation('common');
+  const resolvedTitle = title ?? t('confirmModal.defaultTitle');
+  const resolvedDescription = description ?? t('confirmModal.defaultDescription');
+  const resolvedConfirmText = confirmText ?? t('confirmModal.defaultConfirm');
+  const resolvedCancelText = cancelText ?? t('confirmModal.defaultCancel');
   // Manejo de la tecla Escape para cerrar
   useEffect(() => {
     if (!isOpen) return;
@@ -95,7 +101,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             onClick={onClose}
             disabled={isLoading}
             className="text-stone-400 hover:text-stone-600 p-1 rounded-lg hover:bg-stone-100 transition-colors cursor-pointer disabled:opacity-40"
-            aria-label="Cerrar modal"
+            aria-label={t('closeModal')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -110,7 +116,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
           </div>
 
           <h3 className="font-serif font-bold text-lg text-stone-900 mb-2">
-            {title}
+            {resolvedTitle}
           </h3>
 
           {itemTitle && (
@@ -120,7 +126,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
           )}
 
           <div className="text-stone-600 text-sm leading-relaxed mb-6">
-            {description}
+            {resolvedDescription}
           </div>
 
           {/* Botones de acción */}
@@ -133,7 +139,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
               disabled={isLoading}
               className="flex-1"
             >
-              {cancelText}
+              {resolvedCancelText}
             </Button>
             <Button
               type="button"
@@ -143,7 +149,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
               isLoading={isLoading}
               className="flex-1"
             >
-              {confirmText}
+              {resolvedConfirmText}
             </Button>
           </div>
         </div>

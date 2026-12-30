@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AppInput } from './AppInput';
 import { Button } from './Button';
+import { useTranslation } from '@/locale';
 
 export interface DatePickerInputProps {
   label?: string;
@@ -13,22 +14,19 @@ export interface DatePickerInputProps {
   align?: 'left' | 'right';
 }
 
-const MONTH_NAMES = [
-  'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-  'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
-];
-
-const DAYS_OF_WEEK = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
-
 export const DatePickerInput: React.FC<DatePickerInputProps> = ({
   label,
   value,
   onChange,
   error,
-  placeholder = 'DD/MM/AAAA',
+  placeholder,
   allowClear = false,
   align = 'left',
 }) => {
+  const { t } = useTranslation('common');
+  const monthNames = t('datePicker.months', { returnObjects: true }) as string[];
+  const daysOfWeek = t('datePicker.days', { returnObjects: true }) as string[];
+  const resolvedPlaceholder = placeholder ?? t('datePicker.placeholder');
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -129,7 +127,7 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
           label={label}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
+          placeholder={resolvedPlaceholder}
           error={error}
           readOnly
           className="cursor-pointer font-mono font-medium"
@@ -143,7 +141,7 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
                     onChange('');
                   }}
                   className="p-1 text-stone-300 hover:text-stone-600 transition-colors"
-                  title="Limpiar fecha"
+                  title={t('datePicker.clearTooltip')}
                 >
                   <X className="w-3.5 h-3.5" />
                 </Button>
@@ -172,7 +170,7 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
           {/* Header con Mes/Año y botones */}
           <div className="flex items-center justify-between mb-3 px-1">
             <span className="text-xs font-bold text-stone-800 font-serif">
-              {MONTH_NAMES[viewMonth]} {viewYear}
+              {monthNames[viewMonth]} {viewYear}
             </span>
             <div className="flex items-center space-x-1">
               <button
@@ -194,7 +192,7 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
 
           {/* Días de la semana */}
           <div className="grid grid-cols-7 gap-1 text-center mb-1">
-            {DAYS_OF_WEEK.map((d) => (
+            {daysOfWeek.map((d) => (
               <span key={d} className="text-[10px] font-bold text-stone-400 uppercase">
                 {d}
               </span>
@@ -237,14 +235,14 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
               onClick={handleToday}
               className="text-maribel-700 font-semibold hover:underline"
             >
-              Hoy
+              {t('datePicker.today')}
             </button>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
               className="text-stone-400 hover:text-stone-600"
             >
-              Cerrar
+              {t('datePicker.close')}
             </button>
           </div>
         </div>

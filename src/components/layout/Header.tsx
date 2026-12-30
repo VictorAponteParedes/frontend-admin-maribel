@@ -1,6 +1,7 @@
 import React from 'react';
 import { Globe } from 'lucide-react';
 import { useAppConfigStore } from '@/store/useAppConfigStore';
+import { useTranslation } from '@/locale';
 
 export interface HeaderProps {
   title: string;
@@ -9,6 +10,7 @@ export interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ title, subtitle, action }) => {
+  const { t } = useTranslation('common');
   const { language, changeLanguage } = useAppConfigStore();
 
   const toggleLanguage = () => {
@@ -31,7 +33,7 @@ export const Header: React.FC<HeaderProps> = ({ title, subtitle, action }) => {
           type="button"
           onClick={toggleLanguage}
           className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white text-xs font-medium text-stone-600 hover:bg-stone-50"
-          title="Switch language"
+          title={t('switchLanguage')}
         >
           <Globe className="w-3.5 h-3.5 text-stone-400" />
           <span className="uppercase">{language}</span>

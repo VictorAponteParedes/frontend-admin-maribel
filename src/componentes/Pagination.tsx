@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
+import { useTranslation } from '@/locale';
 
 export interface PaginationProps {
   currentPage: number;
@@ -26,6 +27,7 @@ export const Pagination: React.FC<PaginationProps> = ({
   siblingCount = 1,
   className = '',
 }) => {
+  const { t } = useTranslation('common');
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
 
   // Generación inteligente de rango de páginas con elipsis (...)
@@ -92,12 +94,12 @@ export const Pagination: React.FC<PaginationProps> = ({
       <div className="flex flex-wrap items-center gap-4">
         {showPageSizeSelector && onPageSizeChange && (
           <div className="flex items-center space-x-2">
-            <span className="text-stone-500 font-medium whitespace-nowrap">Mostrar</span>
+            <span className="text-stone-500 font-medium whitespace-nowrap">{t('pagination.show')}</span>
             <select
               value={pageSize}
               onChange={handlePageSizeChange}
               className="px-2.5 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-stone-700 font-medium text-xs focus:outline-none focus:ring-1 focus:ring-maribel-600 focus:border-maribel-600 transition-colors cursor-pointer"
-              aria-label="Cantidad de elementos por página"
+              aria-label={t('pagination.perPageAriaLabel')}
             >
               {pageSizeOptions.map((option) => (
                 <option key={option} value={option}>
@@ -105,7 +107,7 @@ export const Pagination: React.FC<PaginationProps> = ({
                 </option>
               ))}
             </select>
-            <span className="text-stone-500 font-medium whitespace-nowrap">por página</span>
+            <span className="text-stone-500 font-medium whitespace-nowrap">{t('pagination.perPage')}</span>
           </div>
         )}
 
@@ -113,12 +115,12 @@ export const Pagination: React.FC<PaginationProps> = ({
           <div className="text-stone-500 font-medium">
             {totalItems > 0 ? (
               <span>
-                Mostrando <strong className="font-semibold text-stone-700">{startItem}</strong> -{' '}
-                <strong className="font-semibold text-stone-700">{endItem}</strong> de{' '}
-                <strong className="font-semibold text-stone-700">{totalItems}</strong> registros
+                {t('pagination.showing')} <strong className="font-semibold text-stone-700">{startItem}</strong> -{' '}
+                <strong className="font-semibold text-stone-700">{endItem}</strong> {t('pagination.of')}{' '}
+                <strong className="font-semibold text-stone-700">{totalItems}</strong> {t('pagination.records')}
               </span>
             ) : (
-              <span>Sin registros para mostrar</span>
+              <span>{t('pagination.noRecords')}</span>
             )}
           </div>
         )}
@@ -132,8 +134,8 @@ export const Pagination: React.FC<PaginationProps> = ({
           onClick={() => handlePageChange(1)}
           disabled={currentPage <= 1}
           className="p-1.5 rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-50 hover:text-stone-900 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-all"
-          title="Primera página"
-          aria-label="Primera página"
+          title={t('pagination.firstPage')}
+          aria-label={t('pagination.firstPage')}
         >
           <ChevronsLeft className="w-4 h-4" />
         </button>
@@ -144,8 +146,8 @@ export const Pagination: React.FC<PaginationProps> = ({
           onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage <= 1}
           className="p-1.5 rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-50 hover:text-stone-900 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-all"
-          title="Página anterior"
-          aria-label="Página anterior"
+          title={t('pagination.prevPage')}
+          aria-label={t('pagination.prevPage')}
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -177,7 +179,7 @@ export const Pagination: React.FC<PaginationProps> = ({
                     : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900 border border-transparent'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
-                aria-label={`Página ${pageNumber}`}
+                aria-label={t('pagination.pageNumber', { page: pageNumber })}
               >
                 {pageNumber}
               </button>
@@ -191,8 +193,8 @@ export const Pagination: React.FC<PaginationProps> = ({
           onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
           className="p-1.5 rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-50 hover:text-stone-900 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-all"
-          title="Página siguiente"
-          aria-label="Página siguiente"
+          title={t('pagination.nextPage')}
+          aria-label={t('pagination.nextPage')}
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -203,8 +205,8 @@ export const Pagination: React.FC<PaginationProps> = ({
           onClick={() => handlePageChange(totalPages)}
           disabled={currentPage >= totalPages}
           className="p-1.5 rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-50 hover:text-stone-900 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-all"
-          title="Última página"
-          aria-label="Última página"
+          title={t('pagination.lastPage')}
+          aria-label={t('pagination.lastPage')}
         >
           <ChevronsRight className="w-4 h-4" />
         </button>

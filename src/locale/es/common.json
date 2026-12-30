@@ -12,5 +12,107 @@
   "inactive": "Inactivo",
   "filter": "Filtrar",
   "loading": "Cargando módulo...",
-  "currency": "COP ($)"
+  "currency": "PYG (Gs.)",
+  "switchLanguage": "Cambiar idioma",
+  "closeModal": "Cerrar modal",
+  "closeNotification": "Cerrar notificación",
+  "restricted": {
+    "title": "Acceso Restringido",
+    "description": "Tu rol de usuario no cuenta con los permisos necesarios para acceder a este módulo. Si crees que se trata de un error, solicita acceso a un Super Administrador.",
+    "backToDashboard": "Volver al Dashboard"
+  },
+  "errorBoundary": {
+    "title": "Algo salió mal",
+    "fallbackMessage": "Ocurrió un error inesperado.",
+    "reload": "Recargar aplicación"
+  },
+  "confirmModal": {
+    "defaultTitle": "¿Estás seguro?",
+    "defaultDescription": "Esta acción no se puede deshacer.",
+    "defaultConfirm": "Eliminar",
+    "defaultCancel": "Cancelar"
+  },
+  "pagination": {
+    "show": "Mostrar",
+    "perPage": "por página",
+    "perPageAriaLabel": "Cantidad de elementos por página",
+    "showing": "Mostrando",
+    "of": "de",
+    "records": "registros",
+    "noRecords": "Sin registros para mostrar",
+    "firstPage": "Primera página",
+    "prevPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "lastPage": "Última página",
+    "pageNumber": "Página {{page}}"
+  },
+  "categorySelect": {
+    "placeholder": "Seleccionar categoría",
+    "allOptionLabel": "Todas las categorías",
+    "clearTooltip": "Limpiar categoría",
+    "searchPlaceholder": "Buscar categoría...",
+    "inactiveBadge": "Inactiva",
+    "empty": "No hay categorías disponibles."
+  },
+  "barcodeScanner": {
+    "title": "Escanear Código de Barras",
+    "subtitle": "Apunta la cámara al código de la caja o producto",
+    "closeCameraTooltip": "Cerrar cámara",
+    "initializing": "Solicitando permiso y activando cámara...",
+    "errorTitle": "No se pudo abrir la cámara",
+    "errorDescription": "Asegúrate de permitir el acceso a la cámara en los permisos de tu navegador.",
+    "errorFallback": "No se pudo acceder a la cámara. Por favor verifica los permisos en el navegador.",
+    "closeButton": "Cerrar",
+    "detectedTitle": "¡Código Detectado!",
+    "centerHint": "Centra el código de barras dentro del marco",
+    "supportedFormats": "Compatible con códigos EAN-13, UPC, Code 128 y QR. Al escanearlo se autocompletará el campo.",
+    "cancelButton": "Cancelar"
+  },
+  "imageUploader": {
+    "defaultLabel": "Fotos / Galería del Perfume",
+    "subtitle": "La primera foto es la portada principal",
+    "photoAlt": "Foto {{index}}",
+    "coverBadge": "Portada",
+    "setPrimaryTooltip": "Establecer como foto principal",
+    "primaryButton": "Principal",
+    "removeTooltip": "Quitar foto",
+    "uploadingShort": "Subiendo...",
+    "addPhoto": "+ Foto",
+    "photoNumber": "Foto {{number}}",
+    "uploadingLong": "Subiendo fotos...",
+    "uploadButton": "Subir fotos desde equipo",
+    "urlPlaceholder": "O pega una URL de imagen...",
+    "addButton": "Agregar",
+    "toasts": {
+      "limitTitle": "Límite alcanzado",
+      "limitMessage": "Máximo {{max}} imágenes por producto.",
+      "uploadedTitle": "Fotos subidas",
+      "uploadedMessage": "Se cargaron {{count}} imagen(es) con éxito.",
+      "uploadErrorTitle": "Error al subir",
+      "uploadErrorFallback": "Error al subir una o más imágenes.",
+      "primaryUpdatedTitle": "Foto principal actualizada",
+      "primaryUpdatedMessage": "La imagen seleccionada ahora es la portada."
+    }
+  },
+  "datePicker": {
+    "placeholder": "DD/MM/AAAA",
+    "clearTooltip": "Limpiar fecha",
+    "today": "Hoy",
+    "close": "Cerrar",
+    "months": [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio",
+      "Julio",
+      "Agosto",
+      "Septiembre",
+      "Octubre",
+      "Noviembre",
+      "Diciembre"
+    ],
+    "days": ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"]
+  }
 }

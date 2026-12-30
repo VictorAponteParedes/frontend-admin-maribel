@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Check, AlertTriangle, X, Info } from 'lucide-react';
 import { ToastItem, ToastType } from '../types/toast';
+import { useTranslation } from '@/locale';
 
 interface ToastProps {
   toast: ToastItem;
@@ -54,6 +55,7 @@ const getVariantConfig = (type: ToastType): ToastVariantConfig => {
 };
 
 export const Toast: React.FC<ToastProps> = ({ toast, onDismiss }) => {
+  const { t } = useTranslation('common');
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const remainingTimeRef = useRef<number>(toast.duration ?? 4500);
   const startTimeRef = useRef<number>(Date.now());
@@ -146,7 +148,7 @@ export const Toast: React.FC<ToastProps> = ({ toast, onDismiss }) => {
         <button
           type="button"
           onClick={() => onDismiss(toast.id)}
-          aria-label="Cerrar notificación"
+          aria-label={t('closeNotification')}
           className="absolute top-3.5 right-3.5 p-1 rounded-lg text-gray-400/60 hover:text-white hover:bg-white/10 transition-colors focus:outline-none"
         >
           <X className="w-3.5 h-3.5" />

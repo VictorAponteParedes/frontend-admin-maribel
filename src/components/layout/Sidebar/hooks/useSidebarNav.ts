@@ -117,7 +117,7 @@ export const useSidebarNav = () => {
       },
       {
         path: RoutesView.CATEGORIES,
-        label: 'Categorías',
+        label: t('nav.categories'),
         icon: Tags,
         requiredPermission: Permission.CATEGORIES_MANAGE,
         isActive:
@@ -126,7 +126,7 @@ export const useSidebarNav = () => {
       },
       {
         path: RoutesView.WEB_CATALOG,
-        label: 'Catálogo Web',
+        label: t('nav.webCatalog'),
         icon: Globe,
         requiredPermission: Permission.SETTINGS_VIEW,
         isActive:
@@ -144,7 +144,7 @@ export const useSidebarNav = () => {
       },
       {
         path: RoutesView.USERS,
-        label: 'Equipo & Roles',
+        label: t('nav.users'),
         icon: ShieldCheck,
         requiredRole: 'ADMIN',
         isActive:
@@ -160,7 +160,7 @@ export const useSidebarNav = () => {
         subItems: [
           {
             path: RoutesView.SETTINGS_STORE,
-            label: 'Datos de la Tienda (Web)',
+            label: t('nav.settingsStore'),
             icon: Store,
             requiredRole: 'ADMIN',
             isActive:
@@ -169,21 +169,21 @@ export const useSidebarNav = () => {
           },
           {
             path: RoutesView.SETTINGS_INVENTORY,
-            label: 'Inventario & Alertas',
+            label: t('nav.settingsInventory'),
             icon: Boxes,
             requiredRole: 'ADMIN',
             isActive: location.pathname === RoutesView.SETTINGS_INVENTORY,
           },
           {
             path: RoutesView.SETTINGS_SHIPPING,
-            label: 'Envíos & Tarifas',
+            label: t('nav.settingsShipping'),
             icon: Truck,
             requiredRole: 'ADMIN',
             isActive: location.pathname === RoutesView.SETTINGS_SHIPPING,
           },
           {
             path: RoutesView.SETTINGS_WHATSAPP,
-            label: 'Integración WhatsApp',
+            label: t('nav.settingsWhatsapp'),
             icon: MessageSquare,
             requiredRole: 'ADMIN',
             isActive: location.pathname === RoutesView.SETTINGS_WHATSAPP,

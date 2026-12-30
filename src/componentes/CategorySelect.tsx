@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Tag, ChevronDown, Check, Loader2, Search, X } from 'lucide-react';
 import { useCategoriesStore } from '@/features/categories/store/useCategoriesStore';
+import { useTranslation } from '@/locale';
 
 export interface CategorySelectProps {
   value: string;
@@ -17,14 +18,17 @@ export interface CategorySelectProps {
 export const CategorySelect: React.FC<CategorySelectProps> = ({
   value,
   onChange,
-  placeholder = 'Seleccionar categoría',
+  placeholder,
   label,
   includeAllOption = false,
-  allOptionLabel = 'Todas las categorías',
+  allOptionLabel,
   size = 'md',
   className = '',
   disabled = false,
 }) => {
+  const { t } = useTranslation('common');
+  const resolvedPlaceholder = placeholder ?? t('categorySelect.placeholder');
+  const resolvedAllOptionLabel = allOptionLabel ?? t('categorySelect.allOptionLabel');
   const categories = useCategoriesStore((state) => state.categories);
   const isLoading = useCategoriesStore((state) => state.isLoading);
   const fetchCategories = useCategoriesStore((state) => state.fetchCategories);
@@ -112,8 +116,8 @@ export const CategorySelect: React.FC<CategorySelectProps> = ({
           </div>
           <span className="font-bold truncate block">
             {isAllSelected
-              ? `${allOptionLabel} (${categories.length})`
-              : value || placeholder}
+              ? `${resolvedAllOptionLabel} (${categories.length})`
+              : value || resolvedPlaceholder}
           </span>
         </div>
 
@@ -133,7 +137,7 @@ export const CategorySelect: React.FC<CategorySelectProps> = ({
                 }
               }}
               className="p-0.5 rounded-md hover:bg-rose-200/60 text-maribel-700 transition-colors"
-              title="Limpiar categoría"
+              title={t('categorySelect.clearTooltip')}
             >
               <X className="w-3.5 h-3.5" />
             </span>
@@ -159,7 +163,7 @@ export const CategorySelect: React.FC<CategorySelectProps> = ({
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Buscar categoría..."
+                  placeholder={t('categorySelect.searchPlaceholder')}
                   className="w-full bg-white border border-stone-200 rounded-lg pl-8 pr-2.5 py-1 text-xs text-stone-800 outline-none focus:border-maribel-700"
                 />
               </div>
@@ -191,7 +195,7 @@ export const CategorySelect: React.FC<CategorySelectProps> = ({
                   >
                     <Tag className="w-3 h-3" />
                   </div>
-                  <span className="truncate">{allOptionLabel}</span>
+                  <span className="truncate">{resolvedAllOptionLabel}</span>
                 </div>
                 {isAllSelected && <Check className="w-3.5 h-3.5 text-maribel-700 shrink-0" />}
               </button>
@@ -232,7 +236,7 @@ export const CategorySelect: React.FC<CategorySelectProps> = ({
                         <span className="truncate">{cat.name}</span>
                         {!cat.isActive && (
                           <span className="text-[9px] px-1 rounded bg-stone-100 text-stone-500">
-                            Inactiva
+                            {t('categorySelect.inactiveBadge')}
                           </span>
                         )}
                       </div>
@@ -250,7 +254,7 @@ export const CategorySelect: React.FC<CategorySelectProps> = ({
 
             {filteredCategories.length === 0 && !isLoading && (
               <div className="py-4 px-3 text-center text-xs text-stone-400">
-                No hay categorías disponibles.
+                {t('categorySelect.empty')}
               </div>
             )}
           </div>

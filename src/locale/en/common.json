@@ -12,5 +12,107 @@
   "inactive": "Inactive",
   "filter": "Filter",
   "loading": "Loading module...",
-  "currency": "COP ($)"
+  "currency": "PYG (Gs.)",
+  "switchLanguage": "Switch language",
+  "closeModal": "Close modal",
+  "closeNotification": "Close notification",
+  "restricted": {
+    "title": "Restricted Access",
+    "description": "Your user role does not have the required permissions to access this module. If you believe this is a mistake, request access from a Super Administrator.",
+    "backToDashboard": "Back to Dashboard"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "fallbackMessage": "An unexpected error occurred.",
+    "reload": "Reload application"
+  },
+  "confirmModal": {
+    "defaultTitle": "Are you sure?",
+    "defaultDescription": "This action cannot be undone.",
+    "defaultConfirm": "Delete",
+    "defaultCancel": "Cancel"
+  },
+  "pagination": {
+    "show": "Show",
+    "perPage": "per page",
+    "perPageAriaLabel": "Items per page",
+    "showing": "Showing",
+    "of": "of",
+    "records": "records",
+    "noRecords": "No records to display",
+    "firstPage": "First page",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "lastPage": "Last page",
+    "pageNumber": "Page {{page}}"
+  },
+  "categorySelect": {
+    "placeholder": "Select category",
+    "allOptionLabel": "All categories",
+    "clearTooltip": "Clear category",
+    "searchPlaceholder": "Search category...",
+    "inactiveBadge": "Inactive",
+    "empty": "No categories available."
+  },
+  "barcodeScanner": {
+    "title": "Scan Barcode",
+    "subtitle": "Point the camera at the box or product barcode",
+    "closeCameraTooltip": "Close camera",
+    "initializing": "Requesting permission and starting camera...",
+    "errorTitle": "Could not open camera",
+    "errorDescription": "Make sure you allow camera access in your browser permissions.",
+    "errorFallback": "Could not access the camera. Please check your browser permissions.",
+    "closeButton": "Close",
+    "detectedTitle": "Code Detected!",
+    "centerHint": "Center the barcode inside the frame",
+    "supportedFormats": "Supports EAN-13, UPC, Code 128, and QR codes. Scanning will auto-fill the field.",
+    "cancelButton": "Cancel"
+  },
+  "imageUploader": {
+    "defaultLabel": "Perfume Photos / Gallery",
+    "subtitle": "The first photo is the main cover",
+    "photoAlt": "Photo {{index}}",
+    "coverBadge": "Cover",
+    "setPrimaryTooltip": "Set as main photo",
+    "primaryButton": "Main",
+    "removeTooltip": "Remove photo",
+    "uploadingShort": "Uploading...",
+    "addPhoto": "+ Photo",
+    "photoNumber": "Photo {{number}}",
+    "uploadingLong": "Uploading photos...",
+    "uploadButton": "Upload photos from device",
+    "urlPlaceholder": "Or paste an image URL...",
+    "addButton": "Add",
+    "toasts": {
+      "limitTitle": "Limit reached",
+      "limitMessage": "Maximum {{max}} images per product.",
+      "uploadedTitle": "Photos uploaded",
+      "uploadedMessage": "{{count}} image(s) uploaded successfully.",
+      "uploadErrorTitle": "Upload error",
+      "uploadErrorFallback": "Error uploading one or more images.",
+      "primaryUpdatedTitle": "Main photo updated",
+      "primaryUpdatedMessage": "The selected image is now the cover."
+    }
+  },
+  "datePicker": {
+    "placeholder": "DD/MM/YYYY",
+    "clearTooltip": "Clear date",
+    "today": "Today",
+    "close": "Close",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "days": ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+  }
 }

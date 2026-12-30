@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Upload, Loader2, X, Star, Plus } from 'lucide-react';
 import { filesService, resolveImageUrl } from '@/services/files.service';
 import { toast } from '@/store/useToastStore';
+import { useTranslation } from '@/locale';
 
 export interface ProductImageUploaderProps {
   imageUrl?: string | null;
@@ -18,10 +19,12 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
   imageId,
   images = [],
   onImageChange,
-  label = 'Fotos / Galería del Perfume',
+  label,
   className = '',
   maxImages = 4,
 }) => {
+  const { t } = useTranslation('common');
+  const resolvedLabel = label ?? t('imageUploader.defaultLabel');
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const [imageList, setImageList] = useState<string[]>([]);
   const [urlInput, setUrlInput] = useState<string>('');
@@ -52,7 +55,10 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
 
     const availableSlots = maxImages - imageList.length;
     if (availableSlots <= 0) {
-      toast.warning('Límite alcanzado', `Máximo ${maxImages} imágenes por producto.`);
+      toast.warning(
+        t('imageUploader.toasts.limitTitle'),
+        t('imageUploader.toasts.limitMessage', { max: maxImages })
+      );
       return;
     }
 
@@ -72,14 +78,14 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
         const nextList = [...imageList, ...uploadedUrls];
         notifyChange(nextList);
         toast.success(
-          'Fotos subidas',
-          `Se cargaron ${uploadedUrls.length} imagen(es) con éxito.`
+          t('imageUploader.toasts.uploadedTitle'),
+          t('imageUploader.toasts.uploadedMessage', { count: uploadedUrls.length })
         );
       }
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : 'Error al subir una o más imágenes.';
-      toast.error('Error al subir', message);
+        err instanceof Error ? err.message : t('imageUploader.toasts.uploadErrorFallback');
+      toast.error(t('imageUploader.toasts.uploadErrorTitle'), message);
     } finally {
       setIsUploading(false);
       e.target.value = '';
@@ -92,7 +98,10 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
     if (!clean) return;
 
     if (imageList.length >= maxImages) {
-      toast.warning('Límite alcanzado', `Máximo ${maxImages} imágenes por producto.`);
+      toast.warning(
+        t('imageUploader.toasts.limitTitle'),
+        t('imageUploader.toasts.limitMessage', { max: maxImages })
+      );
       return;
     }
 
@@ -112,18 +121,21 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
     const rest = imageList.filter((_, idx) => idx !== indexToPrimary);
     const nextList = [selected, ...rest];
     notifyChange(nextList);
-    toast.info('Foto principal actualizada', 'La imagen seleccionada ahora es la portada.');
+    toast.info(
+      t('imageUploader.toasts.primaryUpdatedTitle'),
+      t('imageUploader.toasts.primaryUpdatedMessage')
+    );
   };
 
   return (
     <div className={`space-y-3 ${className}`}>
-      {label && (
+      {resolvedLabel && (
         <div className="flex items-center justify-between">
           <label className="block text-xs font-semibold text-stone-700">
-            {label} ({imageList.length}/{maxImages})
+            {resolvedLabel} ({imageList.length}/{maxImages})
           </label>
           <span className="text-[11px] text-stone-400">
-            La primera foto es la portada principal
+            {t('imageUploader.subtitle')}
           </span>
         </div>
       )}
@@ -143,7 +155,7 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
             >
               <img
                 src={resolveImageUrl(imgUrl)}
-                alt={`Foto ${index + 1}`}
+                alt={t('imageUploader.photoAlt', { index: index + 1 })}
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = 'none';
@@ -154,17 +166,17 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
               {isPrimary ? (
                 <span className="absolute bottom-1 left-1 bg-maribel-700 text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-xs flex items-center gap-0.5 pointer-events-none">
                   <Star className="w-2.5 h-2.5 fill-current" />
-                  <span>Portada</span>
+                  <span>{t('imageUploader.coverBadge')}</span>
                 </span>
               ) : (
                 <button
                   type="button"
                   onClick={() => handleSetPrimary(index)}
-                  title="Establecer como foto principal"
+                  title={t('imageUploader.setPrimaryTooltip')}
                   className="absolute bottom-1 left-1 bg-black/60 hover:bg-black/90 text-white text-[9px] font-medium px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 cursor-pointer"
                 >
                   <Star className="w-2.5 h-2.5" />
-                  <span>Principal</span>
+                  <span>{t('imageUploader.primaryButton')}</span>
                 </button>
               )}
 
@@ -172,7 +184,7 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
               <button
                 type="button"
                 onClick={() => handleRemoveImage(index)}
-                title="Quitar foto"
+                title={t('imageUploader.removeTooltip')}
                 className="absolute top-1 right-1 p-1 bg-rose-600/90 hover:bg-rose-700 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-xs cursor-pointer"
               >
                 <X className="w-3 h-3" />
@@ -194,10 +206,12 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
               <Plus className="w-5 h-5 text-stone-400 group-hover:text-maribel-700 mb-1" />
             )}
             <span className="text-[10px] font-bold text-stone-600 leading-tight">
-              {isUploading ? 'Subiendo...' : '+ Foto'}
+              {isUploading ? t('imageUploader.uploadingShort') : t('imageUploader.addPhoto')}
             </span>
             <span className="text-[9px] text-stone-400">
-              {imageList.length === 0 ? 'Portada' : `Foto ${imageList.length + 1}`}
+              {imageList.length === 0
+                ? t('imageUploader.coverBadge')
+                : t('imageUploader.photoNumber', { number: imageList.length + 1 })}
             </span>
             <input
               type="file"
@@ -225,7 +239,7 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
           ) : (
             <Upload className="w-4 h-4 text-stone-500" />
           )}
-          <span>{isUploading ? 'Subiendo fotos...' : 'Subir fotos desde equipo'}</span>
+          <span>{isUploading ? t('imageUploader.uploadingLong') : t('imageUploader.uploadButton')}</span>
           <input
             type="file"
             accept="image/*"
@@ -241,7 +255,7 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
             type="text"
             value={urlInput}
             onChange={(e) => setUrlInput(e.target.value)}
-            placeholder="O pega una URL de imagen..."
+            placeholder={t('imageUploader.urlPlaceholder')}
             disabled={imageList.length >= maxImages}
             className="flex-1 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-800 outline-none focus:bg-white focus:border-maribel-700 transition-colors disabled:opacity-50"
             onKeyDown={(e) => {
@@ -257,7 +271,7 @@ export const ProductImageUploader: React.FC<ProductImageUploaderProps> = ({
             disabled={!urlInput.trim() || imageList.length >= maxImages}
             className="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs font-bold transition-colors disabled:opacity-40 cursor-pointer"
           >
-            Agregar
+            {t('imageUploader.addButton')}
           </button>
         </div>
       </div>

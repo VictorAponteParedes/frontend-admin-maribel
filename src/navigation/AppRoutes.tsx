@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { LoadingSpinner } from '@/components/ui';
 import { ProtectedRoute } from '@/navigation/ProtectedRoute';
+import { useTranslation } from '@/locale';
 import { AUTH_ROUTES } from '@/features/auth/routes';
 import { DASHBOARD_ROUTES } from '@/features/dashboard/routes';
 import { PRODUCTS_ROUTES } from '@/features/products/routes';
@@ -29,8 +30,10 @@ export const ALL_APP_ROUTES: RouteConfig[] = [
 ];
 
 export const AppRoutes: React.FC = () => {
+  const { t } = useTranslation('common');
+
   return (
-    <Suspense fallback={<LoadingSpinner fullScreen message="Cargando módulo..." />}>
+    <Suspense fallback={<LoadingSpinner fullScreen message={t('loading')} />}>
       <Routes>
         {ALL_APP_ROUTES.map((route) => {
           const element = route.isProtected ? (

@@ -3,6 +3,7 @@ import { Navigate, Link } from 'react-router-dom';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
 import { useAuthStore, type UserRole } from '../store/useAuthStore';
 import { RoutesView } from './routes';
+import { useTranslation } from '@/locale';
 
 export interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -15,6 +16,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   requiredPermission,
   requiredRole,
 }) => {
+  const { t } = useTranslation('common');
   const { isAuthenticated, hasPermission, hasRole } = useAuthStore();
 
   if (!isAuthenticated) {
@@ -36,10 +38,10 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
           <div className="space-y-2">
             <h2 className="text-xl font-serif font-bold text-stone-900">
-              Acceso Restringido
+              {t('restricted.title')}
             </h2>
             <p className="text-xs text-stone-500 leading-relaxed font-medium">
-              Tu rol de usuario no cuenta con los permisos necesarios para acceder a este módulo. Si crees que se trata de un error, solicita acceso a un Super Administrador.
+              {t('restricted.description')}
             </p>
           </div>
 
@@ -49,7 +51,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-maribel-700 text-white text-xs font-semibold hover:bg-maribel-800 transition-colors shadow-xs"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Volver al Dashboard</span>
+              <span>{t('restricted.backToDashboard')}</span>
             </Link>
           </div>
         </div>

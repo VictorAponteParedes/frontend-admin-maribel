@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Html5Qrcode, Html5QrcodeSupportedFormats, Html5QrcodeResult } from 'html5-qrcode';
 import { Camera, X, RefreshCw, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { useTranslation } from '@/locale';
 
 export interface BarcodeScannerModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
   onClose,
   onScan,
 }) => {
+  const { t } = useTranslation('common');
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [isInitializing, setIsInitializing] = useState<boolean>(true);
   const [scannedCode, setScannedCode] = useState<string | null>(null);
@@ -165,7 +167,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
         const message =
           err instanceof Error
             ? err.message
-            : 'No se pudo acceder a la cámara. Por favor verifica los permisos en el navegador.';
+            : t('barcodeScanner.errorFallback');
         setCameraError(message);
       }
     };
@@ -207,10 +209,10 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
             </div>
             <div>
               <h3 className="font-serif font-bold text-stone-900 text-sm">
-                Escanear Código de Barras
+                {t('barcodeScanner.title')}
               </h3>
               <p className="text-[11px] text-stone-500">
-                Apunta la cámara al código de la caja o producto
+                {t('barcodeScanner.subtitle')}
               </p>
             </div>
           </div>
@@ -218,7 +220,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
             type="button"
             onClick={handleStopAndClose}
             className="p-2 text-stone-400 hover:text-stone-700 hover:bg-stone-100 rounded-full transition-colors"
-            title="Cerrar cámara"
+            title={t('barcodeScanner.closeCameraTooltip')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -238,7 +240,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
               <div className="absolute inset-0 bg-stone-900/90 flex flex-col items-center justify-center space-y-2.5 text-white z-10">
                 <RefreshCw className="w-7 h-7 text-maribel-400 animate-spin" />
                 <span className="text-xs font-medium text-stone-300">
-                  Solicitando permiso y activando cámara...
+                  {t('barcodeScanner.initializing')}
                 </span>
               </div>
             )}
@@ -251,10 +253,10 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                 </div>
                 <div className="space-y-1">
                   <h4 className="text-sm font-semibold text-rose-300">
-                    No se pudo abrir la cámara
+                    {t('barcodeScanner.errorTitle')}
                   </h4>
                   <p className="text-xs text-stone-400 leading-relaxed">
-                    Asegúrate de permitir el acceso a la cámara en los permisos de tu navegador.
+                    {t('barcodeScanner.errorDescription')}
                   </p>
                 </div>
                 <button
@@ -262,7 +264,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                   onClick={handleStopAndClose}
                   className="px-4 py-2 bg-stone-800 hover:bg-stone-700 text-xs font-medium rounded-xl text-stone-200 transition-colors"
                 >
-                  Cerrar
+                  {t('barcodeScanner.closeButton')}
                 </button>
               </div>
             )}
@@ -271,7 +273,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
             {scannedCode && (
               <div className="absolute inset-0 bg-emerald-950/90 flex flex-col items-center justify-center p-4 text-center text-white z-20 space-y-2 animate-in zoom-in-95">
                 <CheckCircle2 className="w-10 h-10 text-emerald-400 animate-bounce" />
-                <span className="text-sm font-bold text-emerald-200">¡Código Detectado!</span>
+                <span className="text-sm font-bold text-emerald-200">{t('barcodeScanner.detectedTitle')}</span>
                 <span className="text-xs font-mono bg-stone-900/60 px-3 py-1 rounded-lg text-white border border-emerald-500/30">
                   {scannedCode}
                 </span>
@@ -281,10 +283,10 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
 
           <div className="text-center space-y-1">
             <p className="text-xs font-medium text-stone-600">
-              Centra el código de barras dentro del marco
+              {t('barcodeScanner.centerHint')}
             </p>
             <p className="text-[11px] text-stone-400">
-              Compatible con códigos EAN-13, UPC, Code 128 y QR. Al escanearlo se autocompletará el campo.
+              {t('barcodeScanner.supportedFormats')}
             </p>
           </div>
         </div>
@@ -296,7 +298,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
             onClick={handleStopAndClose}
             className="px-4 py-2 text-xs font-semibold text-stone-700 bg-white border border-stone-200 rounded-xl hover:bg-stone-100 transition-colors"
           >
-            Cancelar
+            {t('barcodeScanner.cancelButton')}
           </button>
         </div>
       </div>
