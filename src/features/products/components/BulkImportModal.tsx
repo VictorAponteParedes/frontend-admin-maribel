@@ -292,10 +292,11 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                 </div>
 
                 <div className="border border-stone-200 rounded-xl max-h-72 overflow-x-auto overflow-y-auto">
-                  <table className="w-full min-w-[950px] text-left text-xs">
+                  <table className="w-full min-w-[1060px] text-left text-xs">
                     <thead className="bg-stone-50 text-stone-500 uppercase tracking-wider text-[10px] border-b border-stone-200 sticky top-0 bg-stone-50 z-10">
                       <tr>
                         <th className="px-3.5 py-2.5 whitespace-nowrap">Código / SKU</th>
+                        <th className="px-3.5 py-2.5 whitespace-nowrap">Fecha Recep.</th>
                         <th className="px-3.5 py-2.5 whitespace-nowrap">Proveedor</th>
                         <th className="px-3.5 py-2.5 whitespace-nowrap">Marca</th>
                         <th className="px-3.5 py-2.5">Descripción de Producto</th>
@@ -306,10 +307,25 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-stone-100">
-                      {items.slice(0, 50).map((it, idx) => (
+                      {items.slice(0, 50).map((it, idx) => {
+                        const formattedDate = it.receptionDate
+                          ? it.receptionDate.replace(/^(\d{4})-(\d{2})-(\d{2}).*$/, '$3/$2/$1')
+                          : '';
+                        return (
                         <tr key={idx} className="hover:bg-stone-50/50">
                           <td className="px-3.5 py-2.5 font-mono font-semibold text-stone-900 whitespace-nowrap">
                             {it.barcode}
+                          </td>
+                          <td className="px-3.5 py-2.5 font-mono whitespace-nowrap">
+                            {formattedDate ? (
+                              <span className="inline-block px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 border border-stone-200/80 font-semibold text-[11px]">
+                                {formattedDate}
+                              </span>
+                            ) : (
+                              <span className="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/80 font-semibold text-[11px]">
+                                Hoy
+                              </span>
+                            )}
                           </td>
                           <td className="px-3.5 py-2.5 font-mono whitespace-nowrap">
                             {it.batchNumber ? (
@@ -337,7 +353,8 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                             {it.sellingPrice ? formatCurrency(it.sellingPrice) : '-'}
                           </td>
                         </tr>
-                      ))}
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
