@@ -45,10 +45,8 @@ export const Sidebar: React.FC = () => {
               key={item.path}
               item={item}
               isCollapsed={state.isCollapsed}
-              isSettingsExpanded={state.isSettingsExpanded}
-              onToggleSettings={() =>
-                actions.setIsSettingsExpanded((prev) => !prev)
-              }
+              isExpanded={Boolean(state.expandedGroups[item.path])}
+              onToggleExpand={() => actions.toggleGroup(item.path)}
               onNavClick={actions.handleNavClick}
             />
           ))}

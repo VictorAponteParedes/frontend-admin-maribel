@@ -12,6 +12,12 @@ const CategoriesScreen = lazyLoad(() =>
   }))
 );
 
+const ProductBadgesScreen = lazyLoad(() =>
+  import('./screens/ProductBadgesScreen').then((module) => ({
+    default: module.ProductBadgesScreen,
+  }))
+);
+
 export const CATEGORIES_ROUTES: RouteConfig[] = [
   {
     path: RoutesView.CATEGORIES,
@@ -19,6 +25,18 @@ export const CATEGORIES_ROUTES: RouteConfig[] = [
       <PrivateLayout>
         <Suspense fallback={<LoadingSpinner fullScreen message="Cargando categorías..." />}>
           <CategoriesScreen />
+        </Suspense>
+      </PrivateLayout>
+    ),
+    isProtected: true,
+    requiredPermission: Permission.CATEGORIES_MANAGE,
+  },
+  {
+    path: RoutesView.PRODUCT_BADGES,
+    element: (
+      <PrivateLayout>
+        <Suspense fallback={<LoadingSpinner fullScreen message="Cargando etiquetas..." />}>
+          <ProductBadgesScreen />
         </Suspense>
       </PrivateLayout>
     ),

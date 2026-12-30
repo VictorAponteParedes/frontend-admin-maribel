@@ -9,9 +9,9 @@ import {
   Settings,
   Store,
   Boxes,
-  MessageSquare,
   Globe,
   Tags,
+  Tag,
   ShieldCheck,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -35,7 +35,14 @@ export const useSidebarNav = () => {
     (state) => state.settings.lowStockThreshold ?? 5
   );
   const { isCollapsed, toggleCollapse, isMobileOpen, closeMobile } = useSidebarStore();
-  const [isSettingsExpanded, setIsSettingsExpanded] = useState<boolean>(true);
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
+    [RoutesView.CATEGORIES]: true,
+    [RoutesView.SETTINGS_STORE]: true,
+  });
+
+  const toggleGroup = (path: string) => {
+    setExpandedGroups((prev) => ({ ...prev, [path]: !prev[path] }));
+  };
 
   useEffect(() => {
     fetchMetrics();
@@ -54,6 +61,15 @@ export const useSidebarNav = () => {
     [products, lowStockThreshold]
   );
 
+  const isClassificationActive = useMemo(
+    () =>
+      location.pathname === RoutesView.CATEGORIES ||
+      location.pathname.startsWith(`${RoutesView.CATEGORIES}/`) ||
+      location.pathname === RoutesView.PRODUCT_BADGES ||
+      location.pathname.startsWith(`${RoutesView.PRODUCT_BADGES}/`),
+    [location.pathname]
+  );
+
   const isSettingsActive = useMemo(
     () =>
       location.pathname === RoutesView.SETTINGS ||
@@ -62,10 +78,13 @@ export const useSidebarNav = () => {
   );
 
   useEffect(() => {
-    if (isSettingsActive) {
-      setIsSettingsExpanded(true);
+    if (isClassificationActive) {
+      setExpandedGroups((prev) => ({ ...prev, [RoutesView.CATEGORIES]: true }));
     }
-  }, [isSettingsActive]);
+    if (isSettingsActive) {
+      setExpandedGroups((prev) => ({ ...prev, [RoutesView.SETTINGS_STORE]: true }));
+    }
+  }, [isClassificationActive, isSettingsActive]);
 
   const handleLogout = () => {
     closeMobile();
@@ -117,12 +136,30 @@ export const useSidebarNav = () => {
       },
       {
         path: RoutesView.CATEGORIES,
-        label: t('nav.categories'),
+        label: 'Clasificación',
         icon: Tags,
         requiredPermission: Permission.CATEGORIES_MANAGE,
-        isActive:
-          location.pathname === RoutesView.CATEGORIES ||
-          location.pathname.startsWith(`${RoutesView.CATEGORIES}/`),
+        isActive: isClassificationActive,
+        subItems: [
+          {
+            path: RoutesView.CATEGORIES,
+            label: t('nav.categories'),
+            icon: Tags,
+            requiredPermission: Permission.CATEGORIES_MANAGE,
+            isActive:
+              location.pathname === RoutesView.CATEGORIES ||
+              location.pathname.startsWith(`${RoutesView.CATEGORIES}/`),
+          },
+          {
+            path: RoutesView.PRODUCT_BADGES,
+            label: 'Etiquetas de Productos',
+            icon: Tag,
+            requiredPermission: Permission.CATEGORIES_MANAGE,
+            isActive:
+              location.pathname === RoutesView.PRODUCT_BADGES ||
+              location.pathname.startsWith(`${RoutesView.PRODUCT_BADGES}/`),
+          },
+        ],
       },
       {
         path: RoutesView.WEB_CATALOG,
@@ -181,17 +218,17 @@ export const useSidebarNav = () => {
             requiredRole: 'ADMIN',
             isActive: location.pathname === RoutesView.SETTINGS_SHIPPING,
           },
-          {
-            path: RoutesView.SETTINGS_WHATSAPP,
-            label: t('nav.settingsWhatsapp'),
-            icon: MessageSquare,
-            requiredRole: 'ADMIN',
-            isActive: location.pathname === RoutesView.SETTINGS_WHATSAPP,
-          },
         ],
       },
     ],
-    [location.pathname, pendingOrdersCount, criticalStockCount, isSettingsActive, t]
+    [
+      location.pathname,
+      pendingOrdersCount,
+      criticalStockCount,
+      isClassificationActive,
+      isSettingsActive,
+      t,
+    ]
   );
 
   const navItems: NavItemConfig[] = useMemo(() => {
@@ -231,13 +268,13 @@ export const useSidebarNav = () => {
       user,
       isCollapsed,
       isMobileOpen,
-      isSettingsExpanded,
+      expandedGroups,
       navItems,
     },
     actions: {
       toggleCollapse,
       closeMobile,
-      setIsSettingsExpanded,
+      toggleGroup,
       handleLogout,
       handleNavClick,
     },

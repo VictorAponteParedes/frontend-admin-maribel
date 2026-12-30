@@ -7,16 +7,16 @@ import { NavItemConfig } from './types';
 interface SidebarNavItemProps {
   item: NavItemConfig;
   isCollapsed: boolean;
-  isSettingsExpanded: boolean;
-  onToggleSettings: () => void;
+  isExpanded: boolean;
+  onToggleExpand: () => void;
   onNavClick: () => void;
 }
 
 export const SidebarNavItem: React.FC<SidebarNavItemProps> = ({
   item,
   isCollapsed,
-  isSettingsExpanded,
-  onToggleSettings,
+  isExpanded,
+  onToggleExpand,
   onNavClick,
 }) => {
   const Icon = item.icon;
@@ -28,7 +28,7 @@ export const SidebarNavItem: React.FC<SidebarNavItemProps> = ({
         <Button
           type="button"
           variant="ghost"
-          onClick={onToggleSettings}
+          onClick={onToggleExpand}
           className={`relative w-full !flex !items-center !justify-between rounded-xl text-xs font-medium transition-all px-3 py-2.5 ${
             item.isActive
               ? '!bg-stone-800 !text-stone-100 font-semibold'
@@ -41,13 +41,13 @@ export const SidebarNavItem: React.FC<SidebarNavItemProps> = ({
           </div>
           <ChevronDown
             className={`w-3.5 h-3.5 text-stone-400 transition-transform duration-200 ${
-              isSettingsExpanded ? 'rotate-180' : ''
+              isExpanded ? 'rotate-180' : ''
             }`}
           />
         </Button>
 
         {/* Sub-items como vistas independientes */}
-        {isSettingsExpanded && (
+        {isExpanded && (
           <div className="pl-3 py-1 space-y-1 border-l border-stone-800 ml-5 mr-1">
             {item.subItems.map((sub) => {
               const SubIcon = sub.icon;

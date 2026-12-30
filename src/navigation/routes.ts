@@ -7,6 +7,7 @@ export const RoutesView = {
   PRODUCT_DETAIL: '/products/:id',
   STOCK_ENTRY: '/products/stock-entry',
   CATEGORIES: '/categories',
+  PRODUCT_BADGES: '/product-badges',
   WEB_CATALOG: '/web-catalog',
   ORDERS: '/orders',
   ORDER_DETAIL: '/orders/:id',
@@ -17,7 +18,6 @@ export const RoutesView = {
   SETTINGS_STORE: '/settings/store',
   SETTINGS_INVENTORY: '/settings/inventory',
   SETTINGS_SHIPPING: '/settings/shipping',
-  SETTINGS_WHATSAPP: '/settings/whatsapp',
 
   // Dynamic route helpers
   saleDetail: (id: string | number) => `/sales/${id}`,
