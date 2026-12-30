@@ -13,11 +13,13 @@ export const RevenueEvolutionChart: React.FC<RevenueEvolutionChartProps> = ({ da
 
   const currentPeriodLabel = data.currentPeriodLabel || t('revenueEvolution.currentPeriod');
   const previousPeriodLabel = data.previousPeriodLabel || t('revenueEvolution.previousPeriod');
-  const lastUpdatedText = data.lastUpdatedText || t('revenueEvolution.lastUpdated', { time: '3 min' });
+  const lastUpdatedText = data.lastUpdatedText || '';
 
-  // Find index of the peak or default to 4 (pico)
+  // Find index of the peak or default to the latest day
   const defaultHoverIndex = points.findIndex((p) => p.isPeak);
-  const [hoveredIndex, setHoveredIndex] = useState<number>(defaultHoverIndex >= 0 ? defaultHoverIndex : 4);
+  const [hoveredIndex, setHoveredIndex] = useState<number>(
+    defaultHoverIndex >= 0 ? defaultHoverIndex : Math.max(0, points.length - 1)
+  );
 
   // SVG Coordinate mapping
   const width = 760;
@@ -319,17 +321,23 @@ export const RevenueEvolutionChart: React.FC<RevenueEvolutionChartProps> = ({ da
       <div className="mt-6 pt-4 border-t border-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 text-neutral-600">
           <TrendingUp className="w-4 h-4 text-[#880E2B] shrink-0" />
-          <span>
-            {t('revenueEvolution.bestDayLabel')}{' '}
-            <strong className="text-neutral-900 font-semibold">
-              {peakDay.dayKey ? t(`revenueEvolution.days.${peakDay.dayKey}`) : peakDay.dayName} ({formatCurrency(peakDay.amount)})
-            </strong>{' '}
-            {t('revenueEvolution.drivenBy', { brand: peakDay.topBrand })}
-          </span>
+          {peakDay.amount > 0 ? (
+            <span>
+              {t('revenueEvolution.bestDayLabel')}{' '}
+              <strong className="text-neutral-900 font-semibold">
+                {peakDay.dayKey ? t(`revenueEvolution.days.${peakDay.dayKey}`) : peakDay.dayName} ({formatCurrency(peakDay.amount)})
+              </strong>
+              {peakDay.topBrand ? ` ${t('revenueEvolution.drivenBy', { brand: peakDay.topBrand })}` : ''}
+            </span>
+          ) : (
+            <span>Aún no se registran ventas confirmadas en los últimos 7 días.</span>
+          )}
         </div>
-        <span className="text-neutral-400 text-xs">
-          {lastUpdatedText}
-        </span>
+        {lastUpdatedText && (
+          <span className="text-neutral-400 text-xs">
+            {lastUpdatedText}
+          </span>
+        )}
       </div>
     </div>
   );

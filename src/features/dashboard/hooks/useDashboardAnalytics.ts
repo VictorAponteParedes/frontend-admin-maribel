@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSalesStore } from '@/store/useSalesStore';
 import { useInventoryStore } from '@/store/useInventoryStore';
 import { useSettingsStore } from '@/features/settings/store/useSettingsStore';
@@ -60,15 +60,25 @@ export const useDashboardAnalytics = () => {
   const fetchProducts = useInventoryStore((state) => state.fetchProducts);
 
   const lowStockThreshold = useSettingsStore(
-    (state) => state.settings.lowStockThreshold ?? 5
+    (state) => state.settings.lowStockThreshold
   );
   const fetchSettings = useSettingsStore((state) => state.fetchSettings);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string>('');
 
   useEffect(() => {
-    fetchSales({ limit: 500 });
-    fetchMetrics();
-    fetchProducts();
-    fetchSettings();
+    Promise.allSettled([
+      fetchSales({ limit: 500 }),
+      fetchMetrics(),
+      fetchProducts(),
+      fetchSettings(),
+    ]).then(() => {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('es-PY', {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      setLastSyncedAt(`Actualizado a las ${timeStr}`);
+    });
   }, [fetchSales, fetchMetrics, fetchProducts, fetchSettings]);
 
   const confirmedSales = useMemo(
@@ -272,15 +282,16 @@ export const useDashboardAnalytics = () => {
 
     return {
       currencyBadge: 'PYG (Gs.)',
+      lastUpdatedText: lastSyncedAt,
       points,
       peakDay: {
         dayName: DAY_NAMES_ES[peakDate.getDay()],
         dayKey: DAY_KEYS[peakDate.getDay()],
         amount: peak?.current || 0,
-        topBrand: brandSales[0]?.brand || 'Sin ventas',
+        topBrand: peak && peak.current > 0 ? (brandSales[0]?.brand || '') : '',
       },
     };
-  }, [confirmedSales, brandSales]);
+  }, [confirmedSales, brandSales, lastSyncedAt]);
 
   return {
     metrics,
