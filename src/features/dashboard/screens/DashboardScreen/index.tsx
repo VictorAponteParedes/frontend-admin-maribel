@@ -6,17 +6,19 @@ import { BrandSalesChart } from '@/features/dashboard/components/BrandSalesChart
 import { ProfitabilityReportTable } from '@/features/dashboard/components/ProfitabilityReportTable';
 import { ProfitabilityInsightsBanner } from '@/features/dashboard/components/ProfitabilityInsightsBanner';
 import { useDashboardAnalytics } from '@/features/dashboard/hooks/useDashboardAnalytics';
+import { useSettingsStore } from '@/features/settings/store/useSettingsStore';
 import { useTranslation } from '@/locale';
 
 export const DashboardScreen: React.FC = () => {
   const { t } = useTranslation('dashboard');
   const { metrics, revenueEvolution, brandSales } = useDashboardAnalytics();
+  const tradeName = useSettingsStore((state) => state.settings.tradeName);
 
   return (
     <div className="space-y-6">
       <Header
         title={t('title')}
-        subtitle={t('subtitle')}
+        subtitle={tradeName ? `Gestión general de ${tradeName}` : t('subtitle')}
       />
 
       {/* Top Metric Cards */}

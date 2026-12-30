@@ -1,8 +1,23 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from '@/locale';
+import { useSettingsStore } from '@/features/settings/store/useSettingsStore';
+import { resolveImageUrl } from '@/services/files.service';
+import { logoAdmin } from '@/assets';
 
 export const LoginBrandingPanel: React.FC = () => {
   const { t } = useTranslation('auth');
+  const settings = useSettingsStore((state) => state.settings);
+  const fetchSettings = useSettingsStore((state) => state.fetchSettings);
+
+  useEffect(() => {
+    fetchSettings();
+  }, [fetchSettings]);
+
+  const logoSrc = settings.logoUrl ? resolveImageUrl(settings.logoUrl) : logoAdmin;
+  const brandName = settings.tradeName || t('branding.brandName');
+  const subtitle = settings.tagline || t('branding.subtitle');
+  const welcomeDescription =
+    settings.storeBio || t('branding.welcomeDescription');
 
   return (
     <div className="md:col-span-5 relative bg-gradient-to-b from-[#8B1229] via-[#6F0B1F] to-[#450412] p-8 lg:p-10 flex flex-col justify-between overflow-hidden text-white min-h-[420px] md:min-h-full">
@@ -13,22 +28,22 @@ export const LoginBrandingPanel: React.FC = () => {
       <div className="relative z-10 flex items-center gap-3">
         <div className="w-10 h-10 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center p-1.5 shadow-md">
           <img
-            src="/logo-maribel.png"
-            alt={t('branding.logoAlt')}
+            src={logoSrc}
+            alt={brandName}
             className="w-full h-full object-contain drop-shadow"
           />
         </div>
         <div>
-          <h2 className="font-serif font-bold text-white tracking-[0.22em] text-sm leading-tight">
-            {t('branding.brandName')}
+          <h2 className="font-serif font-bold text-white tracking-[0.22em] text-sm leading-tight uppercase">
+            {brandName}
           </h2>
           <p className="text-[9px] font-medium tracking-[0.16em] text-rose-200/80 uppercase mt-0.5">
-            {t('branding.subtitle')}
+            {subtitle}
           </p>
         </div>
       </div>
 
-      {/* Gráfico Central: Medallón de Lujo con Logo Oficial de Maribel */}
+      {/* Gráfico Central: Medallón con Logo desde BD */}
       <div className="relative z-10 my-auto py-8 flex items-center justify-center">
         {/* Anillos orbitales decorativos */}
         <div className="absolute w-64 h-64 rounded-full border border-white/10 pointer-events-none" />
@@ -40,14 +55,14 @@ export const LoginBrandingPanel: React.FC = () => {
         <span className="absolute top-8 left-6 w-1.5 h-1.5 rounded-full bg-rose-200/70" />
         <span className="absolute bottom-12 right-6 w-1.5 h-1.5 rounded-full bg-rose-200/70" />
 
-        {/* Medallón Glassmorphism de Lujo */}
+        {/* Medallón Glassmorphism */}
         <div className="relative w-36 h-36 md:w-40 md:h-40 rounded-full border border-white/30 bg-gradient-to-b from-white/20 via-white/5 to-black/40 backdrop-blur-md p-2 flex items-center justify-center shadow-[0_0_50px_rgba(225,29,72,0.4)] group">
           <div className="absolute inset-1 rounded-full border border-rose-300/30 pointer-events-none" />
 
           <div className="w-full h-full rounded-full overflow-hidden border border-white/30 shadow-2xl flex items-center justify-center bg-maribel-900">
             <img
-              src="/logo-maribel.png"
-              alt={t('branding.medallionAlt')}
+              src={logoSrc}
+              alt={brandName}
               className="w-full h-full object-cover rounded-full filter drop-shadow-md transition-transform duration-500 group-hover:scale-105"
             />
           </div>
@@ -60,7 +75,7 @@ export const LoginBrandingPanel: React.FC = () => {
           {t('branding.welcomeTitle')}
         </h1>
         <p className="text-xs text-rose-100/75 leading-relaxed font-light max-w-sm">
-          {t('branding.welcomeDescription')}
+          {welcomeDescription}
         </p>
 
         {/* Indicadores decorativos */}
