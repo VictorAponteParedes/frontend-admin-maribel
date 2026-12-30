@@ -28,6 +28,7 @@ export interface BackendCombo {
   imageId?: string | null;
   imageUrl?: string | null;
   images?: string[] | null;
+  tags?: string[] | null;
   image?: { id: string; url: string } | null;
   isActive: boolean;
   items?: BackendComboItem[];
@@ -43,6 +44,7 @@ export interface CreateComboPayload {
   imageId?: string;
   imageUrl?: string;
   images?: string[];
+  tags?: string[];
   isActive?: boolean;
   items: {
     productId: string;
@@ -58,6 +60,7 @@ export interface UpdateComboPayload {
   imageId?: string;
   imageUrl?: string;
   images?: string[];
+  tags?: string[];
   isActive?: boolean;
   items?: {
     productId: string;
@@ -125,6 +128,9 @@ export function mapBackendComboToWebCombo(raw: BackendCombo): WebCombo {
     discountBadge: discountPercent > 0 ? `-${discountPercent}%` : '',
     imageUrl: resolvedImage,
     images,
+    tags: Array.isArray(raw.tags)
+      ? raw.tags.map((t) => String(t).trim()).filter(Boolean)
+      : [],
     isActive: raw.isActive,
     createdAt: raw.createdAt,
   };

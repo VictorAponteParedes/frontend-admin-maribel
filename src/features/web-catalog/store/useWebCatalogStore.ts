@@ -44,6 +44,7 @@ interface WebCatalogState {
     imageId?: string;
     imageUrl?: string;
     images?: string[];
+    tags?: string[];
     items: ComboItemSelection[];
     isActive: boolean;
   }) => Promise<WebCombo | null>;
@@ -57,6 +58,7 @@ interface WebCatalogState {
       imageId?: string;
       imageUrl?: string;
       images?: string[];
+      tags?: string[];
       items?: ComboItemSelection[];
       isActive?: boolean;
     }
@@ -395,6 +397,7 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         imageId: data.imageId,
         imageUrl: data.imageUrl,
         images: data.images,
+        tags: data.tags,
         isActive: data.isActive,
         items: data.items.map((i) => ({
           productId: i.productId,
@@ -432,6 +435,7 @@ export const useWebCatalogStore = create<WebCatalogState>((set, get) => ({
         imageId: data.imageId,
         imageUrl: data.imageUrl,
         images: data.images,
+        tags: data.tags,
         isActive: data.isActive,
         items: data.items
           ? data.items.map((i) => ({

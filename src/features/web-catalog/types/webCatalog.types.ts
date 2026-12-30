@@ -43,6 +43,7 @@ export interface WebCombo {
   discountBadge: string;
   imageUrl: string;
   images?: string[];
+  tags?: string[];
   isActive: boolean;
   createdAt: string;
 }
