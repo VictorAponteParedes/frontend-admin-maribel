@@ -23,6 +23,10 @@ export const ProductsScreen: React.FC = () => {
     selectedCategory,
     setSelectedCategory,
     filterLowStock,
+    receptionDateFrom,
+    setReceptionDateFrom,
+    receptionDateTo,
+    setReceptionDateTo,
     isProductModalOpen,
     isBulkImportModalOpen,
     metrics,
@@ -130,8 +134,13 @@ export const ProductsScreen: React.FC = () => {
           selectedCategory={selectedCategory}
           filterLowStock={filterLowStock}
           lowStockCount={metrics.lowStockCount}
+          receptionDateFrom={receptionDateFrom}
+          receptionDateTo={receptionDateTo}
           onSearchChange={setSearchQuery}
           onCategoryChange={setSelectedCategory}
+          onReceptionDateFromChange={setReceptionDateFrom}
+          onReceptionDateToChange={setReceptionDateTo}
+          onClearDateFilters={actions.clearDateFilters}
           onToggleLowStock={actions.toggleFilterLowStock}
         />
 

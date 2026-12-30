@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AppInput } from './AppInput';
-import { Button } from './Button';
 import { useTranslation } from '@/locale';
 
 export interface DatePickerInputProps {
@@ -130,21 +129,21 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
           placeholder={resolvedPlaceholder}
           error={error}
           readOnly
-          className="cursor-pointer font-mono font-medium"
+          className="cursor-pointer font-mono font-medium pr-16"
           rightElement={
             <div className="flex items-center space-x-1">
               {allowClear && Boolean(value) && (
-                <Button
+                <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     onChange('');
                   }}
-                  className="p-1 text-stone-300 hover:text-stone-600 transition-colors"
+                  className="p-1 rounded-md text-stone-400 hover:text-rose-600 hover:bg-stone-100 transition-colors cursor-pointer"
                   title={t('datePicker.clearTooltip')}
                 >
                   <X className="w-3.5 h-3.5" />
-                </Button>
+                </button>
               )}
               <button
                 type="button"
@@ -152,7 +151,7 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
                   e.stopPropagation();
                   setIsOpen((prev) => !prev);
                 }}
-                className="p-1 text-stone-400 hover:text-maribel-700 transition-colors"
+                className="p-1 rounded-md text-stone-400 hover:text-maribel-700 hover:bg-stone-100 transition-colors cursor-pointer"
               >
                 <CalendarIcon className="w-4 h-4" />
               </button>

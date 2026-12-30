@@ -103,14 +103,29 @@ export const productsService = {
     brand?: string;
     category?: string;
     isActive?: boolean;
+    receptionDateFrom?: string;
+    receptionDateTo?: string;
     page?: number;
     limit?: number;
   }): Promise<Product[]> => {
+    const queryParams: Record<string, string | number | boolean> = {
+      limit: params?.limit ?? 500,
+    };
+
+    if (params?.search) queryParams.search = params.search;
+    if (params?.brand) queryParams.brand = params.brand;
+    if (params?.category) queryParams.category = params.category;
+    if (params?.isActive !== undefined) queryParams.isActive = params.isActive;
+    if (params?.page) queryParams.page = params.page;
+
+    const fromIso = normalizeToIsoDate(params?.receptionDateFrom);
+    if (fromIso) queryParams.receptionDateFrom = fromIso;
+
+    const toIso = normalizeToIsoDate(params?.receptionDateTo);
+    if (toIso) queryParams.receptionDateTo = toIso;
+
     const response = await httpClient.get('/products', {
-      params: {
-        limit: params?.limit ?? 500,
-        ...params,
-      },
+      params: queryParams,
     });
 
     const data: ProductsResponseData = response.data.data;

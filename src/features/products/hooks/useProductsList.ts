@@ -1,9 +1,10 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useInventoryStore } from "@/store/useInventoryStore";
 import { useStockEntryStore } from "@/store/useStockEntryStore";
 import { useSettingsStore } from "@/features/settings/store/useSettingsStore";
 import { RoutesView } from "@/navigation/routes";
+import { productsService } from "../services/products.service";
 import { ProductFormData, Product } from "../types/product.types";
 import { StockEntry } from "../types/stockEntry.types";
 
@@ -35,11 +36,43 @@ export const useProductsList = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("Todos");
   const [filterLowStock, setFilterLowStock] = useState(false);
+  const [receptionDateFrom, setReceptionDateFrom] = useState("");
+  const [receptionDateTo, setReceptionDateTo] = useState("");
+  const [dateFilteredProducts, setDateFilteredProducts] = useState<Product[] | null>(null);
+  const [isFilteringByDate, setIsFilteringByDate] = useState(false);
+
+  const hasDateFilter = Boolean(receptionDateFrom || receptionDateTo);
 
   useEffect(() => {
     fetchProducts();
     fetchEntries();
   }, [fetchProducts, fetchEntries]);
+
+  const loadDateFilteredProducts = useCallback(async () => {
+    if (!receptionDateFrom && !receptionDateTo) {
+      setDateFilteredProducts(null);
+      return;
+    }
+
+    setIsFilteringByDate(true);
+    try {
+      const items = await productsService.fetchProducts({
+        receptionDateFrom: receptionDateFrom || undefined,
+        receptionDateTo: receptionDateTo || undefined,
+      });
+      setDateFilteredProducts(items);
+    } catch {
+      setDateFilteredProducts([]);
+    } finally {
+      setIsFilteringByDate(false);
+    }
+  }, [receptionDateFrom, receptionDateTo]);
+
+  useEffect(() => {
+    loadDateFilteredProducts();
+  }, [loadDateFilteredProducts]);
+
+  const sourceProducts = hasDateFilter ? (dateFilteredProducts ?? []) : products;
 
   const [productsPage, setProductsPage] = useState<number>(1);
   const [productsPageSize, setProductsPageSize] = useState<number>(10);
@@ -50,12 +83,12 @@ export const useProductsList = () => {
   useEffect(() => {
     setProductsPage(1);
     setEntriesPage(1);
-  }, [searchQuery, selectedCategory, filterLowStock]);
+  }, [searchQuery, selectedCategory, filterLowStock, receptionDateFrom, receptionDateTo]);
 
   // Filtrado de productos
   const filteredProducts = useMemo<Product[]>(() => {
     const q = searchQuery.toLowerCase().trim();
-    return products.filter((product) => {
+    return sourceProducts.filter((product) => {
       const matchesCategory =
         selectedCategory === "Todos" ||
         (product.category &&
@@ -74,7 +107,7 @@ export const useProductsList = () => {
       }
       return matchesSearch;
     });
-  }, [products, searchQuery, selectedCategory, filterLowStock, lowStockThreshold]);
+  }, [sourceProducts, searchQuery, selectedCategory, filterLowStock, lowStockThreshold]);
 
   // Filtrado de ingresos
   const filteredEntries = useMemo<StockEntry[]>(() => {
@@ -147,10 +180,14 @@ export const useProductsList = () => {
     setSelectedCategory,
     filterLowStock,
     setFilterLowStock,
+    receptionDateFrom,
+    setReceptionDateFrom,
+    receptionDateTo,
+    setReceptionDateTo,
     isProductModalOpen,
     setIsProductModalOpen,
     isBulkImportModalOpen,
-    isLoading,
+    isLoading: isLoading || isFilteringByDate,
     metrics,
     stockPagination: {
       currentPage: productsPage,
@@ -172,6 +209,10 @@ export const useProductsList = () => {
       handleCreateProduct,
       handleNavigateToStockEntry,
       toggleFilterLowStock: () => setFilterLowStock((prev) => !prev),
+      clearDateFilters: () => {
+        setReceptionDateFrom("");
+        setReceptionDateTo("");
+      },
       openProductModal: () => setIsProductModalOpen(true),
       closeProductModal: () => setIsProductModalOpen(false),
       openBulkImportModal: () => setIsBulkImportModalOpen(true),

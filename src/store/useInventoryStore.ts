@@ -7,11 +7,22 @@ import {
 } from "@/features/products/types/product.types";
 import { productsService } from "@/features/products/services/products.service";
 
+export interface FetchProductsFilterParams {
+  search?: string;
+  brand?: string;
+  category?: string;
+  isActive?: boolean;
+  receptionDateFrom?: string;
+  receptionDateTo?: string;
+  page?: number;
+  limit?: number;
+}
+
 export interface InventoryState {
   products: Product[];
   isLoading: boolean;
   selectedProductForDetail: Product | null;
-  fetchProducts: () => Promise<void>;
+  fetchProducts: (params?: FetchProductsFilterParams) => Promise<void>;
   bulkImport: (items: BulkImportProductItem[]) => Promise<BulkImportSummary>;
   addProduct: (productData: ProductFormData) => Promise<void>;
   deductStock: (barcode: string, quantity: number) => boolean;
@@ -43,10 +54,10 @@ export const useInventoryStore = create<InventoryState>((set, get) => ({
     set({ selectedProductForDetail: product }),
   closeProductDetail: () => set({ selectedProductForDetail: null }),
 
-  fetchProducts: async () => {
+  fetchProducts: async (params?: FetchProductsFilterParams) => {
     set({ isLoading: true });
     try {
-      const items = await productsService.fetchProducts();
+      const items = await productsService.fetchProducts(params);
       set({ products: items || [] });
     } catch {
       // Si el backend no está disponible, mantiene el estado actual
